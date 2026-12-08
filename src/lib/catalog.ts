@@ -10,7 +10,7 @@ export type Locale = "en" | "fa";
 export type Localized = { en: string; fa: string };
 
 export type Gender = "men" | "women" | "set";
-export type Shape = "round" | "square" | "rectangular" | "cushion" | "tonneau";
+export type Shape = "round" | "square" | "rectangular" | "cushion" | "tonneau" | "polygon";
 export type Strap = "steel" | "leather" | "silicone" | "fabric";
 
 /** One colour of a model. `code` is the colour code printed under the photo (last 3 digits of the Holoo barcode); sets have two, e.g. "446/455". */
@@ -49,6 +49,7 @@ export const shapeLabels: Record<Shape, Localized> = {
   rectangular: { en: "Rectangular", fa: "مستطیلی" },
   cushion: { en: "Cushion", fa: "کوشن" },
   tonneau: { en: "Tonneau", fa: "بشکه‌ای" },
+  polygon: { en: "Geometric", fa: "چندضلعی" },
 };
 
 export const strapLabels: Record<Strap, Localized> = {

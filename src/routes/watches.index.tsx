@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 
 const genders = ["men", "women", "set"] as const;
 const strapKeys = ["steel", "leather", "silicone", "fabric"] as const;
-const shapeKeys = ["round", "square", "rectangular", "cushion", "tonneau"] as const;
+const shapeKeys = ["round", "square", "rectangular", "cushion", "tonneau", "polygon"] as const;
 
 type Search = { g?: Gender | undefined; strap?: Strap | undefined; shape?: Shape | undefined };
 

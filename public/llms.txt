@@ -4,7 +4,7 @@
 
 ## Main pages
 - [Home](/)
-- [All watches](/watches) — filters: ?g=men | women | set, ?strap=steel | leather | silicone | fabric, ?shape=round | square | rectangular | cushion | tonneau
+- [All watches](/watches) — filters: ?g=men | women | set, ?strap=steel | leather | silicone | fabric, ?shape=round | square | rectangular | cushion | tonneau | polygon
 - [Authorised retailers](/retailers)
 - [Contact](/contact)
 - [Warranty activation](/warranty) — enter the 12-character code from the warranty card (format ABCD-EFGH-JKLM)
@@ -23,3 +23,20 @@ Model references: 4 digits plus G (men) or L (women); a 3-digit colour code sele
 - [1451L — Women, rectangular, steel strap](/watches/1451l)
 - [1442G — Men, round, silicone strap](/watches/1442g)
 - [1439G — Men, cushion, steel strap](/watches/1439g)
+- [1428GL — His & hers set, cushion, steel strap](/watches/1428gl)
+- [1446G — Men, cushion, silicone strap](/watches/1446g)
+- [1449L — Women, polygon, steel strap](/watches/1449l)
+- [1441G — Men, square, steel strap](/watches/1441g)
+- [1468L — Women, square, leather strap](/watches/1468l)
+- [1433G — Men, square, silicone strap](/watches/1433g)
+- [1455L — Women, round, steel strap](/watches/1455l)
+- [1437G — Men, cushion, steel strap](/watches/1437g)
+- [1466L — Women, rectangular, steel strap](/watches/1466l)
+- [1431GL — His & hers set, cushion, steel strap](/watches/1431gl)
+- [1443L — Women, round, silicone strap](/watches/1443l)
+- [1435G — Men, cushion, steel strap](/watches/1435g)
+- [1462L — Women, round, steel strap](/watches/1462l)
+- [1469L — Women, rectangular, leather strap](/watches/1469l)
+- [1454L — Women, square, steel strap](/watches/1454l)
+- [1463L — Women, cushion, steel strap](/watches/1463l)
+- [1465L — Women, cushion, steel strap](/watches/1465l)
