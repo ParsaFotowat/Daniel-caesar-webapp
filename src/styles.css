@@ -18,9 +18,17 @@
  * 2. Register it in @theme inline as --color-<name>: var(--<name>)
  */
 
+@font-face { font-family: "Vazirmatn"; src: url("/fonts/Vazirmatn-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("/fonts/PlayfairDisplay-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
 @theme inline {
-  --font-sans: "Manrope", "Vazirmatn", sans-serif;
-  --font-display: "Sora", "Vazirmatn", sans-serif;
+  --font-sans: "Vazirmatn", Tahoma, sans-serif;
+  --font-display: "Vazirmatn", Tahoma, sans-serif;
+  --font-ref: "Playfair Display", Georgia, serif;
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-deep: var(--primary-deep);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-tint: var(--primary-tint);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -67,42 +75,46 @@
 }
 
 :root {
-  --radius: 0.5rem;
-  --background: oklch(0.17 0.025 251);
-  --foreground: oklch(0.95 0.012 87);
-  --card: oklch(0.21 0.025 251);
-  --card-foreground: oklch(0.95 0.012 87);
-  --popover: oklch(0.21 0.025 251);
-  --popover-foreground: oklch(0.95 0.012 87);
-  --primary: oklch(0.78 0.035 236);
-  --primary-foreground: oklch(0.17 0.025 251);
-  --secondary: oklch(0.25 0.026 252);
-  --secondary-foreground: oklch(0.95 0.012 87);
-  --muted: oklch(0.24 0.022 251);
-  --muted-foreground: oklch(0.68 0.027 241);
-  --accent: oklch(0.3 0.03 247);
-  --accent-foreground: oklch(0.95 0.012 87);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.95 0.012 87 / 14%);
-  --input: oklch(0.95 0.012 87 / 18%);
-  --ring: oklch(0.78 0.035 236);
-  --surface-deep: oklch(0.145 0.022 251);
-  --surface-soft: oklch(0.95 0.012 87 / 6%);
-  --surface-strong: oklch(0.95 0.012 87 / 11%);
-  --chart-1: oklch(0.646 0.222 41.116);
+  --radius: 0.75rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.19 0.015 11.2);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.19 0.015 11.2);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.19 0.015 11.2);
+  --primary: oklch(0.53 0.207 22.3);
+  --primary-foreground: oklch(1 0 0);
+  --primary-dark: oklch(0.45 0.175 22);
+  --primary-deep: oklch(0.38 0.146 21.2);
+  --primary-soft: oklch(0.954 0.019 5.3);
+  --primary-tint: oklch(0.922 0.032 5.5);
+  --secondary: oklch(0.97 0.005 34.3);
+  --secondary-foreground: oklch(0.19 0.015 11.2);
+  --muted: oklch(0.97 0.005 34.3);
+  --muted-foreground: oklch(0.487 0.021 9.4);
+  --accent: oklch(0.954 0.019 5.3);
+  --accent-foreground: oklch(0.19 0.015 11.2);
+  --destructive: oklch(0.53 0.207 22.3);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.925 0.009 26);
+  --input: oklch(0.872 0.011 24.3);
+  --ring: oklch(0.53 0.207 22.3);
+  --surface-deep: oklch(0.97 0.005 34.3);
+  --surface-soft: oklch(0.985 0.003 34);
+  --surface-strong: oklch(0.954 0.019 5.3);
+  --chart-1: oklch(0.53 0.207 22.3);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --sidebar: oklch(0.985 0.003 34);
+  --sidebar-foreground: oklch(0.19 0.015 11.2);
+  --sidebar-primary: oklch(0.53 0.207 22.3);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.954 0.019 5.3);
+  --sidebar-accent-foreground: oklch(0.19 0.015 11.2);
+  --sidebar-border: oklch(0.925 0.009 26);
+  --sidebar-ring: oklch(0.53 0.207 22.3);
 }
 
 .dark {
@@ -159,9 +171,24 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes reveal-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-  .reveal-up { animation: reveal-up 700ms cubic-bezier(.22,.61,.36,1) both; }
+  @keyframes reveal-up { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes floaty { 50% { transform: translateY(-12px); } }
+  @keyframes glow { 50% { opacity: .6; transform: scale(1.08); } }
+  @keyframes marquee { to { transform: translateX(50%); } }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  .reveal-up { animation: reveal-up 800ms cubic-bezier(.2,.7,.2,1) both; }
+  .reveal-delay-1 { animation-delay: 120ms; }
+  .reveal-delay-2 { animation-delay: 240ms; }
+  .float-slow { animation: floaty 6s ease-in-out infinite; }
+  .float-slower { animation: floaty 7s 1.2s ease-in-out infinite; }
+  .glow-pulse { animation: glow 5s ease-in-out infinite; }
+  .marquee-track { animation: marquee 28s linear infinite; }
+  [dir="ltr"] .marquee-track { animation-direction: reverse; }
+  .fade-in { animation: fade-in 500ms ease both; }
 }
+
+.font-ref { font-family: var(--font-ref); direction: ltr; unicode-bidi: isolate; letter-spacing: 0; }
+.outline-text { color: transparent; -webkit-text-stroke: 1.5px var(--primary-tint); }
 
 /* Printing QR warranty labels from the staff panel: only the label sheet reaches the paper. */
 @media print {

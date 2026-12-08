@@ -1,6 +1,6 @@
 # Daniel Caesar web app
 
-Bilingual (English / Persian) showroom and QR digital-warranty system for Daniel Caesar watches.
+Bilingual (Persian first, English optional) shop and QR digital-warranty system for Daniel Caesar watches.
 Live at https://www.daniel-caesar.com.
 
 - **Stack:** TanStack Start (React, Vite), Tailwind CSS, Supabase (database + staff login), hosted on Vercel.
@@ -23,7 +23,9 @@ Vercel → Settings → Environment Variables. Database setup and staff access: 
 
 | Path | What |
 | --- | --- |
-| `src/lib/catalog.ts` | Showroom watches and retailers (English and Persian) |
+| `src/lib/catalog.ts` | Types, labels and helpers for the watch catalogue; retailers |
+| `src/lib/catalog-data.ts` | The real models and colours (colour code = last 3 digits of the Holoo barcode). Add `price` (toman) to a model to show it |
+| `public/watches/` | Product photos (`<ref>-<colour>.webp`) and cut-outs for the home page (`cut/`) |
 | `src/routes/warranty.*` | Customer warranty activation and certificate |
 | `src/routes/admin.tsx` | Staff panel: generate codes, print QR labels, search, void |
 | `src/lib/warranty*.ts` | Code format, activation server function, confirmation email |

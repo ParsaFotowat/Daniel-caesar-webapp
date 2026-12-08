@@ -1,16 +1,267 @@
-import { Link, createFileRoute, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ShieldCheck } from "lucide-react";
+import { Link, createFileRoute, notFound, useNavigate } from "@tanstack/react-router";
+import { ArrowRight, MessageCircle, ShieldCheck, Truck } from "lucide-react";
 import { PageShell } from "@/components/site-shell";
-import { buttonStyles } from "@/components/ui/button";
-import { WatchDetailStrip } from "@/components/watch-showcase";
-import { watches } from "@/lib/catalog";
+import { Swatch, WatchCard } from "@/components/watch-card";
+import {
+  formatNumber,
+  genderLabels,
+  getModel,
+  getVariant,
+  models,
+  shapeLabels,
+  strapLabels,
+} from "@/lib/catalog";
 import { pick, useLanguage } from "@/lib/i18n";
+import { WARRANTY_YEARS } from "@/lib/warranty";
 
 export const Route = createFileRoute("/watches/$slug")({
-  loader: ({ params }) => { const watch = watches.find((item) => item.slug === params.slug); if (!watch) throw notFound(); return { watch }; },
-  head: ({ loaderData }) => { const title = loaderData ? `${loaderData.watch.name} — Daniel Caesar` : "Watch not found — Daniel Caesar"; const description = loaderData?.watch.description.en ?? "Daniel Caesar watch collection."; return { meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }; },
+  validateSearch: (s: Record<string, unknown>): { c?: string | undefined } => ({
+    c: typeof s["c"] === "string" ? s["c"] : undefined,
+  }),
+  loader: ({ params }) => {
+    const model = getModel(params.slug);
+    if (!model) throw notFound();
+    return { slug: model.slug };
+  },
+  head: ({ loaderData }) => {
+    const model = loaderData ? getModel(loaderData.slug) : undefined;
+    const title = model
+      ? `ساعت ${pick(genderLabels[model.gender], "fa")} ${model.ref} | دنیل سزار`
+      : "دنیل سزار";
+    const description = model
+      ? `ساعت ${model.ref} دنیل سزار در ${model.variants.length} رنگ، ${pick(strapLabels[model.strap], "fa")}، صفحه ${pick(shapeLabels[model.shape], "fa")}، با گارانتی رسمی.`
+      : "";
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:image", content: model ? getVariant(model).image : "" },
+        { property: "og:type", content: "product" },
+      ],
+    };
+  },
   component: WatchDetail,
 });
 
-const copy = { en: { back: "All watches", reference: "Reference", details: "Technical details", care: "Protected for the journey ahead.", careBody: "Every Daniel Caesar timepiece includes international warranty coverage and access to certified after-care.", warranty: "Check warranty", inquiry: "Private enquiry" }, fa: { back: "همه ساعت‌ها", reference: "مرجع", details: "مشخصات فنی", care: "برای سال‌های پیش رو محافظت می‌شود.", careBody: "هر ساعت دانیل سیزار دارای گارانتی بین‌المللی و دسترسی به خدمات پس از فروش مورد تأیید است.", warranty: "بررسی گارانتی", inquiry: "درخواست خصوصی" } };
-function WatchDetail() { const { watch } = Route.useLoaderData(); const { locale } = useLanguage(); const t = copy[locale]; return <PageShell><div className="mx-auto max-w-screen-2xl px-5 py-8 lg:px-10 lg:py-12"><Link to="/watches" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="size-4 rtl:rotate-180"/>{t.back}</Link><div className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-start"><div className="overflow-hidden rounded-lg border border-border bg-surface-deep lg:col-span-7"><img src={watch.image} alt={watch.name} width={1536} height={1280} className="aspect-[5/4] w-full object-cover"/></div><div className="lg:sticky lg:top-24 lg:col-span-5 lg:ps-8"><p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">{pick(watch.collection, locale)} · {watch.style}</p><h1 className="mt-4 font-display text-5xl sm:text-6xl">{watch.name}</h1><p className="mt-5 text-lg text-foreground">{watch.price}</p><p className="mt-6 max-w-xl leading-8 text-muted-foreground">{pick(watch.description, locale)}</p><div className="mt-8 flex flex-wrap gap-2">{watch.features.map((feature) => <span key={feature} className="rounded-full border border-border bg-surface-soft px-4 py-2 text-xs text-muted-foreground">{feature}</span>)}</div><div className="mt-10 flex flex-wrap gap-3"><Link to="/warranty" className={buttonStyles.primary}><ShieldCheck className="size-4"/>{t.warranty}</Link><a href="mailto:concierge@danielcaesar.example" className={buttonStyles.outline}>{t.inquiry}</a></div></div></div><section className="grid gap-10 border-t border-border py-16 lg:grid-cols-12 lg:py-24"><h2 className="font-display text-4xl lg:col-span-4">{t.details}</h2><dl className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:col-span-8">{watch.specs.map((spec) => <div key={spec.label.en} className="bg-background p-6"><dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{pick(spec.label, locale)}</dt><dd className="mt-2 font-display text-xl">{pick(spec.value, locale)}</dd></div>)}</dl></section><WatchDetailStrip watch={watch}/><section className="mb-16 rounded-lg border border-border bg-surface-deep p-8 sm:p-12"><h2 className="max-w-2xl font-display text-3xl sm:text-4xl">{t.care}</h2><p className="mt-4 max-w-2xl leading-8 text-muted-foreground">{t.careBody}</p></section></div></PageShell>; }
+const copy = {
+  en: {
+    back: "All watches",
+    colour: "Colour",
+    colours: "colours",
+    choose: "Choose a colour",
+    specs: "Specifications",
+    ref: "Reference",
+    collection: "Collection",
+    shape: "Case shape",
+    strap: "Strap",
+    finish: "Case finish",
+    dial: "Dial",
+    band: "Band",
+    code: "Colour code",
+    warranty: "Warranty",
+    years: (n: number) => `${n}-year official warranty`,
+    price: "Price on request",
+    toman: "toman",
+    ask: "Ask about this watch",
+    shipping: "Shipping across Iran",
+    activate: "Activate warranty",
+    more: "You may also like",
+  },
+  fa: {
+    back: "همه ساعت‌ها",
+    colour: "رنگ",
+    colours: "رنگ",
+    choose: "انتخاب رنگ",
+    specs: "مشخصات",
+    ref: "رفرانس",
+    collection: "دسته",
+    shape: "شکل صفحه",
+    strap: "نوع بند",
+    finish: "رنگ قاب",
+    dial: "رنگ صفحه",
+    band: "بند",
+    code: "کد رنگ",
+    warranty: "گارانتی",
+    years: (n: number) => `${n === 1 ? "یک" : n} سال گارانتی رسمی`,
+    price: "استعلام قیمت",
+    toman: "تومان",
+    ask: "سؤال درباره این ساعت",
+    shipping: "ارسال به سراسر ایران",
+    activate: "فعال‌سازی گارانتی",
+    more: "مدل‌های دیگر",
+  },
+};
+
+function WatchDetail() {
+  const { slug } = Route.useLoaderData();
+  const { c } = Route.useSearch();
+  const navigate = useNavigate({ from: "/watches/$slug" });
+  const { locale } = useLanguage();
+  const t = copy[locale];
+  const model = getModel(slug)!;
+  const variant = getVariant(model, c);
+  const choose = (code: string) =>
+    navigate({ search: { c: code }, replace: true, resetScroll: false });
+  const related = models
+    .filter((m) => m.slug !== model.slug && m.gender === model.gender)
+    .concat(models.filter((m) => m.gender !== model.gender))
+    .slice(0, 4);
+
+  const specs: [string, string][] = [
+    [t.ref, model.ref],
+    [t.collection, pick(genderLabels[model.gender], locale)],
+    [t.shape, pick(shapeLabels[model.shape], locale)],
+    [t.strap, pick(strapLabels[model.strap], locale)],
+    [t.finish, pick(variant.finish, locale)],
+    [t.dial, pick(variant.dial, locale)],
+    ...(variant.band ? [[t.band, pick(variant.band, locale)] as [string, string]] : []),
+    [t.code, variant.code],
+    [t.warranty, t.years(WARRANTY_YEARS)],
+  ];
+
+  return (
+    <PageShell>
+      <div className="mx-auto max-w-screen-xl px-4 py-6 sm:px-6 sm:py-10">
+        <Link
+          to="/watches"
+          search={{ g: model.gender }}
+          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"
+        >
+          <ArrowRight className="size-4 ltr:rotate-180" />
+          {t.back}
+        </Link>
+
+        <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-7">
+            <div className="relative aspect-square overflow-hidden rounded-3xl border border-border bg-surface-deep">
+              <img
+                key={variant.image}
+                src={variant.image}
+                alt={`${model.ref} — ${pick(variant.dial, locale)}`}
+                width={720}
+                height={720}
+                className="fade-in size-full object-contain mix-blend-multiply"
+              />
+              <span className="absolute top-4 start-4 rounded-full bg-primary px-3 py-1 text-sm font-bold text-primary-foreground">
+                {pick(genderLabels[model.gender], locale)}
+              </span>
+            </div>
+            <div className="mt-3 grid grid-cols-5 gap-2 sm:grid-cols-8">
+              {model.variants.map((v) => (
+                <button
+                  key={v.code}
+                  type="button"
+                  onClick={() => choose(v.code)}
+                  aria-label={`${t.colour} ${v.code}`}
+                  aria-pressed={v.code === variant.code}
+                  className={`aspect-square overflow-hidden rounded-xl border bg-surface-deep transition ${v.code === variant.code ? "border-primary ring-2 ring-primary" : "border-border hover:border-primary"}`}
+                >
+                  <img
+                    src={v.image}
+                    alt=""
+                    loading="lazy"
+                    className="size-full object-contain mix-blend-multiply"
+                  />
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:sticky lg:top-28 lg:col-span-5">
+            <p className="text-sm font-bold text-primary">
+              {pick(genderLabels[model.gender], locale)} · {pick(strapLabels[model.strap], locale)}
+            </p>
+            <h1 className="font-ref mt-2 text-5xl font-bold text-foreground sm:text-6xl">
+              {model.ref}
+            </h1>
+            <p className="mt-3 text-muted-foreground">
+              {pick(variant.dial, locale)} · {pick(variant.finish, locale)}
+              {variant.band ? ` · ${pick(variant.band, locale)}` : ""}
+            </p>
+
+            <p className="mt-6 text-2xl font-extrabold text-foreground">
+              {model.price ? (
+                <>
+                  {formatNumber(model.price, locale)}{" "}
+                  <small className="text-base font-normal text-muted-foreground">{t.toman}</small>
+                </>
+              ) : (
+                <span className="text-xl text-muted-foreground">{t.price}</span>
+              )}
+            </p>
+
+            <div className="mt-6">
+              <p className="mb-3 text-sm font-bold text-foreground">
+                {t.choose}{" "}
+                <span className="font-normal text-muted-foreground">
+                  ({formatNumber(model.variants.length, locale)} {t.colours}) · {t.colour}{" "}
+                  {variant.code}
+                </span>
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {model.variants.map((v) => (
+                  <Swatch
+                    key={v.code}
+                    size="lg"
+                    image={v.image}
+                    label={`${t.colour} ${v.code}`}
+                    selected={v.code === variant.code}
+                    onSelect={() => choose(v.code)}
+                  />
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                to="/contact"
+                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-primary px-6 font-bold text-primary-foreground hover:bg-primary-dark"
+              >
+                <MessageCircle className="size-5" />
+                {t.ask}
+              </Link>
+              <Link
+                to="/warranty"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border px-6 font-bold text-foreground hover:border-primary hover:text-primary"
+              >
+                <ShieldCheck className="size-5" />
+                {t.activate}
+              </Link>
+            </div>
+            <ul className="mt-6 space-y-2 text-sm text-muted-foreground">
+              <li className="flex items-center gap-2">
+                <ShieldCheck className="size-4 text-primary" />
+                {t.years(WARRANTY_YEARS)}
+              </li>
+              <li className="flex items-center gap-2">
+                <Truck className="size-4 text-primary" />
+                {t.shipping}
+              </li>
+            </ul>
+
+            <h2 className="mt-10 text-lg font-extrabold">{t.specs}</h2>
+            <dl className="mt-3 divide-y divide-border overflow-hidden rounded-2xl border border-border">
+              {specs.map(([k, v]) => (
+                <div key={k} className="flex items-center justify-between gap-4 px-4 py-3 text-sm">
+                  <dt className="text-muted-foreground">{k}</dt>
+                  <dd className="text-end font-semibold text-foreground">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+
+        <section className="mt-16">
+          <h2 className="mb-6 text-2xl font-extrabold">{t.more}</h2>
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+            {related.map((m) => (
+              <WatchCard key={m.slug} model={m} />
+            ))}
+          </div>
+        </section>
+      </div>
+    </PageShell>
+  );
+}

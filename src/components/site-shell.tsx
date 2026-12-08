@@ -1,59 +1,248 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, Search, ShieldCheck, X } from "lucide-react";
-import { useState, type ReactNode } from "react";
-import { Button, buttonStyles } from "@/components/ui/button";
+import { Menu, ShieldCheck, X } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 const copy = {
-  en: { watches: "Watches", brand: "The Maison", journal: "Journal", warranty: "Warranty", retailers: "Retailers", contact: "Contact", menu: "Open menu", close: "Close menu", search: "Search", tagline: "Horology · Est. MMXIV", privacy: "Privacy", terms: "Terms", care: "Care guide", note: "Independent timepieces, composed in quiet light." },
-  fa: { watches: "ساعت‌ها", brand: "درباره برند", journal: "مجله", warranty: "گارانتی", retailers: "نمایندگی‌ها", contact: "تماس", menu: "باز کردن منو", close: "بستن منو", search: "جستجو", tagline: "ساعت‌سازی · از ۲۰۱۴", privacy: "حریم خصوصی", terms: "قوانین", care: "راهنمای نگهداری", note: "ساعت‌های مستقل، ساخته‌شده در نوری آرام." },
+  en: {
+    topbar: "Shipping across Iran · Official warranty on every watch",
+    activate: "Activate warranty",
+    men: "Men's watches",
+    women: "Women's watches",
+    sets: "Couple sets",
+    all: "All watches",
+    warranty: "Warranty",
+    retailers: "Retailers",
+    contact: "Contact",
+    menu: "Open menu",
+    close: "Close menu",
+    language: "Language",
+    about: "Men's, women's and couple watches — wholesale and retail.",
+    shop: "Shop",
+    service: "Customer service",
+    rights: "© Daniel Caesar. All rights reserved.",
+  },
+  fa: {
+    topbar: "ارسال به سراسر ایران · گارانتی رسمی برای هر ساعت",
+    activate: "فعال‌سازی گارانتی",
+    men: "ساعت مردانه",
+    women: "ساعت زنانه",
+    sets: "ست دونفره",
+    all: "همه ساعت‌ها",
+    warranty: "گارانتی",
+    retailers: "نمایندگی‌ها",
+    contact: "تماس با ما",
+    menu: "باز کردن منو",
+    close: "بستن منو",
+    language: "زبان",
+    about: "فروش عمده و تکی ساعت مچی مردانه، زنانه و ست دونفره.",
+    shop: "فروشگاه",
+    service: "خدمات مشتریان",
+    rights: "© دنیل سزار — تمام حقوق محفوظ است.",
+  },
 };
 
-export function SiteHeader() {
+function LanguageSwitch({ className }: { className?: string }) {
   const { locale, setLocale } = useLanguage();
+  return (
+    <div
+      className={cn("flex rounded-full border border-border bg-surface-soft p-1", className)}
+      role="group"
+      aria-label={copy[locale].language}
+    >
+      {(["fa", "en"] as const).map((l) => (
+        <button
+          key={l}
+          type="button"
+          onClick={() => setLocale(l)}
+          aria-pressed={locale === l}
+          className={cn(
+            "min-h-8 rounded-full px-3 text-xs font-bold transition-colors",
+            locale === l
+              ? "bg-primary text-primary-foreground"
+              : "text-muted-foreground hover:text-foreground",
+          )}
+        >
+          {l === "fa" ? "فا" : "EN"}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function SiteHeader() {
+  const { locale } = useLanguage();
   const t = copy[locale];
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   const links = [
-    { to: "/watches" as const, label: t.watches },
-    { to: "/brand" as const, label: t.brand },
-    { to: "/journal" as const, label: t.journal },
-    { to: "/retailers" as const, label: t.retailers },
-    { to: "/contact" as const, label: t.contact },
+    { key: "men", label: t.men, to: "/watches" as const, search: { g: "men" as const } },
+    { key: "women", label: t.women, to: "/watches" as const, search: { g: "women" as const } },
+    { key: "set", label: t.sets, to: "/watches" as const, search: { g: "set" as const } },
+    { key: "retailers", label: t.retailers, to: "/retailers" as const },
+    { key: "contact", label: t.contact, to: "/contact" as const },
   ];
+
   return (
-    <header className="relative z-40 border-b border-border/70 bg-background/90 backdrop-blur-xl">
-      <div className="mx-auto flex h-20 max-w-screen-2xl items-center justify-between px-5 lg:px-10">
-        <Link to="/" className="group flex items-center gap-3" aria-label="Daniel Caesar home">
-          <span className="grid size-10 place-items-center rounded-full border border-primary/60 font-display text-xl text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">D</span>
-          <span className="leading-none">
-            <span className="block font-display text-xl text-foreground">DANIEL CAESAR</span>
-            <span className="mt-1 block text-[9px] font-semibold uppercase tracking-[0.3em] text-muted-foreground">{t.tagline}</span>
-          </span>
+    <>
+      <div className="bg-primary px-4 py-2 text-center text-xs text-primary-foreground sm:text-[13px]">
+        {t.topbar} ·{" "}
+        <Link to="/warranty" className="font-semibold underline underline-offset-4">
+          {t.activate}
         </Link>
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Main navigation">
-          {links.map((item) => <Link key={item.to} to={item.to} activeProps={{ className: "text-primary" }} className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground">{item.label}</Link>)}
-        </nav>
-        <div className="flex items-center gap-2">
-          <div className="flex rounded-full border border-border bg-surface-soft p-1" aria-label="Language">
-            {(["en", "fa"] as const).map((language) => <Button key={language} variant="ghost" onClick={() => setLocale(language)} className={cn("min-h-0 px-3 py-1 text-[10px] uppercase", locale === language && "bg-primary/15 text-primary")}>{language}</Button>)}
-          </div>
-          <Link to="/warranty" className={cn(buttonStyles.outline, "hidden min-h-9 px-4 py-2 text-xs sm:inline-flex")}><ShieldCheck className="size-4" />{t.warranty}</Link>
-          <Link to="/watches" className="hidden size-10 items-center justify-center rounded-full text-muted-foreground hover:bg-surface-soft hover:text-foreground md:flex" aria-label={t.search}><Search className="size-4" /></Link>
-          <Button variant="ghost" className="size-10 p-0 lg:hidden" onClick={() => setOpen((value) => !value)} aria-label={open ? t.close : t.menu}>{open ? <X className="size-5" /> : <Menu className="size-5" />}</Button>
-        </div>
       </div>
-      {open && <nav className="border-t border-border bg-background px-5 py-6 lg:hidden" aria-label="Mobile navigation"><div className="flex flex-col gap-1">{links.map((item) => <Link key={item.to} to={item.to} onClick={() => setOpen(false)} className="border-b border-border/70 py-4 text-sm font-semibold uppercase tracking-[0.14em] text-foreground">{item.label}</Link>)}<Link to="/warranty" onClick={() => setOpen(false)} className="py-4 text-sm font-semibold uppercase tracking-[0.14em] text-primary">{t.warranty}</Link></div></nav>}
-    </header>
+      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md">
+        <div className="mx-auto flex h-[72px] max-w-screen-xl items-center justify-between gap-4 px-4 sm:px-6">
+          <Link to="/" className="shrink-0" aria-label="Daniel Caesar">
+            <img
+              src="/brand/logo.png"
+              alt="Daniel Caesar"
+              width={205}
+              height={44}
+              className="h-9 w-auto sm:h-11"
+            />
+          </Link>
+
+          <nav
+            className="hidden items-center gap-1 lg:flex"
+            aria-label={locale === "fa" ? "منوی اصلی" : "Main navigation"}
+          >
+            {links.map((l) => (
+              <Link
+                key={l.key}
+                to={l.to}
+                {...("search" in l ? { search: l.search } : {})}
+                className="rounded-lg px-3 py-2 text-[15px] font-medium text-foreground transition-colors hover:text-primary"
+              >
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <LanguageSwitch className="hidden sm:flex" />
+            <Link
+              to="/warranty"
+              className="hidden min-h-10 items-center gap-2 rounded-full bg-primary px-4 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary-dark md:inline-flex"
+            >
+              <ShieldCheck className="size-4" />
+              {t.warranty}
+            </Link>
+            <button
+              type="button"
+              className="grid size-11 place-items-center rounded-full border border-border text-foreground lg:hidden"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              aria-label={open ? t.close : t.menu}
+            >
+              {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            </button>
+          </div>
+        </div>
+
+        {open && (
+          <nav
+            id="mobile-nav"
+            className="border-t border-border bg-background px-4 pb-5 pt-2 shadow-lg lg:hidden"
+            aria-label={locale === "fa" ? "منوی موبایل" : "Mobile navigation"}
+          >
+            {links.map((l) => (
+              <Link
+                key={l.key}
+                to={l.to}
+                {...("search" in l ? { search: l.search } : {})}
+                onClick={() => setOpen(false)}
+                className="block border-b border-border py-3.5 text-base font-medium text-foreground"
+              >
+                {l.label}
+              </Link>
+            ))}
+            <div className="mt-4 flex items-center justify-between gap-3">
+              <Link
+                to="/warranty"
+                onClick={() => setOpen(false)}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-bold text-primary-foreground"
+              >
+                <ShieldCheck className="size-4" />
+                {t.activate}
+              </Link>
+              <LanguageSwitch />
+            </div>
+          </nav>
+        )}
+      </header>
+    </>
   );
 }
 
 export function SiteFooter() {
   const { locale } = useLanguage();
   const t = copy[locale];
-  return <footer className="border-t border-border bg-surface-deep"><div className="mx-auto grid max-w-screen-2xl gap-10 px-5 py-12 sm:grid-cols-2 lg:grid-cols-3 lg:px-10"><div><p className="font-display text-2xl text-foreground">DANIEL CAESAR</p><p className="mt-3 max-w-sm text-sm leading-7 text-muted-foreground">{t.note}</p></div><div className="flex flex-wrap gap-6 text-xs uppercase tracking-[0.14em] text-muted-foreground lg:justify-center"><Link to="/brand">{t.terms}</Link><Link to="/brand">{t.privacy}</Link><Link to="/journal">{t.care}</Link><Link to="/retailers">{t.retailers}</Link><Link to="/contact">{t.contact}</Link></div><p className="text-xs text-muted-foreground sm:col-span-2 lg:col-span-1 lg:text-end">© 2026 Daniel Caesar Horology</p></div></footer>;
+  const linkCls = "block py-1 text-sm text-white/80 transition-colors hover:text-white";
+  return (
+    <footer className="bg-primary-deep text-white">
+      <div className="mx-auto grid max-w-screen-xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-3">
+        <div>
+          <img
+            src="/brand/logo-white.png"
+            alt="Daniel Caesar"
+            width={187}
+            height={40}
+            loading="lazy"
+            className="h-10 w-auto"
+          />
+          <p className="mt-4 text-sm leading-7 text-white/80">{t.about}</p>
+        </div>
+        <div>
+          <p className="mb-3 font-bold">{t.shop}</p>
+          <Link to="/watches" search={{ g: "men" }} className={linkCls}>
+            {t.men}
+          </Link>
+          <Link to="/watches" search={{ g: "women" }} className={linkCls}>
+            {t.women}
+          </Link>
+          <Link to="/watches" search={{ g: "set" }} className={linkCls}>
+            {t.sets}
+          </Link>
+          <Link to="/watches" className={linkCls}>
+            {t.all}
+          </Link>
+        </div>
+        <div>
+          <p className="mb-3 font-bold">{t.service}</p>
+          <Link to="/warranty" className={linkCls}>
+            {t.activate}
+          </Link>
+          <Link to="/retailers" className={linkCls}>
+            {t.retailers}
+          </Link>
+          <Link to="/contact" className={linkCls}>
+            {t.contact}
+          </Link>
+        </div>
+      </div>
+      <p className="border-t border-white/15 px-4 py-4 text-center text-xs text-white/70">
+        {t.rights}
+      </p>
+    </footer>
+  );
 }
 
 export function PageShell({ children }: { children: ReactNode }) {
-  return <div className="min-h-screen overflow-x-hidden bg-background text-foreground"><SiteHeader /><main>{children}</main><SiteFooter /></div>;
+  return (
+    <div className="min-h-screen overflow-x-clip bg-background text-foreground">
+      <SiteHeader />
+      <main>{children}</main>
+      <SiteFooter />
+    </div>
+  );
 }
