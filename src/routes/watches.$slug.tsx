@@ -16,7 +16,13 @@ import { WARRANTY_YEARS } from "@/lib/warranty";
 
 export const Route = createFileRoute("/watches/$slug")({
   validateSearch: (s: Record<string, unknown>): { c?: string | undefined } => ({
-    c: typeof s["c"] === "string" ? s["c"] : undefined,
+    // A typed link like ?c=044 arrives as the number 44: restore the 3-digit colour code.
+    c:
+      typeof s["c"] === "string"
+        ? s["c"]
+        : typeof s["c"] === "number"
+          ? String(s["c"]).padStart(3, "0")
+          : undefined,
   }),
   loader: ({ params }) => {
     const model = getModel(params.slug);
