@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "start": "node .output/server/index.mjs"
+    "start": "node .output/server/index.mjs",
+    "build:iran": "SITE_URL=https://daniel-caesar.com vite build"
   },
   "overrides": {
     "rolldown": "1.2.1"

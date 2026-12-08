@@ -1,23 +1,25 @@
-# Daniel Caesar Horology
+# Daniel Caesar (دنیل سزار)
 
-> Independent luxury watch maison. Bilingual (English / Persian) showroom presenting Daniel Caesar timepieces organised by style (Dress, Sport, Chronograph, Skeleton) and features (automatic movement, power reserve, case material, water resistance, sapphire crystal). Every watch carries a QR-based digital warranty.
+> Watch brand. Bilingual (Persian first, English) showroom of Daniel Caesar wristwatches for men and women and his-and-hers sets, browsable by gender, strap and case shape. Each model comes in several colours; every watch carries a QR warranty card that activates a one-year warranty online.
 
 ## Main pages
-- [Home](/): featured Meridian 41, collections and after-care
-- [Watches](/watches): full showroom with style and feature filters
-- [The Maison](/brand): brand story, philosophy and craftsmanship
-- [Journal](/journal): stories on design, craft and care
-- [Authorised retailers](/retailers): official boutiques and partners
-- [Contact](/contact): concierge, private viewings, after-care
-- [Warranty](/warranty): verify a serial number (format DC-YYYY-0000)
+- [Home](/)
+- [All watches](/watches) — filters: ?g=men | women | set, ?strap=steel | leather | silicone | fabric, ?shape=round | square | rectangular | cushion | tonneau
+- [Authorised retailers](/retailers)
+- [Contact](/contact)
+- [Warranty activation](/warranty) — enter the 12-character code from the warranty card (format ABCD-EFGH-JKLM)
 
-## Collections
-- Meridian 41 — Dress, 41 mm titanium, DC-01 automatic, 72 h reserve, 100 m
-- Aurelius 38 — Dress, 38 mm steel, DC-02 automatic, 48 h reserve, 50 m
-- Voyager 42 — Sport, 42 mm steel, DC-03 automatic, 60 h reserve, 300 m
-- Vesper Chronograph — Chronograph, 42 mm steel, DC-C1 automatic, 60 h reserve
-- Nocturne Skeleton — Skeleton, 40 mm titanium, DC-S1 manual, 55 h reserve
-
-## Notes
-- Watches are sold only through authorised retailers; there is no online checkout.
-- Warranty: 10 years from activation.
+## Models
+Model references: 4 digits plus G (men) or L (women); a 3-digit colour code selects the colour (?c=510).
+- [1436G — Men, cushion, steel strap](/watches/1436g)
+- [1470L — Women, round, leather strap](/watches/1470l)
+- [1432GL — His & hers set, round, steel strap](/watches/1432gl)
+- [1474L — Women, tonneau, silicone strap](/watches/1474l)
+- [1434G — Men, square, steel strap](/watches/1434g)
+- [1452L — Women, round, steel strap](/watches/1452l)
+- [1447G — Men, round, fabric strap](/watches/1447g)
+- [1461L — Women, rectangular, steel strap](/watches/1461l)
+- [1438G — Men, square, silicone strap](/watches/1438g)
+- [1451L — Women, rectangular, steel strap](/watches/1451l)
+- [1442G — Men, round, silicone strap](/watches/1442g)
+- [1439G — Men, cushion, steel strap](/watches/1439g)

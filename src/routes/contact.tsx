@@ -3,7 +3,7 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { PageShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
-import { supabase } from "@/integrations/supabase/client";
+import { api } from "@/lib/api";
 import { useLanguage } from "@/lib/i18n";
 
 export const Route = createFileRoute("/contact")({
@@ -30,10 +30,14 @@ function ContactPage() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault(); setStatus("sending");
-    const f = new FormData(e.currentTarget);
-    const { error } = await supabase.from("contact_messages").insert({ name: String(f.get("name")).trim(), contact: String(f.get("contact")).trim(), topic: String(f.get("topic")), message: String(f.get("message")).trim() });
-    if (error) return setStatus("error");
-    setStatus("sent"); e.currentTarget.reset();
+    const form = e.currentTarget;
+    const f = new FormData(form);
+    try {
+      await api.contact({ name: String(f.get("name")).trim(), contact: String(f.get("contact")).trim(), topic: String(f.get("topic")), message: String(f.get("message")).trim() });
+    } catch {
+      return setStatus("error");
+    }
+    setStatus("sent"); form.reset();
   }
   return <PageShell>
     <section className="mx-auto grid max-w-screen-2xl gap-14 px-5 py-16 lg:grid-cols-12 lg:px-10 lg:py-24">

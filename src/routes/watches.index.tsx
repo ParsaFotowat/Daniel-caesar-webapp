@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useHydrated, useNavigate } from "@tanstack/react-router";
 import { PageShell } from "@/components/site-shell";
 import { WatchCard } from "@/components/watch-card";
 import {
@@ -99,7 +99,9 @@ function Chip({
 function WatchesPage() {
   const { locale } = useLanguage();
   const t = copy[locale];
-  const search = Route.useSearch();
+  // The page is pre-built as static HTML without filters, so filters apply right after hydration.
+  const raw = Route.useSearch();
+  const search: Search = useHydrated() ? raw : {};
   const navigate = useNavigate({ from: "/watches/" });
   const set = (patch: Partial<Search>) =>
     navigate({ search: (prev) => ({ ...prev, ...patch }), replace: true, resetScroll: false });

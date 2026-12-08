@@ -36,3 +36,6 @@ dist-ssr
 .env.*
 !.env.example
 .vercel
+
+# Iran host: database credentials written by api/install.php
+public/api/config.php

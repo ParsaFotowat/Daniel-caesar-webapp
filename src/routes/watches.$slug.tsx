@@ -1,4 +1,4 @@
-import { Link, createFileRoute, notFound, useNavigate } from "@tanstack/react-router";
+import { Link, createFileRoute, notFound, useNavigate, useHydrated } from "@tanstack/react-router";
 import { ArrowRight, MessageCircle, ShieldCheck, Truck } from "lucide-react";
 import { PageShell } from "@/components/site-shell";
 import { Swatch, WatchCard } from "@/components/watch-card";
@@ -102,7 +102,9 @@ const copy = {
 
 function WatchDetail() {
   const { slug } = Route.useLoaderData();
-  const { c } = Route.useSearch();
+  // Pre-built HTML shows the default colour; the colour from the link applies right after hydration.
+  const { c: linked } = Route.useSearch();
+  const c = useHydrated() ? linked : undefined;
   const navigate = useNavigate({ from: "/watches/$slug" });
   const { locale } = useLanguage();
   const t = copy[locale];
