@@ -46,6 +46,9 @@ CREATE TABLE IF NOT EXISTS dc_warranties (
   owner_name      VARCHAR(120) NULL,
   owner_phone     VARCHAR(20)  NULL,
   owner_email     VARCHAR(254) NULL,
+  owner_province  VARCHAR(40)  NULL,
+  owner_city      VARCHAR(80)  NULL,
+  owner_gender    ENUM('male','female') NULL,
   activated_at    DATETIME     NULL,
   expires_at      DATETIME     NULL,
   created_at      DATETIME     NOT NULL,
@@ -55,6 +58,7 @@ CREATE TABLE IF NOT EXISTS dc_warranties (
   KEY dc_warranties_variant (variant_barcode),
   KEY dc_warranties_model (model),
   KEY dc_warranties_phone (owner_phone),
+  KEY dc_warranties_province (owner_province),
   CONSTRAINT dc_warranties_variant_fk FOREIGN KEY (variant_barcode) REFERENCES dc_variants (barcode),
   CONSTRAINT dc_warranties_batch_fk FOREIGN KEY (batch_id) REFERENCES dc_batches (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

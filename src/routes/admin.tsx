@@ -4,7 +4,7 @@ import { QRCodeSVG } from "qrcode.react";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { PageShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
-import { ApiError, api, type CodeRow, type Variant } from "@/lib/api";
+import { ApiError, api, type CodeRow, type Variant, type WarrantyRow } from "@/lib/api";
 import { useLanguage } from "@/lib/i18n";
 import { formatCode, formatDate, normalizeCode } from "@/lib/warranty";
 
@@ -31,7 +31,7 @@ const copy = {
     makeAll: (n: number) => `Generate the remaining ${n} for this model`, allDone: "Every ordered watch of this model has a code.", made: (n: number) => `${n} codes created.`,
     batches: "Recent batches", date: "Created", labels: "QR labels", csv: "CSV", modelCsv: "Download CSV for this model", noBatches: "No codes generated yet.",
     print: "Print", close: "Close", loadingLabels: "Preparing labels…", scan: "Scan to activate your warranty",
-    search: "Find a warranty", searchHint: "Serial, code, owner name or mobile", find: "Search", all: "All statuses",
+    search: "Find a warranty", searchHint: "Serial, code, owner name, mobile or city", customersCsv: "Download customer list (CSV)", male: "Male", female: "Female", find: "Search", all: "All statuses",
     serial: "Serial", code: "Code", status: "Status", owner: "Owner", until: "Covered until", void: "Void", voidAsk: (s: string) => `Void the warranty for ${s}? The customer will see it as void.`, none: "No matching warranties.",
     st: { pending: "Not activated", active: "Active", void: "Void" } as Record<string, string>,
     messages: "Contact messages",
@@ -45,7 +45,7 @@ const copy = {
     makeAll: (n: number) => `تولید ${n} کد باقی‌مانده این مدل`, allDone: "همه ساعت‌های سفارش‌شده این مدل کد دارند.", made: (n: number) => `${n} کد ساخته شد.`,
     batches: "آخرین سری‌ها", date: "تاریخ", labels: "برچسب QR", csv: "CSV", modelCsv: "دریافت CSV این مدل", noBatches: "هنوز کدی تولید نشده است.",
     print: "چاپ", close: "بستن", loadingLabels: "در حال آماده‌سازی برچسب‌ها…", scan: "برای فعال‌سازی گارانتی اسکن کنید",
-    search: "جستجوی گارانتی", searchHint: "سریال، کد، نام یا موبایل مالک", find: "جستجو", all: "همه وضعیت‌ها",
+    search: "جستجوی گارانتی", searchHint: "سریال، کد، نام، موبایل یا شهر مالک", customersCsv: "دریافت لیست مشتریان (CSV)", male: "آقا", female: "خانم", find: "جستجو", all: "همه وضعیت‌ها",
     serial: "سریال", code: "کد", status: "وضعیت", owner: "مالک", until: "اعتبار تا", void: "ابطال", voidAsk: (s: string) => `گارانتی ${s} باطل شود؟ مشتری آن را باطل‌شده خواهد دید.`, none: "گارانتی‌ای یافت نشد.",
     st: { pending: "فعال‌نشده", active: "فعال", void: "باطل" } as Record<string, string>,
     messages: "پیام‌های تماس",
@@ -93,6 +93,22 @@ function SignIn({ t }: { t: Copy }) {
     <Button type="submit" disabled={busy}>{busy ? t.signingIn : t.signIn}</Button>
     {msg && <p role="alert" className="text-sm text-destructive">{msg}</p>}
   </form>;
+}
+
+function saveCsv(name: string, head: string[], rows: (string | null | undefined)[][]) {
+  const lines = rows.map((r) => r.map((x) => `"${String(x ?? "").replace(/"/g, '""')}"`).join(","));
+  const blob = new Blob(["\ufeff" + [head.join(","), ...lines].join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = `${name}.csv`; a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+/** Every activated warranty with the owner's details — opens in Excel with Persian text intact. */
+function downloadCustomers(rows: WarrantyRow[], t: Copy) {
+  saveCsv(`customers-${new Date().toISOString().slice(0, 10)}`,
+    ["name", "mobile", "email", "province", "city", "gender", "model", "barcode", "case_band", "dial", "serial", "code", "status", "activated", "expires"],
+    rows.map((w) => [w.owner_name, w.owner_phone, w.owner_email, w.owner_province, w.owner_city, w.owner_gender ? t[w.owner_gender] : "",
+      w.model, w.variant_barcode, w.case_band, w.dial, w.serial, formatCode(w.code), w.status, w.activated_at?.slice(0, 10), w.expires_at?.slice(0, 10)]));
 }
 
 function downloadCsv(name: string, rows: CodeRow[]) {
@@ -208,7 +224,10 @@ function Panel({ t, username }: { t: Copy; username: string }) {
     </section>}
 
     <section>
-      <h2 className="font-display text-2xl">{t.search}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="font-display text-2xl">{t.search}</h2>
+        <Button variant="outline" onClick={async () => downloadCustomers(await api.customers(), t)}>{t.customersCsv}</Button>
+      </div>
       <form className="mt-4 flex flex-wrap gap-3" onSubmit={(e) => { e.preventDefault(); const f = new FormData(e.currentTarget); setSearch({ term: String(f.get("term")), status: String(f.get("status")) }); }}>
         <input name="term" placeholder={t.searchHint} className={`${field} min-w-64 flex-1`} />
         <select name="status" className={field}><option value="">{t.all}</option>{["pending", "active", "void"].map((s) => <option key={s} value={s}>{t.st[s]}</option>)}</select>
@@ -219,7 +238,7 @@ function Panel({ t, username }: { t: Copy; username: string }) {
         <thead className="text-muted-foreground"><tr><th className={th}>{t.serial}</th><th className={th}>{t.code}</th><th className={th}>{t.model}</th><th className={th}>{t.status}</th><th className={th}>{t.owner}</th><th className={th}>{t.until}</th><th className={th} /></tr></thead>
         <tbody>{found.data?.map((w) => <tr key={w.id} className="border-t border-border">
           <td className="p-2 font-mono" dir="ltr">{w.serial}</td><td className="p-2 font-mono" dir="ltr">{formatCode(w.code)}</td><td className="p-2" dir="ltr">{w.model} {describe(w.variant_barcode)}</td><td className="p-2">{t.st[w.status] ?? w.status}</td>
-          <td className="p-2">{w.owner_name ? <span dir="auto">{w.owner_name}<br /><span className="text-xs text-muted-foreground" dir="ltr">{[w.owner_phone, w.owner_email].filter(Boolean).join(" · ")}</span></span> : "—"}</td>
+          <td className="p-2">{w.owner_name ? <span dir="auto">{w.owner_name}<br /><span className="text-xs text-muted-foreground" dir="ltr">{[w.owner_phone, w.owner_email].filter(Boolean).join(" · ")}</span><br /><span className="text-xs text-muted-foreground">{[w.owner_gender ? t[w.owner_gender] : null, w.owner_province, w.owner_city].filter(Boolean).join(" · ")}</span></span> : "—"}</td>
           <td className="p-2">{formatDate(w.expires_at, locale)}</td>
           <td className="flex gap-2 p-2"><Button variant="outline" className={small} onClick={() => setLabels([w])}>QR</Button>{w.status !== "void" && <Button variant="ghost" className={small} onClick={() => voidIt(w)}>{t.void}</Button>}</td>
         </tr>)}</tbody>

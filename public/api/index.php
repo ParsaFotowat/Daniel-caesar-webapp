@@ -17,7 +17,7 @@ $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 // Writes must come from the site's own pages: browsers only send this header from same-origin script.
 if ($method === 'POST' && ($_SERVER['HTTP_X_DC'] ?? '') !== '1') dc_fail(403, 'forbidden');
 
-$get = ['lookup', 'me', 'stats', 'variants', 'batches', 'codes', 'search', 'messages'];
+$get = ['lookup', 'me', 'stats', 'variants', 'batches', 'codes', 'search', 'customers', 'messages'];
 $post = ['activate', 'contact', 'login', 'logout', 'make_batch', 'make_model', 'void', 'password'];
 if (!in_array($action, $method === 'POST' ? $post : $get, true)) dc_fail(404, 'unknown_action');
 
@@ -53,14 +53,19 @@ switch ($action) {
     $name = dc_str($in, 'name', 120);
     $phone = dc_normalize_mobile(dc_str($in, 'phone', 30));
     $email = strtolower(dc_str($in, 'email', 254));
-    if (!dc_is_code($code) || mb_strlen($name) < 2 || $phone === '' || ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL))) {
+    $province = dc_str($in, 'province', 40);
+    $city = dc_str($in, 'city', 80);
+    $gender = dc_str($in, 'gender', 10);
+    if (!dc_is_code($code) || mb_strlen($name) < 2 || $phone === '' || ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL))
+      || !in_array($province, DC_PROVINCES, true) || mb_strlen($city) < 2 || !in_array($gender, ['male', 'female'], true)) {
       dc_json(['result' => 'invalid']);
     }
     $now = new DateTimeImmutable('now', new DateTimeZone('UTC'));
     $until = $now->modify('+' . DC_WARRANTY_YEARS . ' year');
-    $u = $db->prepare("UPDATE dc_warranties SET status = 'active', owner_name = ?, owner_phone = ?, owner_email = ?, activated_at = ?, expires_at = ?
+    $u = $db->prepare("UPDATE dc_warranties SET status = 'active', owner_name = ?, owner_phone = ?, owner_email = ?,
+      owner_province = ?, owner_city = ?, owner_gender = ?, activated_at = ?, expires_at = ?
       WHERE code = ? AND status = 'pending'");
-    $u->execute([$name, $phone, $email ?: null, $now->format('Y-m-d H:i:s'), $until->format('Y-m-d H:i:s'), $code]);
+    $u->execute([$name, $phone, $email ?: null, $province, $city, $gender, $now->format('Y-m-d H:i:s'), $until->format('Y-m-d H:i:s'), $code]);
     $q = $db->prepare('SELECT id, status FROM dc_warranties WHERE code = ?');
     $q->execute([$code]);
     $row = $q->fetch();
@@ -200,16 +205,27 @@ switch ($action) {
       $like = '%' . addcslashes(dc_latin_digits($term), '%_\\') . '%';
       $code = dc_normalize_code($term);
       $mobile = dc_normalize_mobile($term);
-      $where[] = '(w.serial LIKE ? OR w.owner_name LIKE ? OR w.owner_phone LIKE ? OR w.owner_email LIKE ? OR w.code = ?' . ($mobile ? ' OR w.owner_phone = ?' : '') . ')';
-      array_push($args, $like, $like, $like, $like, $code);
+      $where[] = '(w.serial LIKE ? OR w.owner_name LIKE ? OR w.owner_phone LIKE ? OR w.owner_email LIKE ? OR w.owner_city LIKE ? OR w.owner_province LIKE ? OR w.code = ?' . ($mobile ? ' OR w.owner_phone = ?' : '') . ')';
+      array_push($args, $like, $like, $like, $like, $like, $like, $code);
       if ($mobile) $args[] = $mobile;
     }
     $q = $db->prepare('SELECT w.id, w.serial, w.code, w.model, w.variant_barcode, w.status, w.owner_name, w.owner_phone, w.owner_email,
-      w.activated_at, w.expires_at, v.case_band, v.dial
+      w.owner_province, w.owner_city, w.owner_gender, w.activated_at, w.expires_at, v.case_band, v.dial
       FROM dc_warranties w LEFT JOIN dc_variants v ON v.barcode = w.variant_barcode'
       . ($where ? ' WHERE ' . implode(' AND ', $where) : '') . ' ORDER BY COALESCE(w.activated_at, w.created_at) DESC, w.id DESC LIMIT 50');
     $q->execute($args);
     $rows = $q->fetchAll();
+    foreach ($rows as &$r) { $r['id'] = (int) $r['id']; $r['activated_at'] = dc_iso($r['activated_at']); $r['expires_at'] = dc_iso($r['expires_at']); }
+    dc_json($rows);
+  }
+
+  case 'customers': {
+    // Every activated warranty with its owner, newest first, for the customer CSV.
+    dc_require_staff();
+    $rows = $db->query("SELECT w.id, w.serial, w.code, w.model, w.variant_barcode, w.status, w.owner_name, w.owner_phone, w.owner_email,
+      w.owner_province, w.owner_city, w.owner_gender, w.activated_at, w.expires_at, v.case_band, v.dial
+      FROM dc_warranties w LEFT JOIN dc_variants v ON v.barcode = w.variant_barcode
+      WHERE w.activated_at IS NOT NULL ORDER BY w.activated_at DESC")->fetchAll();
     foreach ($rows as &$r) { $r['id'] = (int) $r['id']; $r['activated_at'] = dc_iso($r['activated_at']); $r['expires_at'] = dc_iso($r['expires_at']); }
     dc_json($rows);
   }

@@ -4,8 +4,10 @@ import { CheckCircle2, Clock, SearchX, ShieldOff, TimerOff } from "lucide-react"
 import { useState, type FormEvent, type ReactNode } from "react";
 import { PageShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
-import { api } from "@/lib/api";
-import { useLanguage } from "@/lib/i18n";
+import { api, type Gender } from "@/lib/api";
+import { provinces } from "@/lib/provinces";
+import { models } from "@/lib/catalog";
+import { pick, useLanguage } from "@/lib/i18n";
 import { formatCode, formatDate, normalizeMobile, type WarrantyStatus } from "@/lib/warranty";
 
 export const Route = createFileRoute("/warranty/$code")({
@@ -28,9 +30,9 @@ const copy = {
     none: "Code not found", noneText: "Please check the code on your warranty card or contact our concierge.",
     model: "Model", finish: "Case & dial", serial: "Serial number", from: "Activated on", until: "Covered until",
     activate: "Activate your warranty", activateBody: "Register as the owner to start your one-year warranty. The year begins today.",
-    name: "Full name", phone: "Mobile number", email: "Email (optional)", submit: "Activate warranty", sending: "Activating…",
+    name: "Full name", phone: "Mobile number", email: "Email (optional)", province: "Province", city: "City", gender: "Gender", male: "Male", female: "Female", submit: "Activate warranty", sending: "Activating…",
     done: "Your warranty is now active.", owner: "Registered mobile",
-    invalid: "Please enter your name and a valid mobile number (09xxxxxxxxx).", taken: "This warranty has already been activated.", error: "Something went wrong. Please try again.",
+    invalid: "Please fill in your name, a valid mobile number (09xxxxxxxxx), province, city and gender.", taken: "This warranty has already been activated.", error: "Something went wrong. Please try again.",
     back: "Enter another code", contact: "Contact concierge",
   },
   fa: {
@@ -39,9 +41,9 @@ const copy = {
     none: "کد یافت نشد", noneText: "لطفاً کد روی کارت گارانتی را بررسی کنید یا با پشتیبانی تماس بگیرید.",
     model: "مدل", finish: "قاب و صفحه", serial: "شماره سریال", from: "تاریخ فعال‌سازی", until: "اعتبار تا",
     activate: "فعال‌سازی گارانتی", activateBody: "برای آغاز گارانتی یک‌ساله، مشخصات مالک را ثبت کنید. گارانتی از تاریخ امروز شروع می‌شود.",
-    name: "نام و نام خانوادگی", phone: "شماره موبایل", email: "ایمیل (اختیاری)", submit: "فعال‌سازی گارانتی", sending: "در حال فعال‌سازی…",
+    name: "نام و نام خانوادگی", phone: "شماره موبایل", email: "ایمیل (اختیاری)", province: "استان", city: "شهر", gender: "جنسیت", male: "آقا", female: "خانم", submit: "فعال‌سازی گارانتی", sending: "در حال فعال‌سازی…",
     done: "گارانتی شما فعال شد.", owner: "موبایل ثبت‌شده",
-    invalid: "لطفاً نام و شماره موبایل معتبر (۰۹xxxxxxxxx) را وارد کنید.", taken: "این گارانتی پیش‌تر فعال شده است.", error: "خطایی رخ داد. لطفاً دوباره تلاش کنید.",
+    invalid: "لطفاً نام، شماره موبایل معتبر (۰۹xxxxxxxxx)، استان، شهر و جنسیت را کامل کنید.", taken: "این گارانتی پیش‌تر فعال شده است.", error: "خطایی رخ داد. لطفاً دوباره تلاش کنید.",
     back: "وارد کردن کد دیگر", contact: "تماس با پشتیبانی",
   },
 };
@@ -70,10 +72,14 @@ function CertificatePage() {
     const name = String(f.get("name")).trim();
     const phone = normalizeMobile(String(f.get("phone")));
     const email = String(f.get("email") ?? "").trim();
-    if (name.length < 2 || !phone || (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))) return setMsg("invalid");
+    const province = String(f.get("province") ?? "");
+    const city = String(f.get("city") ?? "").trim();
+    const gender = String(f.get("gender") ?? "") as Gender;
+    if (name.length < 2 || !phone || (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))
+      || !provinces.some((p) => p.fa === province) || city.length < 2 || (gender !== "male" && gender !== "female")) return setMsg("invalid");
     setBusy(true); setMsg(null);
     try {
-      const result = await api.activate({ code, name, phone, email });
+      const result = await api.activate({ code, name, phone, email, province, city, gender });
       setMsg(result === "activated" ? "done" : result === "invalid" ? "invalid" : result === "active" ? "taken" : "error");
       await qc.invalidateQueries({ queryKey: ["warranty", code] });
     } catch {
@@ -96,7 +102,14 @@ function CertificatePage() {
         {r && status && <Box icon={icons[status]} title={t.status[status]}>
           <dl className="mt-5 grid gap-4 text-sm sm:grid-cols-2">
             <Item k={t.model} v={r.model} ltr />
-            <Item k={t.finish} v={[r.case_band, r.dial].filter(Boolean).join(" · ") || "—"} ltr />
+            {(() => {
+              // Prefer the catalogue's translated colour names; fall back to the order's own wording.
+              const barcode = r.serial.split("-")[0] ?? "";
+              const v = models.flatMap((m) => m.variants).find((x) => x.barcodes.includes(barcode));
+              return v
+                ? <Item k={t.finish} v={[v.finish, v.dial, v.band].filter((x) => x !== undefined).map((x) => pick(x, locale)).join(" · ")} />
+                : <Item k={t.finish} v={[r.case_band, r.dial].filter(Boolean).join(" · ") || "—"} ltr />;
+            })()}
             <Item k={t.serial} v={r.serial} ltr />
             {r.activated_at && <Item k={t.from} v={formatDate(r.activated_at, locale)} />}
             {r.expires_at && status !== "void" && <Item k={t.until} v={formatDate(r.expires_at, locale)} />}
@@ -110,6 +123,18 @@ function CertificatePage() {
             <input name="name" required minLength={2} maxLength={120} autoComplete="name" aria-label={t.name} placeholder={t.name} className={`${field} sm:col-span-2`} />
             <input name="phone" required type="tel" inputMode="tel" maxLength={20} dir="ltr" autoComplete="tel" aria-label={t.phone} placeholder={`${t.phone} — 09…`} className={field} />
             <input name="email" type="email" maxLength={254} dir="ltr" autoComplete="email" aria-label={t.email} placeholder={t.email} className={field} />
+            <select name="province" required defaultValue="" aria-label={t.province} className={`${field} invalid:text-muted-foreground`}>
+              <option value="" disabled>{t.province}</option>
+              {provinces.map((p) => <option key={p.fa} value={p.fa}>{locale === "fa" ? p.fa : p.en}</option>)}
+            </select>
+            <input name="city" required minLength={2} maxLength={80} autoComplete="address-level2" aria-label={t.city} placeholder={t.city} className={field} />
+            <fieldset className="flex flex-wrap items-center gap-x-6 gap-y-2 px-2 sm:col-span-2">
+              <legend className="sr-only">{t.gender}</legend>
+              <span className="text-sm text-muted-foreground" aria-hidden>{t.gender}:</span>
+              {(["male", "female"] as const).map((g) => <label key={g} className="flex cursor-pointer items-center gap-2 text-sm">
+                <input type="radio" name="gender" value={g} required className="size-4 accent-primary" />{t[g]}
+              </label>)}
+            </fieldset>
           </div>
           <Button type="submit" className="mt-4" disabled={busy}>{busy ? t.sending : t.submit}</Button>
         </form>}

@@ -34,6 +34,7 @@ function dc_db(): PDO {
   $c = dc_config();
   if (!$c) dc_fail(503, 'not_installed');
   $pdo = dc_connect($c['db_host'] ?? 'localhost', $c['db_name'] ?? '', $c['db_user'] ?? '', $c['db_pass'] ?? '', (int) ($c['db_port'] ?? 3306));
+  dc_upgrade($pdo);
   return $pdo;
 }
 
@@ -45,6 +46,25 @@ function dc_connect(string $host, string $name, string $user, string $pass, int 
   ]);
   $pdo->exec("SET time_zone = '+00:00'");
   return $pdo;
+}
+
+const DC_PROVINCES = ['آذربایجان شرقی', 'آذربایجان غربی', 'اردبیل', 'اصفهان', 'البرز', 'ایلام', 'بوشهر', 'تهران', 'چهارمحال و بختیاری',
+  'خراسان جنوبی', 'خراسان رضوی', 'خراسان شمالی', 'خوزستان', 'زنجان', 'سمنان', 'سیستان و بلوچستان', 'فارس', 'قزوین', 'قم', 'کردستان',
+  'کرمان', 'کرمانشاه', 'کهگیلویه و بویراحمد', 'گلستان', 'گیلان', 'لرستان', 'مازندران', 'مرکزی', 'هرمزگان', 'همدان', 'یزد'];
+
+/**
+ * Brings a database created by an older version up to date, so an update only needs new files.
+ * Each step checks first, so this is cheap and safe to run on every request.
+ */
+function dc_upgrade(PDO $pdo): void {
+  $cols = $pdo->query("SHOW COLUMNS FROM dc_warranties LIKE 'owner_gender'")->fetch();
+  if (!$cols) {
+    $pdo->exec("ALTER TABLE dc_warranties
+      ADD COLUMN owner_province VARCHAR(40) NULL AFTER owner_email,
+      ADD COLUMN owner_city VARCHAR(80) NULL AFTER owner_province,
+      ADD COLUMN owner_gender ENUM('male','female') NULL AFTER owner_city,
+      ADD KEY dc_warranties_province (owner_province)");
+  }
 }
 
 function dc_now(): string { return gmdate('Y-m-d H:i:s'); }

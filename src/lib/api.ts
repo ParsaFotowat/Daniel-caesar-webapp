@@ -30,18 +30,23 @@ export type PublicWarranty = {
   expires_at: string | null;
   phone_hint: string | null;
 };
+export type Gender = "male" | "female";
 export type ActivateResult = "activated" | "invalid" | "not_found" | "active" | "void";
 
 export type Variant = { barcode: string; model_no: string; factory_no: string; case_band: string; dial: string; qty_ordered: number; serial_seq: number };
 export type Batch = { id: number; variant_barcode: string; model_no: string; qty: number; created_at: string };
 export type CodeRow = { id: number; serial: string; code: string; model: string; variant_barcode: string | null; status: string; case_band: string | null; dial: string | null };
-export type WarrantyRow = CodeRow & { owner_name: string | null; owner_phone: string | null; owner_email: string | null; activated_at: string | null; expires_at: string | null };
+export type WarrantyRow = CodeRow & {
+  owner_name: string | null; owner_phone: string | null; owner_email: string | null;
+  owner_province: string | null; owner_city: string | null; owner_gender: Gender | null;
+  activated_at: string | null; expires_at: string | null;
+};
 export type Message = { id: number; name: string; contact: string; topic: string; message: string; created_at: string };
 export type Stats = { total: number; pending: number; active: number; void: number };
 
 export const api = {
   lookup: (code: string) => call<{ warranty: PublicWarranty | null }>("lookup", { query: { code } }).then((r) => r.warranty),
-  activate: (body: { code: string; name: string; phone: string; email?: string }) => call<{ result: ActivateResult }>("activate", { body }).then((r) => r.result),
+  activate: (body: { code: string; name: string; phone: string; email?: string; province: string; city: string; gender: Gender }) => call<{ result: ActivateResult }>("activate", { body }).then((r) => r.result),
   contact: (body: { name: string; contact: string; topic: string; message: string }) => call<{ ok: true }>("contact", { body }),
 
   me: () => call<{ user: { username: string } | null }>("me").then((r) => r.user),
@@ -58,5 +63,6 @@ export const api = {
   codesForBatch: (batch: number) => call<CodeRow[]>("codes", { query: { batch } }),
   codesForModel: (model: string) => call<CodeRow[]>("codes", { query: { model } }),
   search: (term: string, status: string) => call<WarrantyRow[]>("search", { query: { term, status } }),
+  customers: () => call<WarrantyRow[]>("customers"),
   void: (id: number) => call<{ ok: true }>("void", { body: { id } }),
 };
