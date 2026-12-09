@@ -5,21 +5,24 @@ import type { CodeRow } from "@/lib/api";
 import { formatCode } from "@/lib/warranty";
 
 /**
- * QR warranty labels sized in millimetres.
- * "roll": label printer. Each printed page is one row of the roll (e.g. 3 labels across a 100 mm roll).
+ * QR warranty labels. Sizes are in centimetres and mean exactly what they mean in the
+ * shop's FastReport barcode template (Page Options), so the same numbers work in both:
+ * "roll": each printed page is one row of the roll — page width × label height, with one
+ *         label per column position.
  * "sheet": the same labels side by side on A4, for an office printer.
  */
 type Settings = {
   mode: "roll" | "sheet";
-  w: number; h: number;           // one label
-  roll: number; cols: number; gap: number; // roll width, labels across, gap between them
+  page: number;        // roll / page width (cm)
+  w: number; h: number; // one label (cm); h is also the page height
+  positions: string;   // left edge of each column (cm), e.g. "0, 3.7, 7.5"
   code: boolean; serial: boolean; model: boolean;
-  guides: boolean;                // print label outlines, for lining up a test print
+  guides: boolean;     // print label outlines, for lining up a test print
 };
 
-// The shop's roll: 100 mm wide, 3 labels across, each 30 mm wide × 40 mm tall.
-const DEFAULTS: Settings = { mode: "roll", w: 30, h: 40, roll: 100, cols: 3, gap: 3, code: true, serial: true, model: false, guides: false };
-const KEY = "dc-label-settings-v2";
+// The shop's label printer, copied from FastReport: page 11 × 3.5 cm, 3 columns 3.5 cm wide at 0 / 3.7 / 7.5 cm.
+const DEFAULTS: Settings = { mode: "roll", page: 11, w: 3.5, h: 3.5, positions: "0, 3.7, 7.5", code: true, serial: true, model: false, guides: false };
+const KEY = "dc-label-settings-v3";
 
 function load(): Settings {
   try {
@@ -29,9 +32,13 @@ function load(): Settings {
   return DEFAULTS;
 }
 
+const parsePositions = (text: string) =>
+  text.replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0)).replace(/[٫،]/g, (c) => (c === "٫" ? "." : ","))
+    .split(/[,\s]+/).map(Number).filter((n) => Number.isFinite(n) && n >= 0).slice(0, 6);
+
 const copy = {
-  en: { mode: "Printer", roll: "Label printer (roll)", sheet: "A4 sheet", width: "Label width (mm)", height: "Label height (mm)", rollW: "Roll width (mm)", cols: "Labels across", gap: "Gap (mm)", guides: "Print outlines (test)", reset: "Default (3 × 30×40)", show: "Print on label", code: "Code", serial: "Serial", model: "Model", qr: (mm: string) => `QR size: ${mm} mm`, tooSmall: "The QR would be under 12 mm and may not scan. Use a larger label or turn off some text.", tip: "In the print window choose your label printer, set paper size to the roll width × label height, margins to None and scale to 100%.", tooWide: "The labels and gaps are wider than the roll." },
-  fa: { mode: "چاپگر", roll: "لیبل پرینتر (رول)", sheet: "کاغذ A4", width: "عرض لیبل (میلی‌متر)", height: "ارتفاع لیبل (میلی‌متر)", rollW: "عرض رول (میلی‌متر)", cols: "تعداد لیبل در هر ردیف", gap: "فاصله بین لیبل‌ها (میلی‌متر)", guides: "چاپ کادر دور لیبل (برای تست)", reset: "پیش‌فرض (۳ تایی ۳۰×۴۰)", show: "روی برچسب چاپ شود", code: "کد", serial: "سریال", model: "مدل", qr: (mm: string) => `اندازه QR: ${mm} میلی‌متر`, tooSmall: "QR کوچک‌تر از ۱۲ میلی‌متر می‌شود و ممکن است اسکن نشود. لیبل بزرگ‌تر انتخاب کنید یا بعضی متن‌ها را خاموش کنید.", tip: "در پنجره چاپ، لیبل پرینتر را انتخاب کنید؛ Margins روی None و Scale روی 100 باشد.", tooWide: "مجموع عرض لیبل‌ها و فاصله‌ها از عرض رول بیشتر است." },
+  en: { mode: "Printer", roll: "Label printer (roll)", sheet: "A4 sheet", page: "Page width (cm)", width: "Label width (cm)", height: "Label height (cm)", positions: "Column positions (cm)", guides: "Print outlines (test)", reset: "Shop default (FastReport)", show: "Print on label", code: "Code", serial: "Serial", model: "Model", qr: (mm: string) => `QR size: ${mm} mm`, tooSmall: "The QR would be under 12 mm and may not scan. Use a larger label or turn off some text.", tip: "Same numbers as the FastReport template. In the print window: your label printer, paper size = page width × label height, Margins: None, Scale: 100, no headers and footers.", tooWide: "A column runs past the page width." },
+  fa: { mode: "چاپگر", roll: "لیبل پرینتر (رول)", sheet: "کاغذ A4", page: "عرض صفحه (سانتی‌متر)", width: "عرض لیبل (سانتی‌متر)", height: "ارتفاع لیبل (سانتی‌متر)", positions: "محل ستون‌ها (سانتی‌متر)", guides: "چاپ کادر دور لیبل (برای تست)", reset: "تنظیم پیش‌فرض فروشگاه (FastReport)", show: "روی برچسب چاپ شود", code: "کد", serial: "سریال", model: "مدل", qr: (mm: string) => `اندازه QR: ${mm} میلی‌متر`, tooSmall: "QR کوچک‌تر از ۱۲ میلی‌متر می‌شود و ممکن است اسکن نشود. لیبل بزرگ‌تر انتخاب کنید یا بعضی متن‌ها را خاموش کنید.", tip: "همان عددهای FastReport. در پنجره چاپ: لیبل پرینتر، سایز کاغذ = عرض صفحه × ارتفاع لیبل، Margins روی None، Scale روی 100 و تیک Headers and footers برداشته شود.", tooWide: "یکی از ستون‌ها از عرض صفحه بیرون می‌زند." },
 };
 
 export function WarrantyLabels({ rows, url, describe, locale, printLabel, closeLabel, onClose }: {
@@ -52,26 +59,38 @@ export function WarrantyLabels({ rows, url, describe, locale, printLabel, closeL
     return next;
   });
 
-  // Layout in millimetres. Wide labels put the text beside the QR, others under it.
-  const pad = Math.max(1.2, Math.min(s.w, s.h) * 0.06);
+  // Label layout in millimetres. Wide labels put the text beside the QR, others under it.
+  const W = s.w * 10, H = s.h * 10;
+  const pad = Math.max(1.2, Math.min(W, H) * 0.06);
   const lines = [s.code, s.serial, s.model].filter(Boolean).length;
-  const side = s.w >= s.h * 1.35;
-  const font = Math.min(2.8, Math.max(1.6, Math.min(s.w, s.h) * 0.085));
+  const side = W >= H * 1.35;
+  const font = Math.min(2.8, Math.max(1.6, Math.min(W, H) * 0.085));
   const textH = lines ? lines * font * 1.3 + 0.8 : 0;
-  const qr = side ? s.h - 2 * pad : Math.min(s.w - 2 * pad, s.h - 2 * pad - textH);
+  const qr = side ? H - 2 * pad : Math.min(W - 2 * pad, H - 2 * pad - textH);
   const mm = (n: number) => `${n.toFixed(2)}mm`;
 
-  const cols = s.mode === "roll" ? Math.max(1, s.cols) : 1;
-  const left = (s.roll - cols * s.w - (cols - 1) * s.gap) / 2;
-  const page = s.mode === "roll"
-    ? `@page { size: ${s.roll}mm ${s.h}mm; margin: 0; }`
-    : "@page { size: A4; margin: 8mm; }";
-  // Roll mode prints one row of the roll per page.
+  const positions = parsePositions(s.positions);
+  const cols = s.mode === "roll" ? Math.max(1, positions.length) : 1;
+  const overflow = s.mode === "roll" && positions.some((p) => p + s.w > s.page + 0.001);
+  const page = s.mode === "roll" ? `@page { size: ${s.page * 10}mm ${H}mm; margin: 0; }` : "@page { size: A4; margin: 8mm; }";
+  // Roll mode: one row of the roll per printed page.
   const rowsOf = s.mode === "roll" ? Array.from({ length: Math.ceil(rows.length / cols) }, (_, i) => rows.slice(i * cols, i * cols + cols)) : [rows];
-  const num = (k: "w" | "h" | "roll" | "cols" | "gap", min: number, max: number, label: string) => <label className="grid gap-1">{label}
-    <input name={`label-${k}`} type="number" min={min} max={max} step={k === "gap" ? 0.5 : 1} dir="ltr" className="min-h-10 w-24 rounded-lg border border-input bg-background px-2" value={s[k]}
-      onChange={(e) => { const n = Number(e.target.value); if (Number.isFinite(n)) update({ [k]: Math.max(min, Math.min(max, n)) }); }} />
+
+  const num = (k: "page" | "w" | "h", label: string) => <label className="grid gap-1">{label}
+    <input name={`label-${k}`} type="number" min={1} max={30} step={0.05} dir="ltr" className="min-h-10 w-24 rounded-lg border border-input bg-background px-2" value={s[k]}
+      onChange={(e) => { const n = Number(e.target.value); if (Number.isFinite(n) && n > 0) update({ [k]: Math.min(30, n) }); }} />
   </label>;
+
+  const label = (w: CodeRow, left?: number) => <div key={w.id} dir="ltr"
+    className={`dc-label flex overflow-hidden bg-white text-neutral-900 outline outline-1 outline-dashed ${s.guides ? "outline-neutral-600" : "outline-neutral-300 print:outline-0"} ${side ? "flex-row items-center" : "flex-col items-center justify-center"} ${left === undefined ? "flex-none" : "absolute top-0"}`}
+    style={{ width: mm(W), height: mm(H), padding: mm(pad), gap: mm(side ? pad : 0.6), outlineOffset: "-0.2mm", ...(left === undefined ? {} : { left: mm(left * 10) }) }}>
+    <QRCodeSVG value={url(w.code)} level="L" marginSize={0} size={256} style={{ width: mm(qr), height: mm(qr), flex: "none" }} />
+    {lines > 0 && <div className={`min-w-0 leading-[1.3] ${side ? "text-left" : "w-full text-center"}`} style={{ fontSize: mm(font) }}>
+      {s.code && <p className="truncate font-mono font-bold tracking-wide">{formatCode(w.code)}</p>}
+      {s.serial && <p className="truncate">{w.serial}</p>}
+      {s.model && <p className="truncate">{w.model} {describe(w.variant_barcode)}</p>}
+    </div>}
+  </div>;
 
   return <section className="rounded-lg border border-border bg-surface-soft p-6">
     <style>{`@media print { ${page} }`}</style>
@@ -82,9 +101,12 @@ export function WarrantyLabels({ rows, url, describe, locale, printLabel, closeL
             <option value="roll">{t.roll}</option><option value="sheet">{t.sheet}</option>
           </select>
         </label>
-        {num("w", 15, 120, t.width)}
-        {num("h", 15, 120, t.height)}
-        {s.mode === "roll" && <>{num("roll", 20, 120, t.rollW)}{num("cols", 1, 4, t.cols)}{num("gap", 0, 10, t.gap)}</>}
+        {s.mode === "roll" && num("page", t.page)}
+        {num("w", t.width)}
+        {num("h", t.height)}
+        {s.mode === "roll" && <label className="grid gap-1">{t.positions}
+          <input name="label-positions" dir="ltr" className="min-h-10 w-36 rounded-lg border border-input bg-background px-2" value={s.positions} onChange={(e) => update({ positions: e.target.value })} />
+        </label>}
         <fieldset className="flex flex-wrap items-center gap-3"><legend className="mb-1">{t.show}</legend>
           {(["code", "serial", "model"] as const).map((k) => <label key={k} className="flex items-center gap-1.5">
             <input name={`label-${k}`} type="checkbox" className="size-4 accent-primary" checked={s[k]} onChange={(e) => update({ [k]: e.target.checked })} />{t[k]}
@@ -95,24 +117,16 @@ export function WarrantyLabels({ rows, url, describe, locale, printLabel, closeL
       </div>
       <p className="text-sm text-muted-foreground">{t.qr(qr.toFixed(1))} · {t.tip}</p>
       {qr < 12 && <p role="alert" className="text-sm text-destructive">{t.tooSmall}</p>}
-      {s.mode === "roll" && left < 0 && <p role="alert" className="text-sm text-destructive">{t.tooWide}</p>}
+      {overflow && <p role="alert" className="text-sm text-destructive">{t.tooWide}</p>}
       <div className="flex gap-2"><Button onClick={() => window.print()}>{printLabel} ({rows.length})</Button><Button variant="ghost" onClick={onClose}>{closeLabel}</Button></div>
     </div>
 
-    <div className="print-area mt-6 grid gap-3 print:mt-0 print:block" data-mode={s.mode}>
-      {rowsOf.map((row, r) => <div key={r} className={`dc-row flex flex-wrap ${s.mode === "roll" ? "w-fit bg-neutral-100 print:bg-white" : "gap-3 print:gap-[2mm]"}`}
-        style={s.mode === "roll" ? { width: `${s.roll}mm`, height: `${s.h}mm`, paddingInlineStart: mm(Math.max(0, left)), columnGap: mm(s.gap), flexWrap: "nowrap" } : undefined} dir="ltr">
-        {row.map((w) => <div key={w.id} dir="ltr"
-          className={`dc-label flex flex-none overflow-hidden bg-white text-neutral-900 outline outline-1 outline-dashed ${s.guides ? "outline-neutral-500" : "outline-neutral-300 print:outline-0"} ${side ? "flex-row items-center" : "flex-col items-center justify-center"}`}
-          style={{ width: `${s.w}mm`, height: `${s.h}mm`, padding: mm(pad), gap: mm(side ? pad : 0.6), outlineOffset: "-0.2mm" }}>
-          <QRCodeSVG value={url(w.code)} level="L" marginSize={0} size={256} style={{ width: mm(qr), height: mm(qr), flex: "none" }} />
-          {lines > 0 && <div className={`min-w-0 leading-[1.3] ${side ? "text-left" : "w-full text-center"}`} style={{ fontSize: mm(font) }}>
-            {s.code && <p className="truncate font-mono font-bold tracking-wide">{formatCode(w.code)}</p>}
-            {s.serial && <p className="truncate">{w.serial}</p>}
-            {s.model && <p className="truncate">{w.model} {describe(w.variant_barcode)}</p>}
-          </div>}
-        </div>)}
-      </div>)}
+    <div className="print-area mt-6 grid justify-start gap-3 print:mt-0 print:block" data-mode={s.mode}>
+      {s.mode === "roll"
+        ? rowsOf.map((row, r) => <div key={r} dir="ltr" className="dc-row relative overflow-hidden bg-neutral-100 print:bg-white" style={{ width: mm(s.page * 10), height: mm(H) }}>
+            {row.map((w, i) => label(w, positions[i] ?? 0))}
+          </div>)
+        : <div dir="ltr" className="dc-row flex flex-wrap gap-3 print:gap-[2mm]">{rows.map((w) => label(w))}</div>}
     </div>
   </section>;
 }
