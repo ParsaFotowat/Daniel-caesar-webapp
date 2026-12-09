@@ -237,6 +237,7 @@ function Panel({ t, username }: { t: Copy; username: string }) {
 
     <section><h2 className="font-display text-2xl">{t.messages}</h2><ul className="mt-4 space-y-3">{msgs.data?.map((m) => <li key={m.id} className="rounded-lg border border-border p-4 text-sm"><p className="font-semibold">{m.name} · <span dir="ltr">{m.contact}</span> · {m.topic} · <span className="font-normal text-muted-foreground">{formatDate(m.created_at, locale)}</span></p><p className="mt-1 whitespace-pre-line text-muted-foreground">{m.message}</p></li>)}</ul></section>
 
+    <PricesPanel />
     <ChangePassword t={t} />
     <Button variant="outline" onClick={signOut}>{t.signOut}</Button>
   </div>;
@@ -264,5 +265,52 @@ function ChangePassword({ t }: { t: Copy }) {
       <Button type="submit" variant="outline">{t.savePw}</Button>
     </form>
     {msg && <p className={`mt-3 text-sm ${msg.ok ? "text-primary" : "text-destructive"}`}>{msg.text}</p>}
+  </section>;
+}
+
+const priceCopy = {
+  en: { title: "Prices from Holoo", body: "The sync program on the shop PC sends Holoo's sale price (Sel_Price) for every 2600000… barcode. The site shows it in toman with this markup.", markup: "Markup (%)", save: "Save", saved: "Saved.", count: (n: number) => `${n} prices received`, last: "Last sync", never: "never", key: "Sync key", keyNone: "No key yet: create one and put it in the sync program's settings.", keySet: "A key is set. Creating a new one stops the old key working.", newKey: "Create new key", shownOnce: "Copy this key into SyncKey in holoo-price-sync.ps1 — it is shown only once:", example: (rial: string, toman: string) => `Example: ${rial} rial in Holoo → ${toman} toman on the site` },
+  fa: { title: "قیمت‌ها از هلو", body: "برنامه همگام‌سازی روی کامپیوتر فروشگاه، قیمت فروش ۱ (Sel_Price) همه کالاهای ۲۶۰۰۰۰۰… را از هلو به سایت می‌فرستد. سایت آن را با این درصد افزایش و به تومان نشان می‌دهد.", markup: "درصد افزایش", save: "ذخیره", saved: "ذخیره شد.", count: (n: number) => `${n.toLocaleString("fa-IR")} قیمت دریافت شده`, last: "آخرین همگام‌سازی", never: "هنوز انجام نشده", key: "کلید همگام‌سازی", keyNone: "هنوز کلیدی ساخته نشده: یک کلید بسازید و در تنظیمات برنامه همگام‌سازی بگذارید.", keySet: "کلید ساخته شده است. ساختن کلید جدید، کلید قبلی را از کار می‌اندازد.", newKey: "ساخت کلید جدید", shownOnce: "این کلید را در خط SyncKey فایل holoo-price-sync.ps1 بگذارید. فقط همین یک بار نمایش داده می‌شود:", example: (rial: string, toman: string) => `مثال: ${rial} ریال در هلو ← ${toman} تومان در سایت` },
+};
+
+function PricesPanel() {
+  const { locale } = useLanguage();
+  const t = priceCopy[locale];
+  const qc = useQueryClient();
+  const q = useQuery({ queryKey: ["admin-price-settings"], queryFn: api.priceSettings });
+  const [markup, setMarkup] = useState<string | null>(null);
+  const [note, setNote] = useState("");
+  const [key, setKey] = useState("");
+  const value = markup ?? String(q.data?.markup ?? 60);
+  const n = (x: number) => x.toLocaleString(locale === "fa" ? "fa-IR" : "en-US");
+  async function save(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    try { await api.savePriceSettings(Number(value)); setNote(t.saved); setMarkup(null); await qc.invalidateQueries({ queryKey: ["admin-price-settings"] }); await qc.invalidateQueries({ queryKey: ["prices"] }); }
+    catch { setNote("✕"); }
+  }
+  async function newKey() {
+    if (q.data?.key_set && !window.confirm(t.keySet)) return;
+    setKey(await api.newSyncKey());
+    await qc.invalidateQueries({ queryKey: ["admin-price-settings"] });
+  }
+  const sample = 10_000_000;
+  return <section>
+    <h2 className="font-display text-2xl">{t.title}</h2>
+    <p className="mt-2 max-w-2xl text-sm leading-7 text-muted-foreground">{t.body}</p>
+    <form onSubmit={save} className="mt-4 flex flex-wrap items-end gap-3">
+      <label className="grid gap-1 text-sm">{t.markup}
+        <input type="number" min={0} max={500} step="any" dir="ltr" value={value} onChange={(e) => setMarkup(e.target.value)} className={`${field} w-28`} />
+      </label>
+      <Button type="submit" variant="outline">{t.save}</Button>
+      {note && <span className="text-sm text-primary">{note}</span>}
+    </form>
+    <p className="mt-2 text-xs text-muted-foreground">{t.example(n(sample), n(Math.round(sample * (1 + Number(value || 0) / 100) / 10)))}</p>
+    <p className="mt-4 text-sm">{q.data ? t.count(q.data.count) : "…"} · {t.last}: {q.data?.last_sync ? formatDate(q.data.last_sync, locale) + " " + new Date(q.data.last_sync).toLocaleTimeString(locale === "fa" ? "fa-IR" : "en-US", { hour: "2-digit", minute: "2-digit" }) : t.never}</p>
+    <div className="mt-4 rounded-lg border border-border p-4 text-sm">
+      <p className="font-semibold">{t.key}</p>
+      <p className="mt-1 text-muted-foreground">{q.data?.key_set ? t.keySet : t.keyNone}</p>
+      <Button variant="outline" className="mt-3" onClick={newKey}>{t.newKey}</Button>
+      {key && <div className="mt-3"><p className="text-muted-foreground">{t.shownOnce}</p><code className="mt-1 block select-all break-all rounded bg-muted px-3 py-2 font-mono" dir="ltr">{key}</code></div>}
+    </div>
   </section>;
 }

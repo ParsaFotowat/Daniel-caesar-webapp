@@ -57,6 +57,16 @@ const DC_PROVINCES = ['آذربایجان شرقی', 'آذربایجان غرب�
  * Each step checks first, so this is cheap and safe to run on every request.
  */
 function dc_upgrade(PDO $pdo): void {
+  // v3: prices from Holoo and simple key/value settings.
+  $pdo->exec("CREATE TABLE IF NOT EXISTS dc_prices (
+    barcode    VARCHAR(20) NOT NULL PRIMARY KEY,
+    base_rial  BIGINT UNSIGNED NOT NULL,
+    updated_at DATETIME NOT NULL
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+  $pdo->exec("CREATE TABLE IF NOT EXISTS dc_settings (
+    name  VARCHAR(40)  NOT NULL PRIMARY KEY,
+    value VARCHAR(255) NOT NULL
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
   $cols = $pdo->query("SHOW COLUMNS FROM dc_warranties LIKE 'owner_gender'")->fetch();
   if (!$cols) {
     $pdo->exec("ALTER TABLE dc_warranties
@@ -66,6 +76,20 @@ function dc_upgrade(PDO $pdo): void {
       ADD KEY dc_warranties_province (owner_province)");
   }
 }
+
+function dc_setting(string $name, ?string $default = null): ?string {
+  $q = dc_db()->prepare('SELECT value FROM dc_settings WHERE name = ?');
+  $q->execute([$name]);
+  $v = $q->fetchColumn();
+  return $v === false ? $default : (string) $v;
+}
+
+function dc_set_setting(string $name, string $value): void {
+  dc_db()->prepare('INSERT INTO dc_settings (name, value) VALUES (?, ?) ON DUPLICATE KEY UPDATE value = VALUES(value)')->execute([$name, $value]);
+}
+
+/** Percentage added to Holoo's sale price for the website. */
+function dc_markup(): float { return (float) dc_setting('price_markup', '60'); }
 
 function dc_now(): string { return gmdate('Y-m-d H:i:s'); }
 

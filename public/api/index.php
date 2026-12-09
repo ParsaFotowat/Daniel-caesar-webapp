@@ -17,8 +17,8 @@ $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 // Writes must come from the site's own pages: browsers only send this header from same-origin script.
 if ($method === 'POST' && ($_SERVER['HTTP_X_DC'] ?? '') !== '1') dc_fail(403, 'forbidden');
 
-$get = ['lookup', 'me', 'stats', 'variants', 'batches', 'codes', 'search', 'customers', 'messages'];
-$post = ['activate', 'contact', 'login', 'logout', 'make_batch', 'make_model', 'void', 'password'];
+$get = ['lookup', 'prices', 'me', 'stats', 'variants', 'batches', 'codes', 'search', 'customers', 'messages', 'price_settings'];
+$post = ['activate', 'contact', 'login', 'logout', 'make_batch', 'make_model', 'void', 'password', 'price_settings', 'sync_key', 'sync_prices'];
 if (!in_array($action, $method === 'POST' ? $post : $get, true)) dc_fail(404, 'unknown_action');
 
 $db = dc_db();
@@ -86,6 +86,67 @@ switch ($action) {
     $db->prepare('INSERT INTO dc_messages (name, contact, topic, message, ip, created_at) VALUES (?, ?, ?, ?, ?, ?)')
       ->execute([$name, $contact, dc_str($in, 'topic', 80), $message, dc_ip(), dc_now()]);
     dc_json(['ok' => true]);
+  }
+
+  case 'prices': {
+    // Toman per barcode: Holoo sale price (rial) + markup, ÷ 10.
+    $factor = (1 + dc_markup() / 100) / 10;
+    $out = [];
+    foreach ($db->query('SELECT barcode, base_rial FROM dc_prices WHERE base_rial > 0') as $r) {
+      $out[$r['barcode']] = (int) round((int) $r['base_rial'] * $factor);
+    }
+    header('Cache-Control: public, max-age=120');
+    http_response_code(200);
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode(['prices' => (object) $out]);
+    exit;
+  }
+
+  case 'sync_prices': {
+    // Called by the sync script on the shop PC (holoo-price-sync.ps1) with the key from the staff panel.
+    dc_throttle('sync', 60, 3600);
+    $hash = dc_setting('sync_key_hash');
+    $key = (string) ($_SERVER['HTTP_X_DC_KEY'] ?? '');
+    if (!$hash || $key === '' || !hash_equals($hash, hash('sha256', $key))) dc_fail(401, 'bad_key');
+    $rows = is_array($in['prices'] ?? null) ? $in['prices'] : [];
+    $now = dc_now();
+    $up = $db->prepare('INSERT INTO dc_prices (barcode, base_rial, updated_at) VALUES (?, ?, ?)
+      ON DUPLICATE KEY UPDATE base_rial = VALUES(base_rial), updated_at = VALUES(updated_at)');
+    $n = 0;
+    $db->beginTransaction();
+    foreach (array_slice($rows, 0, 20000) as $r) {
+      $b = is_array($r) ? (string) ($r['b'] ?? '') : '';
+      $p = is_array($r) && is_numeric($r['p'] ?? null) ? (int) round((float) $r['p']) : -1;
+      if (!preg_match('/^\d{6,20}$/', $b) || $p < 0) continue;
+      $up->execute([$b, $p, $now]);
+      $n++;
+    }
+    $db->commit();
+    dc_set_setting('last_price_sync', $now);
+    dc_json(['ok' => true, 'saved' => $n]);
+  }
+
+  case 'price_settings': {
+    dc_require_staff();
+    if ($method === 'POST') {
+      $m = $in['markup'] ?? null;
+      if (!is_numeric($m) || (float) $m < 0 || (float) $m > 500) dc_fail(400, 'bad_markup');
+      dc_set_setting('price_markup', (string) (float) $m);
+    }
+    dc_json([
+      'markup' => dc_markup(),
+      'count' => (int) $db->query('SELECT COUNT(*) FROM dc_prices')->fetchColumn(),
+      'last_sync' => dc_iso(dc_setting('last_price_sync')),
+      'key_set' => dc_setting('sync_key_hash') !== null,
+    ]);
+  }
+
+  case 'sync_key': {
+    // A new key for the sync script. Only its hash is stored; the key is shown once.
+    dc_require_staff();
+    $key = rtrim(strtr(base64_encode(random_bytes(24)), '+/', '-_'), '=');
+    dc_set_setting('sync_key_hash', hash('sha256', $key));
+    dc_json(['key' => $key]);
   }
 
   // ---- Staff session -----------------------------------------------------

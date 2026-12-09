@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { useState } from "react";
+import { usePrices, variantPrice } from "@/lib/prices";
 import {
   formatNumber,
   genderLabels,
@@ -75,6 +76,8 @@ export function WatchCard({ model }: { model: WatchModel }) {
   const t = copy[locale];
   const [code, setCode] = useState(model.defaultCode);
   const variant = getVariant(model, code);
+  const prices = usePrices();
+  const price = variantPrice(prices.data, variant);
   const colourLabel = (c: string) => `${t.colour} ${c}`;
 
   return (
@@ -137,9 +140,11 @@ export function WatchCard({ model }: { model: WatchModel }) {
 
         <div className="mt-auto flex items-center justify-between gap-2 pt-3">
           <span className="text-sm font-extrabold text-foreground sm:text-base">
-            {model.price ? (
+            {prices.isPending ? (
+              <span className="inline-block h-4 w-20 animate-pulse rounded bg-muted" aria-hidden />
+            ) : price !== undefined ? (
               <>
-                {formatNumber(model.price, locale)}{" "}
+                {formatNumber(price, locale)}{" "}
                 <small className="font-normal text-muted-foreground">{t.toman}</small>
               </>
             ) : (

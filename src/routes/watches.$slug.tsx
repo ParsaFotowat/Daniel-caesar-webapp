@@ -14,6 +14,7 @@ import {
 import { pick, useLanguage } from "@/lib/i18n";
 import { WARRANTY_YEARS } from "@/lib/warranty";
 import { absolute, brand, breadcrumbs, canonical } from "@/lib/seo";
+import { usePrices, variantPrice } from "@/lib/prices";
 
 export const Route = createFileRoute("/watches/$slug")({
   validateSearch: (s: Record<string, unknown>): { c?: string | undefined } => ({
@@ -130,6 +131,8 @@ function WatchDetail() {
   const t = copy[locale];
   const model = getModel(slug)!;
   const variant = getVariant(model, c);
+  const prices = usePrices();
+  const price = variantPrice(prices.data, variant);
   const choose = (code: string) =>
     navigate({ search: { c: code }, replace: true, resetScroll: false });
   const related = models
@@ -210,9 +213,11 @@ function WatchDetail() {
             </p>
 
             <p className="mt-6 text-2xl font-extrabold text-foreground">
-              {model.price ? (
+              {prices.isPending ? (
+                <span className="inline-block h-7 w-40 animate-pulse rounded bg-muted" aria-hidden />
+              ) : price !== undefined ? (
                 <>
-                  {formatNumber(model.price, locale)}{" "}
+                  {formatNumber(price, locale)}{" "}
                   <small className="text-base font-normal text-muted-foreground">{t.toman}</small>
                 </>
               ) : (

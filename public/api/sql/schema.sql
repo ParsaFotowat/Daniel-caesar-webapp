@@ -85,6 +85,19 @@ CREATE TABLE IF NOT EXISTS dc_messages (
   created_at DATETIME     NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Sale prices sent from Holoo (ARTICLE.Sel_Price, rial) by the shop PC's sync script.
+CREATE TABLE IF NOT EXISTS dc_prices (
+  barcode    VARCHAR(20) NOT NULL PRIMARY KEY,
+  base_rial  BIGINT UNSIGNED NOT NULL,
+  updated_at DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Key/value settings: price_markup, sync_key_hash, last_price_sync.
+CREATE TABLE IF NOT EXISTS dc_settings (
+  name  VARCHAR(40)  NOT NULL PRIMARY KEY,
+  value VARCHAR(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- Simple per-IP rate limiting for sign-in, activation and the contact form.
 CREATE TABLE IF NOT EXISTS dc_throttle (
   ip           VARCHAR(45) NOT NULL,

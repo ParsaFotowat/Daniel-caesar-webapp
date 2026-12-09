@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>راهنمای ارسال قیمت از هلو به سایت</title>
+<style>
+  body { margin: 0; background: #fff; color: #1a1a1a; font: 16px/2 Vazirmatn, "Segoe UI", Tahoma, sans-serif; }
+  header { background: #C8102E; color: #fff; padding: 24px 16px; }
+  header div, main { max-width: 760px; margin: 0 auto; }
+  header h1 { margin: 0; font-size: 22px; }
+  main { padding: 20px 16px 60px; }
+  h2 { color: #C8102E; font-size: 19px; margin: 30px 0 6px; }
+  code, .ltr { direction: ltr; unicode-bidi: embed; font-family: Consolas, monospace; background: #f5f5f5; padding: 1px 6px; border-radius: 4px; font-size: 14px; }
+  pre { direction: ltr; text-align: left; background: #f5f5f5; padding: 12px; border-radius: 8px; overflow: auto; font-size: 13px; line-height: 1.6; }
+  .note { background: #fbf3f4; border-inline-start: 4px solid #C8102E; padding: 10px 14px; border-radius: 8px; margin: 14px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; } td, th { border: 1px solid #eee; padding: 6px 10px; text-align: start; vertical-align: top; } th { background: #fafafa; }
+</style>
+</head>
+<body>
+<header><div><h1>ارسال خودکار قیمت از هلو به سایت دنیل سزار</h1></div></header>
+<main>
+<p>این برنامه روی <strong>کامپیوتری که SQL هلو روی آن است</strong> اجرا می‌شود. هر بار قیمت فروش ۱ (<code>Sel_Price</code>) همه کالاهایی را که کدشان با <code>2600000</code> شروع می‌شود از جدول <code>ARTICLE</code> می‌خواند و به سایت می‌فرستد. سایت ۶۰٪ (یا هر درصدی که در پنل بگذارید) اضافه می‌کند و به تومان نشان می‌دهد.</p>
+<div class="note">برنامه فقط از هلو <strong>می‌خواند</strong> و هیچ چیزی در هلو تغییر نمی‌دهد. نیاز به نصب هیچ نرم‌افزاری ندارد (از PowerShell خود ویندوز استفاده می‌کند).</div>
+
+<h2>۱. ساخت کلید در پنل سایت</h2>
+<ol>
+  <li>وارد <code>daniel-caesar.com/admin</code> شوید و به بخش <strong>«قیمت‌ها از هلو»</strong> بروید.</li>
+  <li><strong>ساخت کلید جدید</strong> را بزنید و کلیدی را که نشان می‌دهد کپی کنید (فقط یک بار نشان داده می‌شود).</li>
+</ol>
+
+<h2>۲. تنظیم برنامه</h2>
+<ol>
+  <li>پوشه <code>holoo-price-sync</code> را روی کامپیوتر هلو در جای ثابتی بگذارید، مثلاً <code>C:\DanielCaesar\holoo-price-sync</code>.</li>
+  <li>روی فایل <code>holoo-price-sync.ps1</code> کلیک راست کنید ← <strong>Open with ← Notepad</strong>.</li>
+  <li>بخش بالای فایل (<span class="ltr">SETTINGS</span>) را پر کنید:
+    <table>
+      <tr><th>خط</th><th>چه بنویسید</th></tr>
+      <tr><td><code>$SqlServer</code></td><td>نام سرور SQL هلو. همان چیزی که در صفحه ورود SQL Server Management Studio می‌بینید؛ مثلاً <code>.\HOLOO</code> یا <code>(local)</code> یا <code>.\SQLEXPRESS</code></td></tr>
+      <tr><td><code>$Database</code></td><td>نام دیتابیس هلو؛ مثلاً <code>Holoo1</code></td></tr>
+      <tr><td><code>$SqlUser</code> و <code>$SqlPassword</code></td><td>اگر با کاربر ویندوز به SQL وصل می‌شوید خالی بماند. اگر با <code>sa</code> وصل می‌شوید، نام کاربری و رمز را بنویسید.</td></tr>
+      <tr><td><code>$SyncKey</code></td><td>کلیدی که از پنل سایت کپی کردید (بین دو علامت <code>'</code>).</td></tr>
+    </table>
+  </li>
+  <li>ذخیره کنید (Ctrl + S).</li>
+</ol>
+<p><code>$PriceColumn</code> روی <code>Sel_Price</code> است و <code>$CodeColumn</code> روی <code>auto</code>؛ برنامه خودش ستونی را که کدهای ۲۶۰۰۰۰۰ در آن است پیدا می‌کند و در فایل <code>code-column.txt</code> یادداشت می‌کند.</p>
+
+<h2>۳. اجرای آزمایشی</h2>
+<ol>
+  <li>روی <code>run-now.bat</code> دوبار کلیک کنید.</li>
+  <li>اگر درست باشد، این پیام را می‌بینید:
+    <pre>OK: read 611 prices from Holoo, site answered {"ok":true,"saved":611}</pre></li>
+  <li>سایت را باز کنید؛ قیمت‌ها زیر ساعت‌ها نشان داده می‌شود. در پنل هم «آخرین همگام‌سازی» به‌روز می‌شود.</li>
+</ol>
+
+<h2>۴. اجرای خودکار هر ۳۰ دقیقه</h2>
+<p>روی <code>install-every-30-minutes.bat</code> دوبار کلیک کنید. از این به بعد ویندوز هر ۳۰ دقیقه (وقتی کامپیوتر روشن است) قیمت‌ها را به سایت می‌فرستد. برای حذفش:</p>
+<pre>schtasks /Delete /TN "DanielCaesar Price Sync" /F</pre>
+
+<h2>اگر خطا داد</h2>
+<p>نتیجه هر اجرا در فایل <code>sync-log.txt</code> کنار برنامه نوشته می‌شود.</p>
+<table>
+  <tr><th>پیام</th><th>راه‌حل</th></tr>
+  <tr><td><span class="ltr">Put the sync key…</span></td><td>کلید پنل را در <code>$SyncKey</code> نگذاشته‌اید.</td></tr>
+  <tr><td><span class="ltr">A network-related … / Login failed</span></td><td>نام سرور، دیتابیس یا کاربر/رمز SQL درست نیست.</td></tr>
+  <tr><td><span class="ltr">(401) Unauthorized</span></td><td>کلید اشتباه است یا در پنل کلید جدید ساخته‌اید؛ کلید تازه را بگذارید.</td></tr>
+  <tr><td><span class="ltr">No column in ARTICLE holds 2600000…</span></td><td>نام ستون کد را دستی در <code>$CodeColumn</code> بنویسید.</td></tr>
+  <tr><td><span class="ltr">running scripts is disabled</span></td><td>برنامه را فقط با <code>run-now.bat</code> اجرا کنید، نه با دوبار کلیک روی ps1.</td></tr>
+</table>
+<p>اگر بعداً ستون کد را عوض کردید، فایل <code>code-column.txt</code> را پاک کنید تا دوباره پیدا شود.</p>
+</main>
+</body>
+</html>
