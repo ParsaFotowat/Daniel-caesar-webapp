@@ -38,8 +38,8 @@ const parsePositions = (text: string) =>
     .split(/[,\s]+/).map(Number).filter((n) => Number.isFinite(n) && n >= 0).slice(0, 6);
 
 const copy = {
-  en: { mode: "Printer", roll: "Label printer (roll)", sheet: "A4 sheet", page: "Page width (cm)", width: "Label width (cm)", height: "Label height (cm)", positions: "Column positions (cm)", guides: "Print outlines (test)", reset: "Shop default (FastReport)", rotate: "Rotate (if it prints sideways)", none: "None", show: "Print on label", code: "Code", serial: "Serial", model: "Model", qr: (mm: string) => `QR size: ${mm} mm`, tooSmall: "The QR would be under 12 mm and may not scan. Use a larger label or turn off some text.", tip: "Same numbers as the FastReport template. In the print window: your label printer, paper size = page width × label height, Margins: None, Scale: 100, no headers and footers.", tooWide: "A column runs past the page width." },
-  fa: { mode: "چاپگر", roll: "لیبل پرینتر (رول)", sheet: "کاغذ A4", page: "عرض صفحه (سانتی‌متر)", width: "عرض لیبل (سانتی‌متر)", height: "ارتفاع لیبل (سانتی‌متر)", positions: "محل ستون‌ها (سانتی‌متر)", guides: "چاپ کادر دور لیبل (برای تست)", reset: "تنظیم پیش‌فرض فروشگاه (FastReport)", rotate: "چرخش (اگر کج چاپ شد)", none: "بدون چرخش", show: "روی برچسب چاپ شود", code: "کد", serial: "سریال", model: "مدل", qr: (mm: string) => `اندازه QR: ${mm} میلی‌متر`, tooSmall: "QR کوچک‌تر از ۱۲ میلی‌متر می‌شود و ممکن است اسکن نشود. لیبل بزرگ‌تر انتخاب کنید یا بعضی متن‌ها را خاموش کنید.", tip: "در پنجره چاپ: لیبل پرینتر، سایز کاغذ ۱۱×۳.۵، Margins روی None، Scale روی 100 و حتماً تیک Headers and footers برداشته شود.", tooWide: "یکی از ستون‌ها از عرض صفحه بیرون می‌زند." },
+  en: { mode: "Printer", roll: "Label printer (roll)", sheet: "A4 sheet", page: "Page width (cm)", width: "Label width (cm)", height: "Label height (cm)", positions: "Column positions (cm)", guides: "Print outlines (test)", reset: "Shop default (FastReport)", rotate: "Rotate (if it prints sideways)", none: "None", show: "Print on label", code: "Code", serial: "Serial", model: "Model", qr: (mm: string) => `QR size: ${mm} mm`, tooSmall: "The QR would be under 12 mm and may not scan. Use a larger label or turn off some text.", tip: "Same numbers as the FastReport template. In the print window: your label printer, paper size = page width × label height, Margins: None, Scale: 100, no headers and footers.", tooWide: "A column runs past the page width.", pdf: "Print-ready PDF (recommended)", pdfBusy: "Building PDF…", pdfTip: "The PDF has the exact label size and no browser headers: open it, press Print, choose the label printer and \"Actual size\"." },
+  fa: { mode: "چاپگر", roll: "لیبل پرینتر (رول)", sheet: "کاغذ A4", page: "عرض صفحه (سانتی‌متر)", width: "عرض لیبل (سانتی‌متر)", height: "ارتفاع لیبل (سانتی‌متر)", positions: "محل ستون‌ها (سانتی‌متر)", guides: "چاپ کادر دور لیبل (برای تست)", reset: "تنظیم پیش‌فرض فروشگاه (FastReport)", rotate: "چرخش (اگر کج چاپ شد)", none: "بدون چرخش", show: "روی برچسب چاپ شود", code: "کد", serial: "سریال", model: "مدل", qr: (mm: string) => `اندازه QR: ${mm} میلی‌متر`, tooSmall: "QR کوچک‌تر از ۱۲ میلی‌متر می‌شود و ممکن است اسکن نشود. لیبل بزرگ‌تر انتخاب کنید یا بعضی متن‌ها را خاموش کنید.", tip: "در پنجره چاپ: لیبل پرینتر، سایز کاغذ ۱۱×۳.۵، Margins روی None، Scale روی 100 و حتماً تیک Headers and footers برداشته شود.", tooWide: "یکی از ستون‌ها از عرض صفحه بیرون می‌زند.", pdf: "فایل PDF آماده چاپ (پیشنهادی)", pdfBusy: "در حال ساخت PDF…", pdfTip: "PDF دقیقاً اندازه لیبل است و نوشته اضافه مرورگر ندارد: بازش کنید، Print بزنید، لیبل پرینتر را انتخاب کنید و اندازه را روی Actual size بگذارید." },
 };
 
 export function WarrantyLabels({ rows, url, describe, locale, printLabel, closeLabel, onClose }: {
@@ -79,6 +79,20 @@ export function WarrantyLabels({ rows, url, describe, locale, printLabel, closeL
   const page = s.mode === "roll" ? `@page { size: ${turned ? `${H}mm ${PW}mm` : `${PW}mm ${H}mm`}; margin: 0; }` : "@page { size: A4; margin: 8mm; }";
   // Roll mode: one row of the roll per printed page.
   const rowsOf = s.mode === "roll" ? Array.from({ length: Math.ceil(rows.length / cols) }, (_, i) => rows.slice(i * cols, i * cols + cols)) : [rows];
+
+  const [pdfBusy, setPdfBusy] = useState(false);
+  async function openPdf() {
+    setPdfBusy(true);
+    try {
+      const { labelPdf } = await import("@/lib/label-pdf");
+      const doc = labelPdf(rows, { mode: s.mode, pageW: PW, w: W, h: H, positions: positions.map((p) => p * 10), rotate: s.rotate, code: s.code, serial: s.serial, model: s.model, guides: s.guides, url, describe });
+      const name = `labels-${rows[0]?.serial ?? "dc"}.pdf`;
+      const tab = window.open(doc.output("bloburl").toString(), "_blank");
+      if (!tab) doc.save(name); // pop-up blocked: download instead
+    } finally {
+      setPdfBusy(false);
+    }
+  }
 
   const num = (k: "page" | "w" | "h", label: string) => <label className="grid gap-1">{label}
     <input name={`label-${k}`} type="number" min={1} max={30} step={0.05} dir="ltr" className="min-h-10 w-24 rounded-lg border border-input bg-background px-2" value={s[k]}
@@ -127,7 +141,8 @@ export function WarrantyLabels({ rows, url, describe, locale, printLabel, closeL
       <p className="text-sm text-muted-foreground">{t.qr(qr.toFixed(1))} · {t.tip}</p>
       {qr < 12 && <p role="alert" className="text-sm text-destructive">{t.tooSmall}</p>}
       {overflow && <p role="alert" className="text-sm text-destructive">{t.tooWide}</p>}
-      <div className="flex gap-2"><Button onClick={() => window.print()}>{printLabel} ({rows.length})</Button><Button variant="ghost" onClick={onClose}>{closeLabel}</Button></div>
+      <p className="text-sm text-muted-foreground">{t.pdfTip}</p>
+      <div className="flex flex-wrap gap-2"><Button disabled={pdfBusy} onClick={openPdf}>{pdfBusy ? t.pdfBusy : `${t.pdf} (${rows.length})`}</Button><Button variant="outline" onClick={() => window.print()}>{printLabel}</Button><Button variant="ghost" onClick={onClose}>{closeLabel}</Button></div>
     </div>
 
     <div className="print-area mt-6 grid justify-start gap-3 print:mt-0 print:block" data-mode={s.mode}>
