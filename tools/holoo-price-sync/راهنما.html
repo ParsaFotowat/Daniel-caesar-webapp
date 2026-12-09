@@ -39,7 +39,6 @@
       <tr><td><code>$SqlServer</code></td><td>نام سرور SQL هلو. همان چیزی که در صفحه ورود SQL Server Management Studio می‌بینید؛ مثلاً <code>.\HOLOO</code> یا <code>(local)</code> یا <code>.\SQLEXPRESS</code></td></tr>
       <tr><td><code>$Database</code></td><td>نام دیتابیس هلو؛ مثلاً <code>Holoo1</code></td></tr>
       <tr><td><code>$SqlUser</code> و <code>$SqlPassword</code></td><td>اگر با کاربر ویندوز به SQL وصل می‌شوید خالی بماند. اگر با <code>sa</code> وصل می‌شوید، نام کاربری و رمز را بنویسید.</td></tr>
-      <tr><td><code>$SyncKey</code></td><td>کلیدی که از پنل سایت کپی کردید (بین دو علامت <code>'</code>).</td></tr>
     </table>
   </li>
   <li>ذخیره کنید (Ctrl + S).</li>
@@ -48,7 +47,7 @@
 
 <h2>۳. اجرای آزمایشی</h2>
 <ol>
-  <li>روی <code>run-now.bat</code> دوبار کلیک کنید.</li>
+  <li>روی <code>run-now.bat</code> دوبار کلیک کنید. بار اول کلید را می‌پرسد: کلید پنل را با <strong>کلیک راست</strong> در پنجره سیاه Paste کنید و Enter بزنید. کلید در فایل <code>sync-key.txt</code> ذخیره می‌شود و دیگر پرسیده نمی‌شود.</li>
   <li>اگر درست باشد، این پیام را می‌بینید:
     <pre>OK: read 611 prices from Holoo, site answered {"ok":true,"saved":611}</pre></li>
   <li>سایت را باز کنید؛ قیمت‌ها زیر ساعت‌ها نشان داده می‌شود. در پنل هم «آخرین همگام‌سازی» به‌روز می‌شود.</li>
@@ -62,9 +61,9 @@
 <p>نتیجه هر اجرا در فایل <code>sync-log.txt</code> کنار برنامه نوشته می‌شود.</p>
 <table>
   <tr><th>پیام</th><th>راه‌حل</th></tr>
-  <tr><td><span class="ltr">Put the sync key…</span></td><td>کلید پنل را در <code>$SyncKey</code> نگذاشته‌اید.</td></tr>
+  <tr><td><span class="ltr">No sync key…</span></td><td><code>run-now.bat</code> را اجرا کنید و کلید را وارد کنید.</td></tr>
   <tr><td><span class="ltr">A network-related … / Login failed</span></td><td>نام سرور، دیتابیس یا کاربر/رمز SQL درست نیست.</td></tr>
-  <tr><td><span class="ltr">(401) Unauthorized</span></td><td>کلید اشتباه است یا در پنل کلید جدید ساخته‌اید؛ کلید تازه را بگذارید.</td></tr>
+  <tr><td><span class="ltr">(401) Unauthorized</span></td><td>کلید اشتباه است یا در پنل کلید جدید ساخته‌اید؛ فایل <code>sync-key.txt</code> را پاک کنید و <code>run-now.bat</code> را دوباره اجرا کنید تا کلید تازه را بپرسد.</td></tr>
   <tr><td><span class="ltr">No column in ARTICLE holds 2600000…</span></td><td>نام ستون کد را دستی در <code>$CodeColumn</code> بنویسید.</td></tr>
   <tr><td><span class="ltr">running scripts is disabled</span></td><td>برنامه را فقط با <code>run-now.bat</code> اجرا کنید، نه با دوبار کلیک روی ps1.</td></tr>
 </table>

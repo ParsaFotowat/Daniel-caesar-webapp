@@ -2,6 +2,7 @@
 # Reads ARTICLE.Sel_Price for every barcode that starts with 2600000 and posts it to the site.
 # The site adds the markup set in the staff panel and shows the price in toman.
 # Holoo's database is only READ (SELECT); nothing in Holoo is changed.
+param([switch]$Interactive)   # run-now.bat passes -Interactive so the script may ask for the key
 
 # ===================== SETTINGS =====================
 $SqlServer   = '.\HOLOO'      # SQL Server of Holoo, e.g. .\HOLOO  or  (local)  or  .\SQLEXPRESS  or  PC-NAME\HOLOO
@@ -11,7 +12,7 @@ $SqlPassword = ''
 $PriceColumn = 'Sel_Price'    # sale price 1
 $CodeColumn  = 'auto'         # column holding 2600000xxx codes; 'auto' finds it by itself
 $SiteUrl     = 'https://daniel-caesar.com'
-$SyncKey     = 'PASTE-THE-KEY-FROM-THE-STAFF-PANEL-HERE'
+$SyncKey     = ''             # leave empty: run-now.bat asks for the key once and keeps it in sync-key.txt
 # ====================================================
 
 $ErrorActionPreference = 'Stop'
@@ -56,7 +57,18 @@ function Find-CodeColumn($conn) {
 }
 
 try {
-  if ($SyncKey -like 'PASTE-*') { throw 'Put the sync key from the staff panel in $SyncKey (top of this file).' }
+  # The key: from this file, else sync-key.txt, else ask once (run-now.bat) and remember it.
+  $keyFile = Join-Path $here 'sync-key.txt'
+  $SyncKey = ([string]$SyncKey).Trim().Trim("'").Trim('"')
+  if (-not $SyncKey -or $SyncKey -like 'PASTE-*') {
+    $SyncKey = ''
+    if (Test-Path $keyFile) { $SyncKey = ([string](Get-Content $keyFile | Select-Object -First 1)).Trim() }
+  }
+  if (-not $SyncKey -and $Interactive) {
+    $SyncKey = ([string](Read-Host 'Paste the sync key from the staff panel (right-click to paste) and press Enter')).Trim().Trim("'").Trim('"')
+    if ($SyncKey) { Set-Content -Path $keyFile -Value $SyncKey; Write-Log "Key saved in $keyFile" }
+  }
+  if (-not $SyncKey) { throw "No sync key. Run run-now.bat and paste the key from the staff panel. (script: $($MyInvocation.MyCommand.Path))" }
   try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]3072 } catch { }  # TLS 1.2
 
   $conn = Open-Holoo
