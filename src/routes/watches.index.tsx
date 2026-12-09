@@ -13,6 +13,7 @@ import {
 } from "@/lib/catalog";
 import { pick, useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { absolute, canonical } from "@/lib/seo";
 
 const genders = ["men", "women", "set"] as const;
 const strapKeys = ["steel", "leather", "silicone", "fabric"] as const;
@@ -28,15 +29,25 @@ export const Route = createFileRoute("/watches/")({
   }),
   head: () => ({
     meta: [
-      { title: "همه ساعت‌ها | دنیل سزار" },
+      { title: "همه ساعت‌های دنیل سزار | ساعت مردانه، زنانه و ست — Daniel Caesar" },
       {
         name: "description",
         content:
-          "ساعت‌های مردانه، زنانه و ست دونفره دنیل سزار با همه رنگ‌ها؛ فیلتر بر اساس جنس بند و شکل صفحه.",
+          "همه مدل‌های ساعت دنیل سزار (Daniel Caesar): ساعت مچی مردانه، زنانه و ست دونفره با همه رنگ‌ها؛ فیلتر بر اساس جنس بند و شکل صفحه.",
       },
       { property: "og:title", content: "ساعت‌های دنیل سزار" },
       { property: "og:type", content: "website" },
+      ...canonical("/watches").meta,
+      {
+        "script:ld+json": {
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "ساعت‌های دنیل سزار",
+          itemListElement: models.map((m, i) => ({ "@type": "ListItem", position: i + 1, url: absolute(`/watches/${m.slug}`), name: `دنیل سزار ${m.ref}` })),
+        },
+      },
     ],
+    links: canonical("/watches").links,
   }),
   component: WatchesPage,
 });

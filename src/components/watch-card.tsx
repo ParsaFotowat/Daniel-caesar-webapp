@@ -88,7 +88,7 @@ export function WatchCard({ model }: { model: WatchModel }) {
         <img
           key={variant.image}
           src={variant.image}
-          alt={`${pick(genderLabels[model.gender], locale)} ${model.ref} — ${pick(variant.dial, locale)}`}
+          alt={`${locale === "fa" ? "ساعت دنیل سزار" : "Daniel Caesar"} ${pick(genderLabels[model.gender], locale)} ${model.ref} — ${pick(variant.dial, locale)}`}
           width={720}
           height={720}
           loading="lazy"

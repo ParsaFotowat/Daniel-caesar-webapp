@@ -118,15 +118,17 @@ export function HeroSlider() {
       aria-label={t.region}
       className="relative overflow-hidden bg-[radial-gradient(ellipse_at_22%_55%,#FBD9DF_0%,#FDF1F3_40%,#FFFFFF_75%)] rtl:bg-[radial-gradient(ellipse_at_22%_55%,#FBD9DF_0%,#FDF1F3_40%,#FFFFFF_75%)] ltr:bg-[radial-gradient(ellipse_at_78%_55%,#FBD9DF_0%,#FDF1F3_40%,#FFFFFF_75%)]"
     >
+      {/* The page's main heading is the brand itself; each slide carries its own visible h2. */}
+      <h1 className="sr-only">{locale === "fa" ? "ساعت دنیل سزار — فروشگاه رسمی ساعت مچی مردانه، زنانه و ست دونفره Daniel Caesar" : "Daniel Caesar watches — official store for men's, women's and couple watches"}</h1>
       <div className="mx-auto flex max-w-screen-xl flex-wrap items-center gap-6 px-4 pb-10 pt-6 sm:px-6 lg:pb-12 lg:pt-10">
         <div key={`text-${index}`} className="min-w-0 flex-[1_1_420px] max-lg:order-2">
           <span className="reveal-up inline-block rounded-full bg-primary px-3.5 py-1.5 text-[13px] font-bold text-primary-foreground">
             {pick(s.tag, locale)}
           </span>
-          <h1 className="reveal-up reveal-delay-1 mt-5 text-4xl font-extrabold leading-tight text-foreground sm:text-5xl lg:text-6xl">
+          <h2 className="reveal-up reveal-delay-1 mt-5 text-4xl font-extrabold leading-tight text-foreground sm:text-5xl lg:text-6xl">
             {pick(s.title[0], locale)}
             <span className="text-primary">{pick(s.title[1], locale)}</span>
-          </h1>
+          </h2>
           <p className="reveal-up reveal-delay-1 mt-4 max-w-lg text-base leading-8 text-muted-foreground sm:text-lg">
             {pick(s.body, locale)}
           </p>

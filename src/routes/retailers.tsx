@@ -3,16 +3,18 @@ import { BadgeCheck, MapPin, Phone } from "lucide-react";
 import { PageShell } from "@/components/site-shell";
 import { retailers } from "@/lib/catalog";
 import { pick, useLanguage } from "@/lib/i18n";
+import { canonical } from "@/lib/seo";
 
 export const Route = createFileRoute("/retailers")({
   head: () => ({ meta: [
-    { title: "Authorised Retailers — Daniel Caesar" },
-    { name: "description", content: "Find authorised Daniel Caesar boutiques and retail partners." },
-    { property: "og:title", content: "Authorised Retailers — Daniel Caesar" },
-    { property: "og:description", content: "Find authorised Daniel Caesar boutiques and retail partners." },
+    { title: "نمایندگی‌های فروش ساعت دنیل سزار | Daniel Caesar" },
+    { name: "description", content: "فهرست نمایندگی‌ها و فروشندگان مجاز ساعت دنیل سزار (Daniel Caesar) در ایران." },
+    { property: "og:title", content: "نمایندگی‌های ساعت دنیل سزار" },
+    { property: "og:description", content: "فهرست نمایندگی‌ها و فروشندگان مجاز ساعت دنیل سزار در ایران." },
+    ...canonical("/retailers").meta,
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
-  ] }),
+  ], links: canonical("/retailers").links }),
   component: RetailersPage,
 });
 

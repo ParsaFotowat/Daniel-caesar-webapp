@@ -7,25 +7,29 @@ import { WatchCard } from "@/components/watch-card";
 import { cutouts, formatNumber, models, strapLabels, type Gender, type Strap } from "@/lib/catalog";
 import { pick, useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { canonical, organization, website } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "دنیل سزار | ساعت مچی مردانه، زنانه و ست دونفره" },
+      { title: "ساعت دنیل سزار | Daniel Caesar — فروشگاه رسمی ساعت مچی" },
       {
         name: "description",
         content:
-          "فروشگاه رسمی ساعت دنیل سزار؛ ساعت مچی مردانه، زنانه و ست دونفره با گارانتی رسمی و ارسال به سراسر ایران.",
+          "فروشگاه رسمی ساعت دنیل سزار (Daniel Caesar)؛ ساعت مچی مردانه، زنانه و ست دونفره در رنگ‌های متنوع، با گارانتی رسمی یک‌ساله و ارسال به سراسر ایران.",
       },
-      { property: "og:title", content: "دنیل سزار | Daniel Caesar" },
+      { property: "og:title", content: "ساعت دنیل سزار | Daniel Caesar" },
       {
         property: "og:description",
-        content: "ساعت مچی مردانه، زنانه و ست دونفره با گارانتی رسمی.",
+        content: "ساعت مچی مردانه، زنانه و ست دونفره دنیل سزار با گارانتی رسمی.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "/watches/cut/1436g-510.webp" },
       { name: "twitter:card", content: "summary_large_image" },
+      ...canonical("/").meta,
+      { "script:ld+json": organization },
+      { "script:ld+json": website },
     ],
+    links: canonical("/").links,
   }),
   component: HomePage,
 });
@@ -66,6 +70,11 @@ const copy = {
       ["Register", "Warranty starts today"],
     ],
     marquee: "MEN'S WATCHES ✦ WOMEN'S WATCHES ✦ COUPLE SETS ✦ NEW COLLECTION ✦",
+    aboutTitle: "Daniel Caesar watches",
+    about: (n: string, v: string) => [
+      `Daniel Caesar (دنیل سزار) is a wristwatch brand with ${n} models in ${v} colourways: men's watches on steel, silicone and fabric straps, women's watches on steel, leather and silicone, and his-and-hers sets made for gifting.`,
+      "Every Daniel Caesar watch comes with an official warranty card carrying its own QR code: scanning it confirms the watch is genuine and starts the one-year warranty the same day. This is the official store and reference site for Daniel Caesar watches in Iran.",
+    ],
   },
   fa: {
     benefits: [
@@ -101,6 +110,11 @@ const copy = {
       ["ثبت مشخصات", "شروع گارانتی از امروز"],
     ],
     marquee: "ساعت مردانه ✦ ساعت زنانه ✦ ست دونفره ✦ کالکشن جدید ✦",
+    aboutTitle: "ساعت دنیل سزار",
+    about: (n: string, v: string) => [
+      `دنیل سزار (Daniel Caesar) برند ساعت مچی با ${n} مدل و ${v} رنگ‌بندی است: ساعت‌های مردانه با بند استیل، سیلیکونی و پارچه‌ای، ساعت‌های زنانه با بند استیل، چرمی و سیلیکونی، و ست‌های دونفره مردانه و زنانه برای هدیه.`,
+      "هر ساعت دنیل سزار با کارت گارانتی رسمی و کد QR اختصاصی عرضه می‌شود؛ با اسکن کد، اصالت ساعت بررسی و گارانتی یک‌ساله از همان روز فعال می‌شود. این سایت فروشگاه و مرجع رسمی ساعت‌های دنیل سزار در ایران است.",
+    ],
   },
 };
 
@@ -354,6 +368,13 @@ function HomePage() {
             ))}
           </ol>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-screen-md px-4 pb-20 text-center sm:px-6">
+        <h2 className="text-2xl font-extrabold sm:text-3xl">{t.aboutTitle}</h2>
+        {t.about(formatNumber(models.length, locale), formatNumber(models.reduce((n, m) => n + m.variants.length, 0), locale)).map((p) => (
+          <p key={p.slice(0, 20)} className="mt-4 leading-8 text-muted-foreground">{p}</p>
+        ))}
       </section>
     </PageShell>
   );

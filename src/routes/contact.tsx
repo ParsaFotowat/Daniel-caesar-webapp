@@ -5,16 +5,18 @@ import { PageShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
 import { useLanguage } from "@/lib/i18n";
+import { canonical } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({ meta: [
-    { title: "Contact the Concierge — Daniel Caesar" },
-    { name: "description", content: "Reach the Daniel Caesar concierge for appointments, after-care and enquiries." },
-    { property: "og:title", content: "Contact the Concierge — Daniel Caesar" },
-    { property: "og:description", content: "Reach the Daniel Caesar concierge for appointments, after-care and enquiries." },
+    { title: "تماس با دنیل سزار | Daniel Caesar" },
+    { name: "description", content: "تماس با پشتیبانی ساعت دنیل سزار (Daniel Caesar) برای مشاوره خرید، گارانتی، خدمات پس از فروش و همکاری فروش." },
+    { property: "og:title", content: "تماس با دنیل سزار" },
+    { property: "og:description", content: "مشاوره خرید، گارانتی و خدمات پس از فروش ساعت دنیل سزار." },
+    ...canonical("/contact").meta,
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
-  ] }),
+  ], links: canonical("/contact").links }),
   component: ContactPage,
 });
 

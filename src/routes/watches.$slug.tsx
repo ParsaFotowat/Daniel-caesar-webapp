@@ -13,6 +13,7 @@ import {
 } from "@/lib/catalog";
 import { pick, useLanguage } from "@/lib/i18n";
 import { WARRANTY_YEARS } from "@/lib/warranty";
+import { absolute, brand, breadcrumbs, canonical } from "@/lib/seo";
 
 export const Route = createFileRoute("/watches/$slug")({
   validateSearch: (s: Record<string, unknown>): { c?: string | undefined } => ({
@@ -31,21 +32,40 @@ export const Route = createFileRoute("/watches/$slug")({
   },
   head: ({ loaderData }) => {
     const model = loaderData ? getModel(loaderData.slug) : undefined;
-    const title = model
-      ? `ساعت ${pick(genderLabels[model.gender], "fa")} ${model.ref} | دنیل سزار`
-      : "دنیل سزار";
-    const description = model
-      ? `ساعت ${model.ref} دنیل سزار در ${model.variants.length} رنگ، ${pick(strapLabels[model.strap], "fa")}، صفحه ${pick(shapeLabels[model.shape], "fa")}، با گارانتی رسمی.`
-      : "";
+    if (!model) return { meta: [{ title: "ساعت دنیل سزار" }] };
+    const kind = model.gender === "set" ? "ست ساعت دونفره" : `ساعت ${pick(genderLabels[model.gender], "fa")}`;
+    const title = `${kind} دنیل سزار ${model.ref} | Daniel Caesar`;
+    const colours = model.variants.map((v) => pick(v.dial, "fa")).filter((c, i, all) => all.indexOf(c) === i);
+    const description = `${kind} دنیل سزار مدل ${model.ref} در ${model.variants.length} رنگ (${colours.slice(0, 5).join("، ")}…)، ${pick(strapLabels[model.strap], "fa")}، صفحه ${pick(shapeLabels[model.shape], "fa")}، با گارانتی رسمی یک‌ساله.`;
+    const path = `/watches/${model.slug}`;
+    const product = {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "@id": `${absolute(path)}#product`,
+      name: `${kind} دنیل سزار ${model.ref}`,
+      alternateName: `Daniel Caesar ${model.ref}`,
+      sku: model.ref,
+      mpn: model.ref,
+      url: absolute(path),
+      image: model.variants.slice(0, 8).map((v) => absolute(v.image)),
+      description,
+      brand,
+      color: colours.join("، "),
+      category: model.gender === "set" ? "ست ساعت مچی" : `ساعت مچی ${pick(genderLabels[model.gender], "fa")}`,
+    };
     return {
       meta: [
         { title },
         { name: "description", content: description },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
-        { property: "og:image", content: model ? getVariant(model).image : "" },
+        { property: "og:image", content: absolute(getVariant(model).image) },
         { property: "og:type", content: "product" },
+        ...canonical(path).meta,
+        { "script:ld+json": product },
+        { "script:ld+json": breadcrumbs([["دنیل سزار", "/"], ["همه ساعت‌ها", "/watches"], [`${model.ref}`, path]]) },
       ],
+      links: canonical(path).links,
     };
   },
   component: WatchDetail,
@@ -147,7 +167,7 @@ function WatchDetail() {
               <img
                 key={variant.image}
                 src={variant.image}
-                alt={`${model.ref} — ${pick(variant.dial, locale)}`}
+                alt={`${locale === "fa" ? "ساعت دنیل سزار" : "Daniel Caesar"} ${model.ref} — ${pick(variant.dial, locale)}`}
                 width={720}
                 height={720}
                 className="fade-in size-full object-contain mix-blend-multiply"

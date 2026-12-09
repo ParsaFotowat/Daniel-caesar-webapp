@@ -5,17 +5,20 @@ import { PageShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/i18n";
 import { formatCode, isWarrantyCode, normalizeCode } from "@/lib/warranty";
+import { canonical } from "@/lib/seo";
 
 export const Route = createFileRoute("/warranty/")({
   head: () => ({
     meta: [
-      { title: "Warranty Activation — Daniel Caesar" },
-      { name: "description", content: "Activate the one-year warranty of your Daniel Caesar timepiece and verify its authenticity with the code on your warranty card." },
-      { property: "og:title", content: "Warranty Activation — Daniel Caesar" },
-      { property: "og:description", content: "Activate and verify the warranty of your Daniel Caesar timepiece." },
+      { title: "فعال‌سازی گارانتی ساعت دنیل سزار | Daniel Caesar" },
+      { name: "description", content: "فعال‌سازی گارانتی یک‌ساله و استعلام اصالت ساعت دنیل سزار (Daniel Caesar) با کد روی کارت گارانتی." },
+      { property: "og:title", content: "فعال‌سازی گارانتی دنیل سزار" },
+      { property: "og:description", content: "فعال‌سازی گارانتی و استعلام اصالت ساعت دنیل سزار." },
+      ...canonical("/warranty").meta,
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: canonical("/warranty").links,
   }),
   component: WarrantyPage,
 });
