@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { QRCodeSVG } from "qrcode.react";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { PageShell } from "@/components/site-shell";
+import { WarrantyLabels } from "@/components/warranty-labels";
 import { Button } from "@/components/ui/button";
 import { ApiError, api, type CodeRow, type Variant, type WarrantyRow } from "@/lib/api";
 import { useLanguage } from "@/lib/i18n";
@@ -210,18 +210,8 @@ function Panel({ t, username }: { t: Copy; username: string }) {
       </tr>)}</tbody></table></div>
     </section>
 
-    {labels && <section className="rounded-lg border border-border bg-surface-soft p-6">
-      <div className="flex gap-2 print:hidden">{labels !== "loading" && <Button onClick={() => window.print()}>{t.print} ({labels.length})</Button>}<Button variant="ghost" onClick={() => setLabels(null)}>{t.close}</Button></div>
-      {labels === "loading" ? <p className="mt-4 text-sm text-muted-foreground">{t.loadingLabels}</p> : <div className="print-area mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-        {labels.map((w) => <div key={w.id} className="break-inside-avoid rounded-md border border-neutral-300 bg-white p-3 text-center text-neutral-900" dir="ltr">
-          <QRCodeSVG value={certificateUrl(w.code)} size={120} className="mx-auto" />
-          <p className="mt-2 font-mono text-sm font-semibold tracking-wider">{formatCode(w.code)}</p>
-          <p className="mt-1 text-[10px]">{w.serial}</p>
-          <p className="text-[10px]">{w.model} · {describe(w.variant_barcode)}</p>
-          <p className="mt-1 text-[9px] text-neutral-600">{t.scan}</p>
-        </div>)}
-      </div>}
-    </section>}
+    {labels === "loading" && <p className="text-sm text-muted-foreground">{t.loadingLabels}</p>}
+    {labels && labels !== "loading" && <WarrantyLabels rows={labels} url={certificateUrl} describe={describe} locale={locale} printLabel={t.print} closeLabel={t.close} onClose={() => setLabels(null)} />}
 
     <section>
       <div className="flex flex-wrap items-center justify-between gap-3">

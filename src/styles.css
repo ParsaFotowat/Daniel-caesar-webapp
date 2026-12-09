@@ -194,5 +194,9 @@
 @media print {
   body:has(.print-area) :not(:has(.print-area)):not(.print-area):not(.print-area *) { display: none !important; }
   body:has(.print-area), body:has(.print-area) :has(.print-area) { background: #fff !important; border: 0 !important; margin: 0 !important; padding: 0 !important; }
-  .print-area { margin: 0 !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .print-area { margin: 0 !important; }
+  /* Label printer: each row of the roll is its own page. */
+  .print-area[data-mode="roll"] .dc-row { break-after: page; page-break-after: always; }
+  .print-area[data-mode="roll"] .dc-row:last-child { break-after: auto; page-break-after: auto; }
+  .print-area[data-mode="sheet"] .dc-label { break-inside: avoid; }
 }
