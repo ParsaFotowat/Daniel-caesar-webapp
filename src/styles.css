@@ -193,7 +193,7 @@
 /* Printing QR warranty labels from the staff panel: only the label sheet reaches the paper. */
 @media print {
   body:has(.print-area) :not(:has(.print-area)):not(.print-area):not(.print-area *) { display: none !important; }
-  body:has(.print-area), body:has(.print-area) :has(.print-area) { background: #fff !important; border: 0 !important; margin: 0 !important; padding: 0 !important; }
+  body:has(.print-area), body:has(.print-area) :has(.print-area) { background: #fff !important; border: 0 !important; margin: 0 !important; padding: 0 !important; min-width: 0 !important; }
   .print-area { margin: 0 !important; }
   /* Label printer: each row of the roll is its own page. */
   .print-area[data-mode="roll"] .dc-row { break-after: page; page-break-after: always; }

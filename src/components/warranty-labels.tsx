@@ -18,10 +18,11 @@ type Settings = {
   positions: string;   // left edge of each column (cm), e.g. "0, 3.7, 7.5"
   code: boolean; serial: boolean; model: boolean;
   guides: boolean;     // print label outlines, for lining up a test print
+  rotate: 0 | 90 | 270; // for drivers that feed the page sideways
 };
 
 // The shop's label printer, copied from FastReport: page 11 × 3.5 cm, 3 columns 3.5 cm wide at 0 / 3.7 / 7.5 cm.
-const DEFAULTS: Settings = { mode: "roll", page: 11, w: 3.5, h: 3.5, positions: "0, 3.7, 7.5", code: true, serial: true, model: false, guides: false };
+const DEFAULTS: Settings = { mode: "roll", page: 11, w: 3.5, h: 3.5, positions: "0, 3.7, 7.5", code: true, serial: true, model: false, guides: false, rotate: 0 };
 const KEY = "dc-label-settings-v3";
 
 function load(): Settings {
@@ -37,8 +38,8 @@ const parsePositions = (text: string) =>
     .split(/[,\s]+/).map(Number).filter((n) => Number.isFinite(n) && n >= 0).slice(0, 6);
 
 const copy = {
-  en: { mode: "Printer", roll: "Label printer (roll)", sheet: "A4 sheet", page: "Page width (cm)", width: "Label width (cm)", height: "Label height (cm)", positions: "Column positions (cm)", guides: "Print outlines (test)", reset: "Shop default (FastReport)", show: "Print on label", code: "Code", serial: "Serial", model: "Model", qr: (mm: string) => `QR size: ${mm} mm`, tooSmall: "The QR would be under 12 mm and may not scan. Use a larger label or turn off some text.", tip: "Same numbers as the FastReport template. In the print window: your label printer, paper size = page width × label height, Margins: None, Scale: 100, no headers and footers.", tooWide: "A column runs past the page width." },
-  fa: { mode: "چاپگر", roll: "لیبل پرینتر (رول)", sheet: "کاغذ A4", page: "عرض صفحه (سانتی‌متر)", width: "عرض لیبل (سانتی‌متر)", height: "ارتفاع لیبل (سانتی‌متر)", positions: "محل ستون‌ها (سانتی‌متر)", guides: "چاپ کادر دور لیبل (برای تست)", reset: "تنظیم پیش‌فرض فروشگاه (FastReport)", show: "روی برچسب چاپ شود", code: "کد", serial: "سریال", model: "مدل", qr: (mm: string) => `اندازه QR: ${mm} میلی‌متر`, tooSmall: "QR کوچک‌تر از ۱۲ میلی‌متر می‌شود و ممکن است اسکن نشود. لیبل بزرگ‌تر انتخاب کنید یا بعضی متن‌ها را خاموش کنید.", tip: "همان عددهای FastReport. در پنجره چاپ: لیبل پرینتر، سایز کاغذ = عرض صفحه × ارتفاع لیبل، Margins روی None، Scale روی 100 و تیک Headers and footers برداشته شود.", tooWide: "یکی از ستون‌ها از عرض صفحه بیرون می‌زند." },
+  en: { mode: "Printer", roll: "Label printer (roll)", sheet: "A4 sheet", page: "Page width (cm)", width: "Label width (cm)", height: "Label height (cm)", positions: "Column positions (cm)", guides: "Print outlines (test)", reset: "Shop default (FastReport)", rotate: "Rotate (if it prints sideways)", none: "None", show: "Print on label", code: "Code", serial: "Serial", model: "Model", qr: (mm: string) => `QR size: ${mm} mm`, tooSmall: "The QR would be under 12 mm and may not scan. Use a larger label or turn off some text.", tip: "Same numbers as the FastReport template. In the print window: your label printer, paper size = page width × label height, Margins: None, Scale: 100, no headers and footers.", tooWide: "A column runs past the page width." },
+  fa: { mode: "چاپگر", roll: "لیبل پرینتر (رول)", sheet: "کاغذ A4", page: "عرض صفحه (سانتی‌متر)", width: "عرض لیبل (سانتی‌متر)", height: "ارتفاع لیبل (سانتی‌متر)", positions: "محل ستون‌ها (سانتی‌متر)", guides: "چاپ کادر دور لیبل (برای تست)", reset: "تنظیم پیش‌فرض فروشگاه (FastReport)", rotate: "چرخش (اگر کج چاپ شد)", none: "بدون چرخش", show: "روی برچسب چاپ شود", code: "کد", serial: "سریال", model: "مدل", qr: (mm: string) => `اندازه QR: ${mm} میلی‌متر`, tooSmall: "QR کوچک‌تر از ۱۲ میلی‌متر می‌شود و ممکن است اسکن نشود. لیبل بزرگ‌تر انتخاب کنید یا بعضی متن‌ها را خاموش کنید.", tip: "در پنجره چاپ: لیبل پرینتر، سایز کاغذ ۱۱×۳.۵، Margins روی None، Scale روی 100 و حتماً تیک Headers and footers برداشته شود.", tooWide: "یکی از ستون‌ها از عرض صفحه بیرون می‌زند." },
 };
 
 export function WarrantyLabels({ rows, url, describe, locale, printLabel, closeLabel, onClose }: {
@@ -72,7 +73,10 @@ export function WarrantyLabels({ rows, url, describe, locale, printLabel, closeL
   const positions = parsePositions(s.positions);
   const cols = s.mode === "roll" ? Math.max(1, positions.length) : 1;
   const overflow = s.mode === "roll" && positions.some((p) => p + s.w > s.page + 0.001);
-  const page = s.mode === "roll" ? `@page { size: ${s.page * 10}mm ${H}mm; margin: 0; }` : "@page { size: A4; margin: 8mm; }";
+  const PW = s.page * 10;
+  const turned = s.mode === "roll" && s.rotate !== 0;
+  // A rotated job prints on a tall page (label height × page width) with each row turned to fit.
+  const page = s.mode === "roll" ? `@page { size: ${turned ? `${H}mm ${PW}mm` : `${PW}mm ${H}mm`}; margin: 0; }` : "@page { size: A4; margin: 8mm; }";
   // Roll mode: one row of the roll per printed page.
   const rowsOf = s.mode === "roll" ? Array.from({ length: Math.ceil(rows.length / cols) }, (_, i) => rows.slice(i * cols, i * cols + cols)) : [rows];
 
@@ -113,6 +117,11 @@ export function WarrantyLabels({ rows, url, describe, locale, printLabel, closeL
           </label>)}
           <label className="flex items-center gap-1.5"><input name="label-guides" type="checkbox" className="size-4 accent-primary" checked={s.guides} onChange={(e) => update({ guides: e.target.checked })} />{t.guides}</label>
         </fieldset>
+        {s.mode === "roll" && <label className="grid gap-1">{t.rotate}
+          <select name="label-rotate" className="min-h-10 rounded-lg border border-input bg-background px-3" value={s.rotate} onChange={(e) => update({ rotate: Number(e.target.value) as Settings["rotate"] })}>
+            <option value={0}>{t.none}</option><option value={90}>90°</option><option value={270}>270°</option>
+          </select>
+        </label>}
         <Button variant="ghost" className="min-h-8 px-3 text-xs" onClick={() => update({ ...DEFAULTS, mode: s.mode, code: s.code, serial: s.serial, model: s.model })}>{t.reset}</Button>
       </div>
       <p className="text-sm text-muted-foreground">{t.qr(qr.toFixed(1))} · {t.tip}</p>
@@ -123,8 +132,17 @@ export function WarrantyLabels({ rows, url, describe, locale, printLabel, closeL
 
     <div className="print-area mt-6 grid justify-start gap-3 print:mt-0 print:block" data-mode={s.mode}>
       {s.mode === "roll"
-        ? rowsOf.map((row, r) => <div key={r} dir="ltr" className="dc-row relative overflow-hidden bg-neutral-100 print:bg-white" style={{ width: mm(s.page * 10), height: mm(H) }}>
-            {row.map((w, i) => label(w, positions[i] ?? 0))}
+        ? rowsOf.map((row, r) => <div key={r} dir="ltr" className="dc-row relative overflow-hidden bg-neutral-100 print:bg-white" style={turned ? { width: mm(H), height: mm(PW) } : { width: mm(PW), height: mm(H) }}>
+            {turned
+              // Sideways feed: each label gets its own slot (label height × label width) and is turned inside it,
+              // so nothing on the page is ever wider than the page (Chrome would shrink the whole print).
+              ? row.map((w, i) => {
+                  const P = (positions[i] ?? 0) * 10;
+                  return <div key={w.id} className="absolute left-0 overflow-hidden" style={{ top: mm(s.rotate === 90 ? P : PW - P - W), width: mm(H), height: mm(W) }}>
+                    <div className="absolute" style={{ left: mm((H - W) / 2), top: mm((W - H) / 2), width: mm(W), height: mm(H), transform: `rotate(${s.rotate === 90 ? 90 : -90}deg)` }}>{label(w)}</div>
+                  </div>;
+                })
+              : row.map((w, i) => label(w, positions[i] ?? 0))}
           </div>)
         : <div dir="ltr" className="dc-row flex flex-wrap gap-3 print:gap-[2mm]">{rows.map((w) => label(w))}</div>}
     </div>
