@@ -140,6 +140,38 @@ function WatchDetail() {
     .concat(models.filter((m) => m.gender !== model.gender))
     .slice(0, 4);
 
+  const kind =
+    locale === "fa"
+      ? `${model.gender === "set" ? "ست ساعت دونفره" : `ساعت ${pick(genderLabels[model.gender], "fa")}`} دنیل سزار`
+      : `Daniel Caesar ${model.gender === "set" ? "couple set" : model.gender === "men" ? "men's watch" : "women's watch"}`;
+  const dials = [...new Set(model.variants.map((v) => pick(v.dial, locale)))];
+  const about =
+    locale === "fa"
+      ? `${kind} مدل ${model.ref} با صفحه ${pick(shapeLabels[model.shape], "fa")} و ${pick(strapLabels[model.strap], "fa")} در ${formatNumber(model.variants.length, "fa")} رنگ عرضه می‌شود. رنگ‌های صفحه: ${dials.join("، ")}. این مدل ${t.years(WARRANTY_YEARS)} دارد و به سراسر ایران ارسال می‌شود.`
+      : `${kind} ${model.ref}: ${pick(shapeLabels[model.shape], "en").toLowerCase()} case, ${pick(strapLabels[model.strap], "en").toLowerCase()}, available in ${model.variants.length} colours. Dial colours: ${dials.join(", ").toLowerCase()}. ${t.years(WARRANTY_YEARS)}, with shipping across Iran.`;
+
+  // Prices arrive from the API after load, so Google's price data is added here (toman → rial).
+  const known = model.variants
+    .map((v) => variantPrice(prices.data, v))
+    .filter((p): p is number => p !== undefined && p > 0);
+  const offers = known.length > 0 && {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": `${absolute(`/watches/${model.slug}`)}#product`,
+    name: kind + " " + model.ref,
+    sku: model.ref,
+    image: absolute(getVariant(model).image),
+    brand,
+    offers: {
+      "@type": "AggregateOffer",
+      priceCurrency: "IRR",
+      lowPrice: Math.min(...known) * 10,
+      highPrice: Math.max(...known) * 10,
+      offerCount: known.length,
+      url: absolute(`/watches/${model.slug}`),
+    },
+  };
+
   const specs: [string, string][] = [
     [t.ref, model.ref],
     [t.collection, pick(genderLabels[model.gender], locale)],
@@ -154,6 +186,9 @@ function WatchDetail() {
 
   return (
     <PageShell>
+      {offers && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(offers) }} />
+      )}
       <div className="mx-auto max-w-screen-xl px-4 py-6 sm:px-6 sm:py-10">
         <Link
           to="/watches"
@@ -204,8 +239,9 @@ function WatchDetail() {
             <p className="text-sm font-bold text-primary">
               {pick(genderLabels[model.gender], locale)} · {pick(strapLabels[model.strap], locale)}
             </p>
-            <h1 className="font-ref mt-2 text-5xl font-bold text-foreground sm:text-6xl">
-              {model.ref}
+            <h1 className="mt-2 font-bold text-foreground">
+              <span className="block text-xl sm:text-2xl">{kind}</span>{" "}
+              <span className="font-ref inline-block text-5xl sm:text-6xl">{model.ref}</span>
             </h1>
             <p className="mt-3 text-muted-foreground">
               {pick(variant.dial, locale)} · {pick(variant.finish, locale)}
@@ -273,6 +309,8 @@ function WatchDetail() {
                 {t.shipping}
               </li>
             </ul>
+
+            <p className="mt-8 leading-8 text-muted-foreground">{about}</p>
 
             <h2 className="mt-10 text-lg font-extrabold">{t.specs}</h2>
             <dl className="mt-3 divide-y divide-border overflow-hidden rounded-2xl border border-border">

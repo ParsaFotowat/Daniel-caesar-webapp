@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Instagram, MapPin, Phone } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { PageShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
+import { business } from "@/lib/business";
 import { useLanguage } from "@/lib/i18n";
 import { canonical } from "@/lib/seo";
 
@@ -21,8 +22,8 @@ export const Route = createFileRoute("/contact")({
 });
 
 const copy = {
-  en: { kicker: "Concierge", title: "Speak with us.", body: "Book a private viewing, ask about after-care, or find the right timepiece.", name: "Name", contact: "Email or phone", topic: "Topic", topics: ["Private viewing", "After-care & warranty", "Retail partnership", "Other"], message: "Message", send: "Send message", sent: "Thank you — our concierge will reply shortly.", error: "Something went wrong. Please try again.", address: "Elahieh, Fereshteh St., Tehran", hours: "Sat–Thu · 10:00–20:00" },
-  fa: { kicker: "پشتیبانی", title: "با ما در ارتباط باشید.", body: "برای بازدید خصوصی، خدمات پس از فروش یا انتخاب ساعت مناسب با ما تماس بگیرید.", name: "نام", contact: "ایمیل یا تلفن", topic: "موضوع", topics: ["بازدید خصوصی", "خدمات و گارانتی", "همکاری فروش", "سایر"], message: "پیام", send: "ارسال پیام", sent: "سپاسگزاریم — به‌زودی پاسخ می‌دهیم.", error: "خطایی رخ داد. دوباره تلاش کنید.", address: "تهران، الهیه، خیابان فرشته", hours: "شنبه تا پنجشنبه · ۱۰ تا ۲۰" },
+  en: { kicker: "Concierge", title: "Speak with us.", body: "Book a private viewing, ask about after-care, or find the right timepiece.", name: "Name", contact: "Email or phone", topic: "Topic", topics: ["Private viewing", "After-care & warranty", "Retail partnership", "Other"], message: "Message", send: "Send message", sent: "Thank you — our concierge will reply shortly.", error: "Something went wrong. Please try again." },
+  fa: { kicker: "پشتیبانی", title: "با ما در ارتباط باشید.", body: "برای بازدید خصوصی، خدمات پس از فروش یا انتخاب ساعت مناسب با ما تماس بگیرید.", name: "نام", contact: "ایمیل یا تلفن", topic: "موضوع", topics: ["بازدید خصوصی", "خدمات و گارانتی", "همکاری فروش", "سایر"], message: "پیام", send: "ارسال پیام", sent: "سپاسگزاریم — به‌زودی پاسخ می‌دهیم.", error: "خطایی رخ داد. دوباره تلاش کنید." },
 };
 
 const field = "min-h-12 w-full rounded-lg border border-input bg-surface-deep px-4 text-sm outline-none focus:border-primary";
@@ -48,10 +49,9 @@ function ContactPage() {
         <h1 className="mt-4 font-display text-4xl sm:text-6xl">{t.title}</h1>
         <p className="mt-5 max-w-md leading-7 text-muted-foreground">{t.body}</p>
         <ul className="mt-10 space-y-4 text-sm text-muted-foreground">
-          <li className="flex gap-3"><MapPin className="size-4 text-primary" />{t.address}</li>
-          <li className="flex gap-3"><Clock className="size-4 text-primary" />{t.hours}</li>
-          <li className="flex gap-3" dir="ltr"><Phone className="size-4 text-primary" />+98 21 0000 0001</li>
-          <li className="flex gap-3"><Mail className="size-4 text-primary" /><a href="mailto:concierge@danielcaesar.com">concierge@danielcaesar.com</a></li>
+          <li className="flex gap-3"><MapPin className="mt-0.5 size-4 shrink-0 text-primary" />{locale === "fa" ? `${business.city.fa}، ${business.street.fa}` : `${business.street.en}, ${business.city.en}`}</li>
+          <li className="flex gap-3"><Phone className="size-4 text-primary" /><a href={`tel:${business.phoneIntl}`} dir="ltr">{business.phoneDisplay[locale]}</a></li>
+          <li className="flex gap-3"><Instagram className="size-4 text-primary" /><a href={business.instagramUrl} target="_blank" rel="noreferrer" dir="ltr">@{business.instagram}</a></li>
         </ul>
       </div>
       <form onSubmit={submit} className="space-y-4 rounded-lg border border-border bg-surface-soft p-6 sm:p-8 lg:col-span-7">

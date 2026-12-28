@@ -19,8 +19,8 @@ export const Route = createFileRoute("/retailers")({
 });
 
 const copy = {
-  en: { kicker: "Retail network", title: "Authorised retailers", body: "Every Daniel Caesar timepiece is sold with a verified warranty only through our authorised network.", badge: "Authorised dealer", map: "Open in maps" },
-  fa: { kicker: "شبکه فروش", title: "نمایندگی‌های رسمی", body: "هر ساعت دانیل سیزار تنها از طریق شبکه رسمی و همراه با گارانتی معتبر عرضه می‌شود.", badge: "نماینده رسمی", map: "مشاهده روی نقشه" },
+  en: { kicker: "Retail network", title: "Authorised retailers", body: "Every Daniel Caesar timepiece is sold with a verified warranty only through our authorised network.", badge: "Official office", map: "Open in maps" },
+  fa: { kicker: "شبکه فروش", title: "نمایندگی‌های رسمی", body: "هر ساعت دنیل سزار تنها از طریق شبکه رسمی و همراه با گارانتی معتبر عرضه می‌شود.", badge: "دفتر رسمی", map: "مشاهده روی نقشه" },
 };
 
 function RetailersPage() {
@@ -35,11 +35,11 @@ function RetailersPage() {
         {cities.map((city) => <div key={city}>
           <h2 className="border-b border-border pb-3 font-display text-2xl">{city}</h2>
           <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {retailers.filter((r) => pick(r.city, locale) === city).map((r) => <article key={r.name} className="rounded-lg border border-border bg-surface-soft p-6">
+            {retailers.filter((r) => pick(r.city, locale) === city).map((r) => <article key={r.tel} className="rounded-lg border border-border bg-surface-soft p-6">
               <p className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-primary"><BadgeCheck className="size-4" />{t.badge}</p>
-              <h3 className="mt-3 font-display text-xl">{r.name}</h3>
+              <h3 className="mt-3 font-display text-xl">{pick(r.name, locale)}</h3>
               <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground"><MapPin className="size-4" />{pick(r.address, locale)}</p>
-              <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground" dir="ltr"><Phone className="size-4" />{r.phone}</p>
+              <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground"><Phone className="size-4" /><a href={`tel:${r.tel}`} dir="ltr">{pick(r.phone, locale)}</a></p>
               <a href={`https://maps.google.com/?q=${encodeURIComponent(r.mapQuery)}`} target="_blank" rel="noreferrer" className="mt-5 inline-block text-sm font-semibold text-primary">{t.map}</a>
             </article>)}
           </div>
