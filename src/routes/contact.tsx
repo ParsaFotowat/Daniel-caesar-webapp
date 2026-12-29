@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Instagram, MapPin, Phone } from "lucide-react";
+import { Instagram, MapPin, MessageCircle, Phone } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { PageShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
-import { business } from "@/lib/business";
+import { business, whatsapp } from "@/lib/business";
 import { useLanguage } from "@/lib/i18n";
 import { canonical } from "@/lib/seo";
 
@@ -51,6 +51,7 @@ function ContactPage() {
         <ul className="mt-10 space-y-4 text-sm text-muted-foreground">
           <li className="flex gap-3"><MapPin className="mt-0.5 size-4 shrink-0 text-primary" />{locale === "fa" ? `${business.city.fa}، ${business.street.fa}` : `${business.street.en}, ${business.city.en}`}</li>
           <li className="flex gap-3"><Phone className="size-4 text-primary" /><a href={`tel:${business.phoneIntl}`} dir="ltr">{business.phoneDisplay[locale]}</a></li>
+          <li><a href={whatsapp()} target="_blank" rel="noreferrer" className="flex gap-3"><MessageCircle className="size-4 text-primary" />{locale === "fa" ? "واتساپ" : "WhatsApp"}</a></li>
           <li className="flex gap-3"><Instagram className="size-4 text-primary" /><a href={business.instagramUrl} target="_blank" rel="noreferrer" dir="ltr">@{business.instagram}</a></li>
         </ul>
       </div>

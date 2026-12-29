@@ -1,5 +1,5 @@
 import { Link, createFileRoute, notFound, useNavigate, useHydrated } from "@tanstack/react-router";
-import { ArrowRight, Gift, Phone, ShieldCheck, Truck } from "lucide-react";
+import { ArrowRight, Gift, MessageCircle, Phone, ShieldCheck, Truck } from "lucide-react";
 import { PageShell } from "@/components/site-shell";
 import { WatchCard } from "@/components/watch-card";
 import {
@@ -14,7 +14,7 @@ import {
 import { pick, useLanguage } from "@/lib/i18n";
 import { WARRANTY_YEARS } from "@/lib/warranty";
 import { absolute, brand, breadcrumbs, canonical } from "@/lib/seo";
-import { business } from "@/lib/business";
+import { business, whatsapp } from "@/lib/business";
 import { usePrices, variantPrice } from "@/lib/prices";
 
 export const Route = createFileRoute("/watches/$slug")({
@@ -92,8 +92,9 @@ const copy = {
     years: (n: number) => `${n}-year official warranty`,
     price: "Price on request",
     toman: "toman",
-    order: "Order by phone",
-    ask: "Ask a question",
+    wa: "Order on WhatsApp",
+    call: "Call",
+    waText: (ref: string, code: string, dial: string, url: string) => `Hello, I would like the Daniel Caesar ${ref}, colour ${code} (${dial}).\n${url}`,
     box: "Comes with box, bag and warranty card",
     aboutTitle: "About this model",
     dialIs: (d: string, f: string) => `${d} dial, ${f} case`,
@@ -119,8 +120,9 @@ const copy = {
     years: (n: number) => `${n === 1 ? "یک" : n} سال گارانتی رسمی`,
     price: "استعلام قیمت",
     toman: "تومان",
-    order: "سفارش تلفنی",
-    ask: "ارسال پیام",
+    wa: "سفارش در واتساپ",
+    call: "تماس",
+    waText: (ref: string, code: string, dial: string, url: string) => `سلام، ساعت دنیل سزار مدل ${ref} رنگ ${code} (${dial}) را می‌خواهم.\n${url}`,
     box: "همراه با جعبه، ساک و کارت گارانتی",
     aboutTitle: "درباره این مدل",
     dialIs: (d: string, f: string) => `صفحه ${d}، قاب ${f}`,
@@ -180,6 +182,10 @@ function WatchDetail() {
       url: absolute(`/watches/${model.slug}`),
     },
   };
+
+  const waLink = whatsapp(
+    t.waText(model.ref, variant.code, pick(variant.dial, locale), `${absolute(`/watches/${model.slug}`)}?c=${encodeURIComponent(variant.code)}`),
+  );
 
   const specs: [string, string][] = [
     [t.ref, model.ref],
@@ -274,19 +280,22 @@ function WatchDetail() {
 
             <div className="mt-7 flex gap-3">
               <a
-                href={`tel:${business.phoneIntl}`}
+                href={waLink}
+                target="_blank"
+                rel="noreferrer"
                 className="inline-flex min-h-13 flex-[2] items-center justify-center gap-2 rounded-lg bg-primary px-4 font-bold text-primary-foreground transition-colors hover:bg-primary-dark"
               >
-                <Phone className="size-5" />
-                {t.order}
-                <span dir="ltr" className="font-medium max-sm:hidden">{business.phoneDisplay[locale]}</span>
+                <MessageCircle className="size-5" />
+                {t.wa}
               </a>
-              <Link
-                to="/contact"
-                className="inline-flex min-h-13 flex-1 items-center justify-center rounded-lg border border-input px-4 font-bold text-foreground transition-colors hover:border-foreground"
+              <a
+                href={`tel:${business.phoneIntl}`}
+                className="inline-flex min-h-13 flex-1 items-center justify-center gap-2 rounded-lg border border-input px-4 font-bold text-foreground transition-colors hover:border-foreground"
               >
-                {t.ask}
-              </Link>
+                <Phone className="size-5" />
+                <span className="lg:hidden">{t.call}</span>
+                <span dir="ltr" className="whitespace-nowrap max-lg:hidden">{business.phoneDisplay[locale]}</span>
+              </a>
             </div>
             <ul className="mt-6 space-y-2 text-sm text-muted-foreground">
               <li className="flex items-center gap-2">
@@ -347,11 +356,13 @@ function WatchDetail() {
           </span>
         </span>
         <a
-          href={`tel:${business.phoneIntl}`}
-          className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-lg bg-primary px-6 font-bold text-primary-foreground"
+          href={waLink}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-lg bg-primary px-5 font-bold text-primary-foreground"
         >
-          <Phone className="size-5" />
-          {t.order}
+          <MessageCircle className="size-5" />
+          {t.wa}
         </a>
       </div>
     </PageShell>

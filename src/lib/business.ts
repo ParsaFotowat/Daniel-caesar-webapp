@@ -12,3 +12,7 @@ export const business = {
   instagram: "daniel.caesar.watch",
   instagramUrl: "https://www.instagram.com/daniel.caesar.watch/",
 } as const;
+
+/** WhatsApp chat with the shop, opened with a ready-made message. */
+export const whatsapp = (message?: string) =>
+  `https://wa.me/${business.phoneIntl.slice(1)}${message ? `?text=${encodeURIComponent(message)}` : ""}`;

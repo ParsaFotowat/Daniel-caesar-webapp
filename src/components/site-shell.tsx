@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { Instagram, MapPin, Menu, Phone, ShieldCheck, X } from "lucide-react";
+import { Instagram, MapPin, Menu, MessageCircle, Phone, ShieldCheck, X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
-import { business } from "@/lib/business";
+import { business, whatsapp } from "@/lib/business";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -238,6 +238,7 @@ export function SiteFooter() {
             <Phone className="size-4 shrink-0" />
             <span dir="ltr">{business.phoneDisplay[locale]}</span>
           </a>
+          <a href={whatsapp()} target="_blank" rel="noreferrer" className="flex items-center gap-2.5 py-1 text-sm text-white/80 hover:text-white"><MessageCircle className="size-4 shrink-0" />{locale === "fa" ? "واتساپ" : "WhatsApp"}</a>
           <a href={business.instagramUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2.5 py-1 text-sm text-white/80 hover:text-white">
             <Instagram className="size-4 shrink-0" />
             <span dir="ltr">{business.instagram}</span>
