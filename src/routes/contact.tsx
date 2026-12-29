@@ -43,10 +43,10 @@ function ContactPage() {
     setStatus("sent"); form.reset();
   }
   return <PageShell>
-    <section className="mx-auto grid max-w-screen-2xl gap-14 px-5 py-16 lg:grid-cols-12 lg:px-10 lg:py-24">
+    <section className="mx-auto grid max-w-screen-xl gap-14 px-5 py-16 lg:grid-cols-12 lg:px-10 lg:py-24">
       <div className="lg:col-span-5">
         <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">{t.kicker}</p>
-        <h1 className="mt-4 font-display text-4xl sm:text-6xl">{t.title}</h1>
+        <h1 className="mt-3 font-display text-3xl font-bold sm:text-[40px]">{t.title}</h1>
         <p className="mt-5 max-w-md leading-7 text-muted-foreground">{t.body}</p>
         <ul className="mt-10 space-y-4 text-sm text-muted-foreground">
           <li className="flex gap-3"><MapPin className="mt-0.5 size-4 shrink-0 text-primary" />{locale === "fa" ? `${business.city.fa}، ${business.street.fa}` : `${business.street.en}, ${business.city.en}`}</li>

@@ -116,18 +116,18 @@ export function HeroSlider() {
     <section
       aria-roledescription="carousel"
       aria-label={t.region}
-      className="relative overflow-hidden bg-[radial-gradient(ellipse_at_22%_55%,#FBD9DF_0%,#FDF1F3_40%,#FFFFFF_75%)] rtl:bg-[radial-gradient(ellipse_at_22%_55%,#FBD9DF_0%,#FDF1F3_40%,#FFFFFF_75%)] ltr:bg-[radial-gradient(ellipse_at_78%_55%,#FBD9DF_0%,#FDF1F3_40%,#FFFFFF_75%)]"
+      className="relative overflow-hidden bg-surface-deep"
     >
       {/* The page's main heading is the brand itself; each slide carries its own visible h2. */}
       <h1 className="sr-only">{locale === "fa" ? "ساعت دنیل سزار — فروشگاه رسمی ساعت مچی مردانه، زنانه و ست دونفره Daniel Caesar" : "Daniel Caesar watches — official store for men's, women's and couple watches"}</h1>
       <div className="mx-auto flex max-w-screen-xl flex-wrap items-center gap-6 px-4 pb-10 pt-6 sm:px-6 lg:pb-12 lg:pt-10">
         <div key={`text-${index}`} className="min-w-0 flex-[1_1_420px] max-lg:order-2">
-          <span className="reveal-up inline-block rounded-full bg-primary px-3.5 py-1.5 text-[13px] font-bold text-primary-foreground">
+          <span className="reveal-up inline-flex items-center gap-3 text-sm font-bold text-primary before:h-px before:w-8 before:bg-primary">
             {pick(s.tag, locale)}
           </span>
-          <h2 className="reveal-up reveal-delay-1 mt-5 text-4xl font-extrabold leading-tight text-foreground sm:text-5xl lg:text-6xl">
+          <h2 className="reveal-up reveal-delay-1 mt-4 text-[34px] font-extrabold leading-[1.25] text-foreground sm:text-5xl lg:text-[58px]">
             {pick(s.title[0], locale)}
-            <span className="text-primary">{pick(s.title[1], locale)}</span>
+            {pick(s.title[1], locale)}
           </h2>
           <p className="reveal-up reveal-delay-1 mt-4 max-w-lg text-base leading-8 text-muted-foreground sm:text-lg">
             {pick(s.body, locale)}
@@ -136,13 +136,13 @@ export function HeroSlider() {
             <Link
               to="/watches"
               search={{ g: s.gender }}
-              className="inline-flex min-h-12 items-center rounded-full bg-primary px-7 font-bold text-primary-foreground transition-colors hover:bg-primary-dark"
+              className="inline-flex min-h-12 items-center rounded-lg bg-primary px-5 sm:px-8 font-bold text-primary-foreground transition-colors hover:bg-primary-dark"
             >
               {pick(s.cta, locale)}
             </Link>
             <Link
               to="/watches"
-              className="inline-flex min-h-12 items-center rounded-full border border-border bg-background px-7 font-bold text-foreground transition-colors hover:border-primary hover:text-primary"
+              className="inline-flex min-h-12 items-center rounded-lg border border-input px-5 font-bold sm:px-8 text-foreground transition-colors hover:border-primary hover:text-primary"
             >
               {t.all}
             </Link>
@@ -163,21 +163,15 @@ export function HeroSlider() {
         >
           <div
             key={`stage-${index}`}
-            className="relative aspect-square w-full max-w-[380px] lg:max-w-[560px]"
+            className="relative aspect-square w-full max-w-[330px] lg:max-w-[540px]"
           >
-            <div className="glow-pulse absolute inset-[10%] rounded-full bg-[radial-gradient(circle,rgba(200,16,46,.3),rgba(200,16,46,0)_68%)]" />
-            <span
-              aria-hidden="true"
-              className="font-ref outline-text absolute inset-x-0 top-[3%] text-center text-[64px] font-bold leading-none sm:text-[96px] lg:text-[124px]"
-            >
-              {s.ref}
-            </span>
+            <div className="absolute inset-[9%] rounded-full bg-background" />
             {s.sideA && (
               <div className="reveal-up reveal-delay-1 absolute bottom-[14%] left-0 z-10 h-[54%] -rotate-[10deg]">
                 <img
                   src={s.sideA.src}
                   alt={s.sideA.alt}
-                  className="float-slower h-full w-auto max-w-none drop-shadow-[0_18px_22px_rgba(60,10,18,.28)]"
+                  className="h-full w-auto max-w-none drop-shadow-[0_18px_22px_rgba(25,18,20,.2)]"
                 />
               </div>
             )}
@@ -186,7 +180,7 @@ export function HeroSlider() {
                 <img
                   src={s.sideB.src}
                   alt={s.sideB.alt}
-                  className="float-slower h-full w-auto max-w-none drop-shadow-[0_18px_22px_rgba(60,10,18,.28)]"
+                  className="h-full w-auto max-w-none drop-shadow-[0_18px_22px_rgba(25,18,20,.2)]"
                 />
               </div>
             )}
@@ -198,7 +192,7 @@ export function HeroSlider() {
                 src={s.main.src}
                 alt={s.main.alt}
                 fetchPriority={index === 0 ? "high" : "auto"}
-                className="reveal-up float-slow h-full w-auto max-w-none drop-shadow-[0_30px_34px_rgba(60,10,18,.35)]"
+                className="reveal-up h-full w-auto max-w-none drop-shadow-[0_30px_34px_rgba(25,18,20,.26)]"
               />
             </div>
           </div>
@@ -209,11 +203,11 @@ export function HeroSlider() {
             type="button"
             onClick={() => step(-1)}
             aria-label={t.prev}
-            className="grid size-12 place-items-center rounded-full border border-border bg-background text-foreground hover:border-primary"
+            className="grid size-11 place-items-center rounded-full border border-input text-foreground transition-colors hover:border-foreground"
           >
             <ChevronRight className="size-5 ltr:rotate-180" />
           </button>
-          <div className="flex gap-2">
+          <div className="flex items-center gap-2">
             {slides.map((_, i) => (
               <button
                 key={i}
@@ -225,8 +219,8 @@ export function HeroSlider() {
                 aria-label={`${t.slide} ${formatNumber(i + 1, locale)}`}
                 aria-current={i === index}
                 className={cn(
-                  "h-2.5 rounded-full transition-all duration-300",
-                  i === index ? "w-9 bg-primary" : "w-2.5 bg-primary-tint",
+                  "h-1 rounded-full transition-all duration-300",
+                  i === index ? "w-9 bg-primary" : "w-5 bg-input",
                 )}
               />
             ))}
@@ -235,13 +229,10 @@ export function HeroSlider() {
             type="button"
             onClick={() => step(1)}
             aria-label={t.next}
-            className="grid size-12 place-items-center rounded-full bg-primary text-primary-foreground hover:bg-primary-dark"
+            className="grid size-11 place-items-center rounded-full border border-input text-foreground transition-colors hover:border-foreground"
           >
             <ChevronLeft className="size-5 ltr:rotate-180" />
           </button>
-          <span className="font-ref text-sm text-muted-foreground">
-            0{index + 1} / 0{slides.length}
-          </span>
         </div>
       </div>
       {/* Preload the other slides' images so switching is instant. */}

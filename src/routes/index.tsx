@@ -1,11 +1,12 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft, Headphones, Lock, ShieldCheck, Truck } from "lucide-react";
+import { ArrowLeft, Gift, Phone, ShieldCheck, Truck } from "lucide-react";
 import { useMemo, useState } from "react";
 import { HeroSlider } from "@/components/hero-slider";
 import { PageShell } from "@/components/site-shell";
 import { WatchCard } from "@/components/watch-card";
-import { cutouts, formatNumber, models, strapLabels, type Gender, type Strap } from "@/lib/catalog";
-import { pick, useLanguage } from "@/lib/i18n";
+import { business } from "@/lib/business";
+import { cutouts, formatNumber, models, type Gender } from "@/lib/catalog";
+import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { canonical, organization, website } from "@/lib/seo";
 
@@ -37,12 +38,11 @@ export const Route = createFileRoute("/")({
 const copy = {
   en: {
     benefits: [
-      { title: "Shipping across Iran", body: "Fast, insured delivery" },
+      { title: "Shipping across Iran", body: "To every city" },
       { title: "Official warranty", body: "Activate by scanning the QR" },
-      { title: "Secure payment", body: "Trusted bank gateway" },
-      { title: "Advice before you buy", body: "WhatsApp and Instagram" },
+      { title: "Box, bag and card", body: "With every watch" },
+      { title: "Order by phone", body: business.phoneDisplay.en },
     ],
-    catsKicker: "Categories",
     catsTitle: "Find your watch",
     allProducts: "All products",
     men: "Men's watches",
@@ -50,12 +50,9 @@ const copy = {
     sets: "Couple sets",
     models: "models",
     colours: "colours",
-    newKicker: "New collection",
     newTitle: "Latest models",
     all: "All",
-    strap: "Strap:",
-    allStraps: "All",
-    empty: "No model matches this filter.",
+    seeAll: (n: string) => `See all ${n} models`,
     setTitle: "One time, two wrists",
     setBody:
       "The 1432GL his-and-hers set in eight colours — a gift for anniversaries, engagements and the days that matter.",
@@ -69,7 +66,6 @@ const copy = {
       ["Check the code", "Confirms the watch is genuine"],
       ["Register", "Warranty starts today"],
     ],
-    marquee: "MEN'S WATCHES ✦ WOMEN'S WATCHES ✦ COUPLE SETS ✦ NEW COLLECTION ✦",
     aboutTitle: "Daniel Caesar watches",
     about: (n: string, v: string) => [
       `Daniel Caesar (دنیل سزار) is a wristwatch brand with ${n} models in ${v} colourways: men's watches on steel, silicone and fabric straps, women's watches on steel, leather and silicone, and his-and-hers sets made for gifting.`,
@@ -78,12 +74,11 @@ const copy = {
   },
   fa: {
     benefits: [
-      { title: "ارسال به سراسر ایران", body: "ارسال سریع و مطمئن" },
+      { title: "ارسال به سراسر ایران", body: "به همه شهرها" },
       { title: "گارانتی رسمی", body: "فعال‌سازی با اسکن QR" },
-      { title: "پرداخت امن", body: "درگاه بانکی معتبر" },
-      { title: "مشاوره قبل از خرید", body: "واتساپ و اینستاگرام" },
+      { title: "جعبه، ساک و کارت گارانتی", body: "همراه هر ساعت" },
+      { title: "مشاوره و سفارش تلفنی", body: business.phoneDisplay.fa },
     ],
-    catsKicker: "دسته‌بندی‌ها",
     catsTitle: "ساعت خودت را پیدا کن",
     allProducts: "همه محصولات",
     men: "ساعت مردانه",
@@ -91,12 +86,9 @@ const copy = {
     sets: "ست دونفره",
     models: "مدل",
     colours: "رنگ",
-    newKicker: "کالکشن جدید",
     newTitle: "جدیدترین مدل‌ها",
     all: "همه",
-    strap: "جنس بند:",
-    allStraps: "همه",
-    empty: "مدلی با این فیلتر پیدا نشد.",
+    seeAll: (n: string) => `مشاهده هر ${n} مدل`,
     setTitle: "یک زمان، دو دست",
     setBody: "ست مردانه و زنانه 1432GL در ۸ رنگ؛ هدیه‌ای برای سالگرد، نامزدی و روزهای خاص.",
     setCta: "مشاهده ست‌ها",
@@ -109,7 +101,6 @@ const copy = {
       ["کنترل کد", "اصالت ساعت تأیید می‌شود"],
       ["ثبت مشخصات", "شروع گارانتی از امروز"],
     ],
-    marquee: "ساعت مردانه ✦ ساعت زنانه ✦ ست دونفره ✦ کالکشن جدید ✦",
     aboutTitle: "ساعت دنیل سزار",
     about: (n: string, v: string) => [
       `دنیل سزار (Daniel Caesar) برند ساعت مچی با ${n} مدل و ${v} رنگ‌بندی است: ساعت‌های مردانه با بند استیل، سیلیکونی و پارچه‌ای، ساعت‌های زنانه با بند استیل، چرمی و سیلیکونی، و ست‌های دونفره مردانه و زنانه برای هدیه.`,
@@ -118,14 +109,13 @@ const copy = {
   },
 };
 
-const benefitIcons = [Truck, ShieldCheck, Lock, Headphones];
+const benefitIcons = [Truck, ShieldCheck, Gift, Phone];
 type Tab = "all" | Gender;
 
 function HomePage() {
   const { locale } = useLanguage();
   const t = copy[locale];
   const [tab, setTab] = useState<Tab>("all");
-  const [strap, setStrap] = useState<"all" | Strap>("all");
 
   const stat = (g: Gender) => {
     const ms = models.filter((m) => m.gender === g);
@@ -140,14 +130,8 @@ function HomePage() {
     { key: "women", label: t.women },
     { key: "set", label: t.sets },
   ];
-  const straps = ["all", ...Array.from(new Set(models.map((m) => m.strap)))] as ("all" | Strap)[];
-  const shown = useMemo(
-    () =>
-      models.filter(
-        (m) => (tab === "all" || m.gender === tab) && (strap === "all" || m.strap === strap),
-      ),
-    [tab, strap],
-  );
+  const pool = useMemo(() => models.filter((m) => tab === "all" || m.gender === tab), [tab]);
+  const shown = pool.slice(0, 8);
 
   const cats = [
     { g: "men" as const, label: t.men, img: cutouts.menTile },
@@ -159,23 +143,27 @@ function HomePage() {
     <PageShell>
       <HeroSlider />
 
-      <section className="border-y border-border">
-        <div className="mx-auto grid max-w-screen-xl grid-cols-2 gap-5 px-4 py-6 sm:px-6 lg:grid-cols-4">
+      <section className="border-b border-border">
+        <div className="mx-auto grid max-w-screen-xl grid-cols-2 gap-x-4 gap-y-6 px-4 py-7 sm:px-6 lg:grid-cols-4">
           {t.benefits.map((b, i) => {
             const Icon = benefitIcons[i]!;
             const inner = (
               <>
-                <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary">
-                  <Icon className="size-6" />
-                </span>
+                <Icon className="size-6 shrink-0 text-primary sm:size-7" strokeWidth={1.5} />
                 <span>
                   <strong className="block text-sm text-foreground sm:text-[15px]">
                     {b.title}
                   </strong>
-                  <span className="text-xs text-muted-foreground sm:text-[13px]">{b.body}</span>
+                  <span className="text-xs text-muted-foreground sm:text-[13px]" dir={i === 3 ? "ltr" : undefined}>{b.body}</span>
                 </span>
               </>
             );
+            if (i === 3)
+              return (
+                <a key={b.title} href={`tel:${business.phoneIntl}`} className="flex items-center gap-3">
+                  {inner}
+                </a>
+              );
             return i === 1 ? (
               <Link key={b.title} to="/warranty" className="flex items-center gap-3">
                 {inner}
@@ -189,11 +177,10 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-screen-xl px-4 pb-10 pt-16 sm:px-6">
+      <section className="mx-auto max-w-screen-xl px-4 pt-14 sm:px-6 sm:pt-20">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-sm font-bold text-primary">{t.catsKicker}</p>
-            <h2 className="mt-1 text-3xl font-extrabold sm:text-4xl">{t.catsTitle}</h2>
+            <h2 className="text-2xl font-bold sm:text-[32px]">{t.catsTitle}</h2>
           </div>
           <Link
             to="/watches"
@@ -203,30 +190,30 @@ function HomePage() {
             <ArrowLeft className="size-4 ltr:rotate-180" />
           </Link>
         </div>
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-3 sm:gap-5 md:grid-cols-3">
           {cats.map((c) => (
             <Link
               key={c.g}
               to="/watches"
               search={{ g: c.g }}
-              className="group relative block h-[340px] overflow-hidden rounded-3xl border border-border bg-[radial-gradient(circle_at_50%_42%,#FBD3DA_0%,#FBEFF1_48%,#F8F4F3_75%)] sm:h-[420px]"
+              className="group relative block h-40 overflow-hidden rounded-xl bg-surface-deep md:h-[400px]"
             >
-              <div className="absolute inset-x-0 top-0 bottom-24 flex items-center justify-center pt-5">
+              <div className="absolute inset-y-0 end-0 flex w-1/2 items-center justify-center py-3 md:inset-x-0 md:bottom-24 md:w-auto md:pb-0 md:pt-6">
                 <img
                   src={c.img}
                   alt={c.label}
                   loading="lazy"
-                  className="max-h-[88%] max-w-[78%] drop-shadow-[0_22px_26px_rgba(60,10,18,.28)] transition-transform duration-700 group-hover:-rotate-2 group-hover:scale-105"
+                  className="max-h-full max-w-[84%] object-contain drop-shadow-[0_14px_16px_rgba(30,10,14,.2)] transition-transform duration-700 group-hover:scale-[1.04]"
                 />
               </div>
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-6">
+              <div className="absolute inset-y-0 start-0 flex w-1/2 items-center justify-between gap-3 p-5 md:inset-y-auto md:inset-x-0 md:bottom-0 md:w-auto md:items-end md:p-6">
                 <div>
-                  <strong className="block text-2xl font-extrabold text-foreground">
+                  <strong className="block text-xl font-bold text-foreground md:text-2xl">
                     {c.label}
                   </strong>
                   <span className="text-sm text-muted-foreground">{stat(c.g)}</span>
                 </div>
-                <span className="grid size-11 place-items-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:-translate-x-1 ltr:group-hover:translate-x-1">
+                <span className="hidden text-primary transition-transform group-hover:-translate-x-1 md:block ltr:group-hover:translate-x-1">
                   <ArrowLeft className="size-5 ltr:rotate-180" />
                 </span>
               </div>
@@ -235,98 +222,68 @@ function HomePage() {
         </div>
       </section>
 
-      <div aria-hidden="true" className="mt-6 overflow-hidden bg-primary py-4">
-        <div className="marquee-track flex w-max gap-10 whitespace-nowrap text-xl font-extrabold text-primary-foreground sm:text-2xl">
-          {[0, 1, 2, 3].map((i) => (
-            <span key={i}>
-              <span className="font-ref">DANIEL CAESAR</span> ✦ {t.marquee}
-            </span>
-          ))}
-        </div>
-      </div>
-
       <section
         id="models"
-        className="mx-auto max-w-screen-xl scroll-mt-24 px-4 pb-10 pt-16 sm:px-6"
+        className="mx-auto max-w-screen-xl scroll-mt-24 px-4 pb-6 pt-14 sm:px-6 sm:pt-20"
       >
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-border">
           <div>
-            <p className="text-sm font-bold text-primary">{t.newKicker}</p>
-            <h2 className="mt-1 text-3xl font-extrabold sm:text-4xl">{t.newTitle}</h2>
+            <h2 className="pb-3 text-2xl font-bold sm:text-[32px]">{t.newTitle}</h2>
           </div>
-          <div role="tablist" className="flex flex-wrap gap-2">
+          <div role="tablist" className="-mb-px flex gap-5 overflow-x-auto sm:gap-7">
             {tabs.map((x) => {
-              const count =
-                x.key === "all" ? models.length : models.filter((m) => m.gender === x.key).length;
               return (
                 <button
                   key={x.key}
                   type="button"
                   role="tab"
                   aria-selected={tab === x.key}
-                  onClick={() => {
-                    setTab(x.key);
-                    setStrap("all");
-                  }}
+                  onClick={() => setTab(x.key)}
                   className={cn(
-                    "min-h-11 rounded-full border px-4 text-sm transition-colors",
+                    "min-h-11 shrink-0 border-b-2 text-sm transition-colors",
                     tab === x.key
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border bg-background text-foreground hover:border-primary hover:text-primary",
+                      ? "border-primary font-bold text-foreground"
+                      : "border-transparent text-muted-foreground hover:text-foreground",
                   )}
                 >
-                  {x.label} <span className="opacity-70">({formatNumber(count, locale)})</span>
+                  {x.label}
                 </button>
               );
             })}
           </div>
         </div>
-        <div className="mb-7 flex flex-wrap items-center gap-2 text-sm">
-          <span className="text-muted-foreground">{t.strap}</span>
-          {straps.map((k) => (
-            <button
-              key={k}
-              type="button"
-              aria-pressed={strap === k}
-              onClick={() => setStrap(k)}
-              className={cn(
-                "min-h-10 rounded-xl border px-3.5 text-[13px] transition-colors",
-                strap === k
-                  ? "border-primary bg-primary-soft font-bold text-primary"
-                  : "border-border bg-background text-foreground hover:border-primary hover:text-primary",
-              )}
-            >
-              {k === "all" ? t.allStraps : pick(strapLabels[k], locale)}
-            </button>
+        <div className="grid grid-cols-2 gap-x-3 gap-y-9 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-4">
+          {shown.map((m) => (
+            <WatchCard key={m.slug} model={m} />
           ))}
         </div>
-        {shown.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-border p-12 text-center text-muted-foreground">
-            {t.empty}
-          </p>
-        ) : (
-          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-            {shown.map((m) => (
-              <WatchCard key={m.slug} model={m} />
-            ))}
+        {pool.length > shown.length && (
+          <div className="mt-10 text-center">
+            <Link
+              to="/watches"
+              search={tab === "all" ? {} : { g: tab }}
+              className="inline-flex min-h-12 items-center rounded-lg border border-foreground px-8 font-bold text-foreground transition-colors hover:bg-foreground hover:text-background"
+            >
+              {t.seeAll(formatNumber(pool.length, locale))}
+            </Link>
           </div>
         )}
       </section>
 
       <section className="mx-auto max-w-screen-xl px-4 py-10 sm:px-6">
-        <div className="flex flex-wrap items-center overflow-hidden rounded-[28px] bg-[radial-gradient(circle_at_25%_50%,#E0213D_0%,#C8102E_45%,#7E0A1D_100%)] text-white">
+        <div className="flex flex-wrap items-center overflow-hidden rounded-xl bg-primary text-white">
           <div className="min-w-0 flex-[1_1_420px] p-8 sm:p-12">
-            <span className="font-ref inline-block rounded-full border border-white/50 px-3 py-0.5 text-[15px] tracking-[2px]">
+            <span className="font-ref text-lg text-white/85">
               1432GL
             </span>
-            <h2 className="mt-4 text-3xl font-extrabold text-white sm:text-4xl">{t.setTitle}</h2>
+            <h2 className="mt-2 text-3xl font-bold text-white sm:text-4xl">{t.setTitle}</h2>
             <p className="mt-4 max-w-md text-base leading-8 text-white/90 sm:text-lg">
               {t.setBody}
             </p>
             <Link
               to="/watches"
               search={{ g: "set" }}
-              className="mt-7 inline-flex min-h-12 items-center rounded-full bg-foreground px-7 font-bold text-white transition-colors hover:bg-black"
+              className="mt-7 inline-flex min-h-12 items-center rounded-lg bg-white px-8 font-bold text-primary transition-colors hover:bg-primary-soft"
             >
               {t.setCta}
             </Link>
@@ -336,21 +293,21 @@ function HomePage() {
               src={cutouts.setBanner}
               alt="1432GL"
               loading="lazy"
-              className="float-slow w-[min(400px,90%)] drop-shadow-[0_30px_34px_rgba(60,0,10,.45)]"
+              className="w-[min(380px,88%)] drop-shadow-[0_30px_34px_rgba(60,0,10,.45)]"
             />
           </div>
         </div>
       </section>
 
       <section className="mx-auto max-w-screen-xl px-4 pb-20 pt-10 sm:px-6">
-        <div className="flex flex-wrap items-center gap-8 rounded-[28px] border border-border bg-surface-deep p-7 sm:p-10">
+        <div className="flex flex-wrap items-center gap-8 rounded-xl border border-border p-6 sm:p-10">
           <div className="min-w-0 flex-[1_1_340px]">
             <p className="text-sm font-bold text-primary">{t.wKicker}</p>
-            <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">{t.wTitle}</h2>
+            <h2 className="mt-2 text-2xl font-bold sm:text-[28px]">{t.wTitle}</h2>
             <p className="mt-3 leading-8 text-muted-foreground">{t.wBody}</p>
             <Link
               to="/warranty"
-              className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-7 font-bold text-primary-foreground hover:bg-primary-dark"
+              className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-lg bg-primary px-7 font-bold text-primary-foreground hover:bg-primary-dark"
             >
               <ShieldCheck className="size-5" />
               {t.wCta}
@@ -358,12 +315,14 @@ function HomePage() {
           </div>
           <ol className="grid min-w-0 flex-[1_1_520px] gap-4 sm:grid-cols-3">
             {t.steps.map(([title, body], i) => (
-              <li key={title} className="rounded-2xl border border-border bg-background p-5">
-                <span className="grid size-9 place-items-center rounded-full bg-primary font-extrabold text-primary-foreground">
+              <li key={title} className="border-t-2 border-primary pt-4 max-sm:flex max-sm:gap-4">
+                <span className="text-2xl font-bold text-primary">
                   {formatNumber(i + 1, locale)}
                 </span>
-                <strong className="mt-3 block text-[15px] text-foreground">{title}</strong>
-                <span className="text-[13px] text-muted-foreground">{body}</span>
+                <span>
+                  <strong className="block text-[15px] text-foreground sm:mt-2">{title}</strong>
+                  <span className="text-[13px] text-muted-foreground">{body}</span>
+                </span>
               </li>
             ))}
           </ol>
@@ -371,7 +330,7 @@ function HomePage() {
       </section>
 
       <section className="mx-auto max-w-screen-md px-4 pb-20 text-center sm:px-6">
-        <h2 className="text-2xl font-extrabold sm:text-3xl">{t.aboutTitle}</h2>
+        <h2 className="text-2xl font-bold">{t.aboutTitle}</h2>
         {t.about(formatNumber(models.length, locale), formatNumber(models.reduce((n, m) => n + m.variants.length, 0), locale)).map((p) => (
           <p key={p.slice(0, 20)} className="mt-4 leading-8 text-muted-foreground">{p}</p>
         ))}

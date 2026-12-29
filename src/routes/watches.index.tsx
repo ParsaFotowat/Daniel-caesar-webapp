@@ -1,4 +1,5 @@
 import { createFileRoute, useHydrated, useNavigate } from "@tanstack/react-router";
+import { ChevronDown } from "lucide-react";
 import { PageShell } from "@/components/site-shell";
 import { WatchCard } from "@/components/watch-card";
 import {
@@ -54,7 +55,6 @@ export const Route = createFileRoute("/watches/")({
 
 const copy = {
   en: {
-    kicker: "Shop",
     title: "All watches",
     titleFor: (g: string) => `${g} watches`,
     intro: "Every model in every colour. Tap a colour to see it.",
@@ -67,7 +67,6 @@ const copy = {
     clear: "Clear filters",
   },
   fa: {
-    kicker: "فروشگاه",
     title: "همه ساعت‌ها",
     titleFor: (g: string) => `ساعت‌های ${g}`,
     intro: "همه مدل‌ها در همه رنگ‌ها. روی هر رنگ بزنید تا عکسش را ببینید.",
@@ -81,29 +80,39 @@ const copy = {
   },
 };
 
-function Chip({
-  active,
-  onClick,
-  children,
+function Filter<T extends string>({
+  label,
+  all,
+  value,
+  options,
+  onChange,
 }: {
-  active: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
+  label: string;
+  all: string;
+  value: T | undefined;
+  options: [T, string][];
+  onChange: (v: T | undefined) => void;
 }) {
   return (
-    <button
-      type="button"
-      aria-pressed={active}
-      onClick={onClick}
-      className={cn(
-        "min-h-10 rounded-xl border px-3.5 text-[13px] transition-colors",
-        active
-          ? "border-primary bg-primary-soft font-bold text-primary"
-          : "border-border bg-background text-foreground hover:border-primary hover:text-primary",
-      )}
-    >
-      {children}
-    </button>
+    <span className="relative min-w-0 flex-1 sm:flex-none">
+      <select
+        aria-label={label}
+        value={value ?? ""}
+        onChange={(e) => onChange(options.find(([k]) => k === e.target.value)?.[0])}
+        className={cn(
+          "min-h-11 w-full appearance-none rounded-lg border bg-background pe-10 ps-3.5 text-sm outline-none transition-colors focus-visible:border-primary sm:w-44",
+          value ? "border-foreground font-bold text-foreground" : "border-input text-foreground",
+        )}
+      >
+        <option value="">{`${label}: ${all}`}</option>
+        {options.map(([k, name]) => (
+          <option key={k} value={k}>
+            {name}
+          </option>
+        ))}
+      </select>
+      <ChevronDown className="pointer-events-none absolute end-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+    </span>
   );
 }
 
@@ -129,72 +138,60 @@ function WatchesPage() {
 
   return (
     <PageShell>
-      <section className="border-b border-border bg-[radial-gradient(ellipse_at_85%_0%,#FDEFF1_0%,#FFFFFF_60%)]">
-        <div className="mx-auto max-w-screen-xl px-4 py-10 sm:px-6 sm:py-14">
-          <p className="text-sm font-bold text-primary">{t.kicker}</p>
-          <h1 className="mt-1 text-4xl font-extrabold sm:text-5xl">
-            {search.g ? t.titleFor(pick(genderLabels[search.g], locale)) : t.title}
-          </h1>
-          <p className="mt-3 max-w-xl leading-8 text-muted-foreground">{t.intro}</p>
-        </div>
-      </section>
+      <section className="mx-auto max-w-screen-xl px-4 pb-16 pt-9 sm:px-6 sm:pt-12">
+        <h1 className="text-3xl font-bold sm:text-[40px]">
+          {search.g ? t.titleFor(pick(genderLabels[search.g], locale)) : t.title}
+        </h1>
+        <p className="mt-2 max-w-xl leading-8 text-muted-foreground">{t.intro}</p>
 
-      <section className="mx-auto max-w-screen-xl px-4 py-8 sm:px-6">
-        <div className="mb-8 grid gap-4 rounded-2xl border border-border bg-surface-soft p-4 sm:p-5 lg:grid-cols-3">
-          <div>
-            <p className="mb-2 text-xs font-bold text-muted-foreground">{t.gender}</p>
-            <div className="flex flex-wrap gap-2">
-              <Chip active={!search.g} onClick={() => set({ g: undefined })}>
-                {t.all}
-              </Chip>
-              {genders.map((g) => (
-                <Chip key={g} active={search.g === g} onClick={() => set({ g })}>
-                  {pick(genderLabels[g], locale)}
-                </Chip>
-              ))}
-            </div>
-          </div>
-          <div>
-            <p className="mb-2 text-xs font-bold text-muted-foreground">{t.strap}</p>
-            <div className="flex flex-wrap gap-2">
-              <Chip active={!search.strap} onClick={() => set({ strap: undefined })}>
-                {t.all}
-              </Chip>
-              {presentStraps.map((k) => (
-                <Chip key={k} active={search.strap === k} onClick={() => set({ strap: k })}>
-                  {pick(strapLabels[k], locale)}
-                </Chip>
-              ))}
-            </div>
-          </div>
-          <div>
-            <p className="mb-2 text-xs font-bold text-muted-foreground">{t.shape}</p>
-            <div className="flex flex-wrap gap-2">
-              <Chip active={!search.shape} onClick={() => set({ shape: undefined })}>
-                {t.all}
-              </Chip>
-              {presentShapes.map((k) => (
-                <Chip key={k} active={search.shape === k} onClick={() => set({ shape: k })}>
-                  {pick(shapeLabels[k], locale)}
-                </Chip>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="mb-5 flex items-center justify-between gap-3 text-sm text-muted-foreground">
-          <span>
-            {formatNumber(shown.length, locale)} {t.count}
-          </span>
-          {filtered && (
+        <div className="mt-6 flex gap-6 overflow-x-auto border-b border-border sm:gap-8" role="group" aria-label={t.gender}>
+          {([undefined, ...genders] as const).map((g) => (
             <button
+              key={g ?? "all"}
               type="button"
-              onClick={() => set({ g: undefined, strap: undefined, shape: undefined })}
-              className="font-bold text-primary"
+              aria-pressed={search.g === g}
+              onClick={() => set({ g })}
+              className={cn(
+                "-mb-px min-h-12 shrink-0 border-b-2 text-[15px] transition-colors",
+                search.g === g
+                  ? "border-primary font-bold text-foreground"
+                  : "border-transparent text-muted-foreground hover:text-foreground",
+              )}
             >
-              {t.clear}
+              {g ? pick(genderLabels[g], locale) : t.all}
             </button>
-          )}
+          ))}
+        </div>
+
+        <div className="mb-8 mt-5 flex flex-wrap items-center gap-3">
+          <Filter
+            label={t.strap}
+            all={t.all}
+            value={search.strap}
+            options={presentStraps.map((k) => [k, pick(strapLabels[k], locale)])}
+            onChange={(strap) => set({ strap })}
+          />
+          <Filter
+            label={t.shape}
+            all={t.all}
+            value={search.shape}
+            options={presentShapes.map((k) => [k, pick(shapeLabels[k], locale)])}
+            onChange={(shape) => set({ shape })}
+          />
+          <span className="flex items-center gap-4 text-sm text-muted-foreground max-sm:w-full max-sm:justify-between sm:ms-auto">
+            {filtered && (
+              <button
+                type="button"
+                onClick={() => set({ g: undefined, strap: undefined, shape: undefined })}
+                className="font-bold text-primary"
+              >
+                {t.clear}
+              </button>
+            )}
+            <span>
+              {formatNumber(shown.length, locale)} {t.count}
+            </span>
+          </span>
         </div>
 
         {shown.length === 0 ? (
@@ -202,7 +199,7 @@ function WatchesPage() {
             {t.empty}
           </p>
         ) : (
-          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-3 gap-y-9 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-4">
             {shown.map((m) => (
               <WatchCard key={m.slug} model={m} />
             ))}

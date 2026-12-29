@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, ShieldCheck, X } from "lucide-react";
+import { Instagram, MapPin, Menu, Phone, ShieldCheck, X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
+import { business } from "@/lib/business";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -21,6 +22,7 @@ const copy = {
     about: "Men's, women's and couple watches — wholesale and retail.",
     shop: "Shop",
     service: "Customer service",
+    reach: "Contact us",
     rights: "© Daniel Caesar. All rights reserved.",
   },
   fa: {
@@ -39,6 +41,7 @@ const copy = {
     about: "فروش عمده و تکی ساعت مچی مردانه، زنانه و ست دونفره.",
     shop: "فروشگاه",
     service: "خدمات مشتریان",
+    reach: "ارتباط با ما",
     rights: "© دنیل سزار — تمام حقوق محفوظ است.",
   },
 };
@@ -47,7 +50,7 @@ function LanguageSwitch({ className }: { className?: string }) {
   const { locale, setLocale } = useLanguage();
   return (
     <div
-      className={cn("flex rounded-full border border-border bg-surface-soft p-1", className)}
+      className={cn("flex items-center", className)}
       role="group"
       aria-label={copy[locale].language}
     >
@@ -58,9 +61,9 @@ function LanguageSwitch({ className }: { className?: string }) {
           onClick={() => setLocale(l)}
           aria-pressed={locale === l}
           className={cn(
-            "min-h-8 rounded-full px-3 text-xs font-bold transition-colors",
+            "min-h-9 px-2 text-[13px] font-medium transition-colors first:border-e first:border-border",
             locale === l
-              ? "bg-primary text-primary-foreground"
+              ? "font-bold text-foreground"
               : "text-muted-foreground hover:text-foreground",
           )}
         >
@@ -93,7 +96,7 @@ export function SiteHeader() {
 
   return (
     <>
-      <div className="bg-primary px-4 py-2 text-center text-xs text-primary-foreground sm:text-[13px]">
+      <div className="bg-primary-deep px-4 py-2 text-center text-xs text-white/90">
         {t.topbar} ·{" "}
         <Link to="/warranty" className="font-semibold underline underline-offset-4">
           {t.activate}
@@ -131,20 +134,20 @@ export function SiteHeader() {
             <LanguageSwitch className="hidden sm:flex" />
             <Link
               to="/warranty"
-              className="hidden min-h-10 items-center gap-2 rounded-full bg-primary px-4 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary-dark md:inline-flex"
+              className="hidden min-h-10 items-center gap-2 rounded-lg border border-primary px-4 text-sm font-bold text-primary transition-colors hover:bg-primary hover:text-primary-foreground md:inline-flex"
             >
               <ShieldCheck className="size-4" />
               {t.warranty}
             </Link>
             <button
               type="button"
-              className="grid size-11 place-items-center rounded-full border border-border text-foreground lg:hidden"
+              className="-me-2 grid size-11 place-items-center text-foreground lg:hidden"
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls="mobile-nav"
               aria-label={open ? t.close : t.menu}
             >
-              {open ? <X className="size-5" /> : <Menu className="size-5" />}
+              {open ? <X className="size-6" /> : <Menu className="size-6" />}
             </button>
           </div>
         </div>
@@ -170,7 +173,7 @@ export function SiteHeader() {
               <Link
                 to="/warranty"
                 onClick={() => setOpen(false)}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-bold text-primary-foreground"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-bold text-primary-foreground"
               >
                 <ShieldCheck className="size-4" />
                 {t.activate}
@@ -190,8 +193,8 @@ export function SiteFooter() {
   const linkCls = "block py-1 text-sm text-white/80 transition-colors hover:text-white";
   return (
     <footer className="bg-primary-deep text-white">
-      <div className="mx-auto grid max-w-screen-xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-3">
-        <div>
+      <div className="mx-auto grid max-w-screen-xl gap-x-6 gap-y-10 px-4 py-14 max-sm:grid-cols-2 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr_1.6fr]">
+        <div className="max-sm:col-span-2">
           <img
             src="/brand/logo-white.png"
             alt="Daniel Caesar"
@@ -229,6 +232,21 @@ export function SiteFooter() {
             {t.contact}
           </Link>
         </div>
+        <address className="not-italic max-sm:col-span-2">
+          <p className="mb-3 font-bold">{t.reach}</p>
+          <a href={`tel:${business.phoneIntl}`} className="flex items-center gap-2.5 py-1 text-sm text-white/80 hover:text-white">
+            <Phone className="size-4 shrink-0" />
+            <span dir="ltr">{business.phoneDisplay[locale]}</span>
+          </a>
+          <a href={business.instagramUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2.5 py-1 text-sm text-white/80 hover:text-white">
+            <Instagram className="size-4 shrink-0" />
+            <span dir="ltr">{business.instagram}</span>
+          </a>
+          <p className="flex gap-2.5 py-1 text-sm leading-7 text-white/80">
+            <MapPin className="mt-1.5 size-4 shrink-0" />
+            {locale === "fa" ? `${business.city.fa}، ${business.street.fa}` : `${business.street.en}, ${business.city.en}`}
+          </p>
+        </address>
       </div>
       <p className="border-t border-white/15 px-4 py-4 text-center text-xs text-white/70">
         {t.rights}

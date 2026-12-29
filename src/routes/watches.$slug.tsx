@@ -1,7 +1,7 @@
 import { Link, createFileRoute, notFound, useNavigate, useHydrated } from "@tanstack/react-router";
-import { ArrowRight, MessageCircle, ShieldCheck, Truck } from "lucide-react";
+import { ArrowRight, Gift, Phone, ShieldCheck, Truck } from "lucide-react";
 import { PageShell } from "@/components/site-shell";
-import { Swatch, WatchCard } from "@/components/watch-card";
+import { WatchCard } from "@/components/watch-card";
 import {
   formatNumber,
   genderLabels,
@@ -14,6 +14,7 @@ import {
 import { pick, useLanguage } from "@/lib/i18n";
 import { WARRANTY_YEARS } from "@/lib/warranty";
 import { absolute, brand, breadcrumbs, canonical } from "@/lib/seo";
+import { business } from "@/lib/business";
 import { usePrices, variantPrice } from "@/lib/prices";
 
 export const Route = createFileRoute("/watches/$slug")({
@@ -91,7 +92,11 @@ const copy = {
     years: (n: number) => `${n}-year official warranty`,
     price: "Price on request",
     toman: "toman",
-    ask: "Ask about this watch",
+    order: "Order by phone",
+    ask: "Ask a question",
+    box: "Comes with box, bag and warranty card",
+    aboutTitle: "About this model",
+    dialIs: (d: string, f: string) => `${d} dial, ${f} case`,
     shipping: "Shipping across Iran",
     activate: "Activate warranty",
     more: "You may also like",
@@ -114,7 +119,11 @@ const copy = {
     years: (n: number) => `${n === 1 ? "یک" : n} سال گارانتی رسمی`,
     price: "استعلام قیمت",
     toman: "تومان",
-    ask: "سؤال درباره این ساعت",
+    order: "سفارش تلفنی",
+    ask: "ارسال پیام",
+    box: "همراه با جعبه، ساک و کارت گارانتی",
+    aboutTitle: "درباره این مدل",
+    dialIs: (d: string, f: string) => `صفحه ${d}، قاب ${f}`,
     shipping: "ارسال به سراسر ایران",
     activate: "فعال‌سازی گارانتی",
     more: "مدل‌های دیگر",
@@ -201,7 +210,7 @@ function WatchDetail() {
 
         <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-7">
-            <div className="relative aspect-square overflow-hidden rounded-3xl border border-border bg-surface-deep">
+            <div className="relative aspect-square overflow-hidden rounded-xl bg-surface-deep">
               <img
                 key={variant.image}
                 src={variant.image}
@@ -210,45 +219,23 @@ function WatchDetail() {
                 height={720}
                 className="fade-in size-full object-contain mix-blend-multiply"
               />
-              <span className="absolute top-4 start-4 rounded-full bg-primary px-3 py-1 text-sm font-bold text-primary-foreground">
-                {pick(genderLabels[model.gender], locale)}
-              </span>
-            </div>
-            <div className="mt-3 grid grid-cols-5 gap-2 sm:grid-cols-8">
-              {model.variants.map((v) => (
-                <button
-                  key={v.code}
-                  type="button"
-                  onClick={() => choose(v.code)}
-                  aria-label={`${t.colour} ${v.code}`}
-                  aria-pressed={v.code === variant.code}
-                  className={`aspect-square overflow-hidden rounded-xl border bg-surface-deep transition ${v.code === variant.code ? "border-primary ring-2 ring-primary" : "border-border hover:border-primary"}`}
-                >
-                  <img
-                    src={v.image}
-                    alt=""
-                    loading="lazy"
-                    className="size-full object-contain mix-blend-multiply"
-                  />
-                </button>
-              ))}
             </div>
           </div>
 
           <div className="lg:sticky lg:top-28 lg:col-span-5">
-            <p className="text-sm font-bold text-primary">
+            <p className="text-sm text-muted-foreground">
               {pick(genderLabels[model.gender], locale)} · {pick(strapLabels[model.strap], locale)}
             </p>
             <h1 className="mt-2 font-bold text-foreground">
               <span className="block text-xl sm:text-2xl">{kind}</span>{" "}
-              <span className="font-ref inline-block text-5xl sm:text-6xl">{model.ref}</span>
+              <span className="font-ref inline-block text-4xl sm:text-5xl">{model.ref}</span>
             </h1>
             <p className="mt-3 text-muted-foreground">
-              {pick(variant.dial, locale)} · {pick(variant.finish, locale)}
+              {t.dialIs(pick(variant.dial, locale), pick(variant.finish, locale))}
               {variant.band ? ` · ${pick(variant.band, locale)}` : ""}
             </p>
 
-            <p className="mt-6 text-2xl font-extrabold text-foreground">
+            <p className="mt-5 text-2xl font-bold sm:text-[28px] text-foreground">
               {prices.isPending ? (
                 <span className="inline-block h-7 w-40 animate-pulse rounded bg-muted" aria-hidden />
               ) : price !== undefined ? (
@@ -269,34 +256,36 @@ function WatchDetail() {
                   {variant.code}
                 </span>
               </p>
-              <div className="flex flex-wrap gap-2">
+              <div className="grid grid-cols-5 gap-2 sm:grid-cols-6">
                 {model.variants.map((v) => (
-                  <Swatch
+                  <button
                     key={v.code}
-                    size="lg"
-                    image={v.image}
-                    label={`${t.colour} ${v.code}`}
-                    selected={v.code === variant.code}
-                    onSelect={() => choose(v.code)}
-                  />
+                    type="button"
+                    onClick={() => choose(v.code)}
+                    aria-label={`${t.colour} ${v.code} — ${pick(v.dial, locale)}`}
+                    aria-pressed={v.code === variant.code}
+                    className={`aspect-square overflow-hidden rounded-lg border bg-surface-deep transition-colors ${v.code === variant.code ? "border-primary ring-1 ring-primary" : "border-transparent hover:border-input"}`}
+                  >
+                    <img src={v.image} alt="" loading="lazy" className="size-full object-contain mix-blend-multiply" />
+                  </button>
                 ))}
               </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-7 flex gap-3">
+              <a
+                href={`tel:${business.phoneIntl}`}
+                className="inline-flex min-h-13 flex-[2] items-center justify-center gap-2 rounded-lg bg-primary px-4 font-bold text-primary-foreground transition-colors hover:bg-primary-dark"
+              >
+                <Phone className="size-5" />
+                {t.order}
+                <span dir="ltr" className="font-medium max-sm:hidden">{business.phoneDisplay[locale]}</span>
+              </a>
               <Link
                 to="/contact"
-                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-primary px-6 font-bold text-primary-foreground hover:bg-primary-dark"
+                className="inline-flex min-h-13 flex-1 items-center justify-center rounded-lg border border-input px-4 font-bold text-foreground transition-colors hover:border-foreground"
               >
-                <MessageCircle className="size-5" />
                 {t.ask}
-              </Link>
-              <Link
-                to="/warranty"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border px-6 font-bold text-foreground hover:border-primary hover:text-primary"
-              >
-                <ShieldCheck className="size-5" />
-                {t.activate}
               </Link>
             </div>
             <ul className="mt-6 space-y-2 text-sm text-muted-foreground">
@@ -308,14 +297,29 @@ function WatchDetail() {
                 <Truck className="size-4 text-primary" />
                 {t.shipping}
               </li>
+              <li className="flex items-center gap-2">
+                <Gift className="size-4 text-primary" />
+                {t.box}
+              </li>
             </ul>
+          </div>
+        </div>
 
-            <p className="mt-8 leading-8 text-muted-foreground">{about}</p>
+        <div className="mt-14 grid gap-10 border-t border-border pt-10 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <h2 className="text-xl font-bold">{t.aboutTitle}</h2>
+            <p className="mt-3 leading-8 text-muted-foreground">{about}</p>
+            <Link to="/warranty" className="mt-4 inline-flex min-h-11 items-center gap-2 font-bold text-primary">
+              <ShieldCheck className="size-5" />
+              {t.activate}
+            </Link>
+          </div>
+          <div>
 
-            <h2 className="mt-10 text-lg font-extrabold">{t.specs}</h2>
-            <dl className="mt-3 divide-y divide-border overflow-hidden rounded-2xl border border-border">
+            <h2 className="text-xl font-bold">{t.specs}</h2>
+            <dl className="mt-2 divide-y divide-border">
               {specs.map(([k, v]) => (
-                <div key={k} className="flex items-center justify-between gap-4 px-4 py-3 text-sm">
+                <div key={k} className="flex items-center justify-between gap-4 py-3 text-sm">
                   <dt className="text-muted-foreground">{k}</dt>
                   <dd className="text-end font-semibold text-foreground">{v}</dd>
                 </div>
@@ -325,13 +329,30 @@ function WatchDetail() {
         </div>
 
         <section className="mt-16">
-          <h2 className="mb-6 text-2xl font-extrabold">{t.more}</h2>
-          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+          <h2 className="mb-6 text-2xl font-bold">{t.more}</h2>
+          <div className="grid grid-cols-2 gap-x-3 gap-y-9 sm:gap-x-5 lg:grid-cols-4">
             {related.map((m) => (
               <WatchCard key={m.slug} model={m} />
             ))}
           </div>
         </section>
+      </div>
+
+      {/* On phones the price and the order button stay in reach. */}
+      <div className="sticky bottom-0 z-30 mt-8 flex items-center justify-between gap-4 border-t border-border bg-background px-4 py-3 lg:hidden">
+        <span className="min-w-0">
+          <span className="font-ref block text-start text-sm font-bold">{model.ref}</span>
+          <span className="block text-[15px] font-bold">
+            {price !== undefined ? `${formatNumber(price, locale)} ${t.toman}` : t.price}
+          </span>
+        </span>
+        <a
+          href={`tel:${business.phoneIntl}`}
+          className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-lg bg-primary px-6 font-bold text-primary-foreground"
+        >
+          <Phone className="size-5" />
+          {t.order}
+        </a>
       </div>
     </PageShell>
   );

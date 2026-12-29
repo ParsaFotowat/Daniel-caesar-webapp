@@ -27,9 +27,9 @@ function RetailersPage() {
   const { locale } = useLanguage(); const t = copy[locale];
   const cities = Array.from(new Set(retailers.map((r) => pick(r.city, locale))));
   return <PageShell>
-    <section className="mx-auto max-w-screen-2xl px-5 py-16 lg:px-10 lg:py-24">
+    <section className="mx-auto max-w-screen-xl px-5 py-12 lg:px-6 lg:py-16">
       <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">{t.kicker}</p>
-      <h1 className="mt-4 font-display text-4xl sm:text-6xl">{t.title}</h1>
+      <h1 className="mt-3 font-display text-3xl font-bold sm:text-[40px]">{t.title}</h1>
       <p className="mt-5 max-w-xl leading-7 text-muted-foreground">{t.body}</p>
       <div className="mt-14 space-y-14">
         {cities.map((city) => <div key={city}>
