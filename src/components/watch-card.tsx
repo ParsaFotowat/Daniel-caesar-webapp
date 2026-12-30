@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { usePrices, variantPrice } from "@/lib/prices";
+import { StockLine } from "@/components/stock-line";
+import { usePrices, variantPrice, variantStock } from "@/lib/prices";
 import {
   formatNumber,
   genderLabels,
@@ -132,6 +133,7 @@ export function WatchCard({ model }: { model: WatchModel }) {
             <span className="font-medium text-muted-foreground">{t.price}</span>
           )}
         </p>
+        <StockLine stock={variantStock(prices.data, variant, locale)} className="mt-1 text-xs sm:text-[13px]" />
         <div
           className="relative z-10 mt-3 flex w-fit items-center gap-2"
           role="group"

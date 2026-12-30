@@ -1,3 +1,5 @@
+import { StockLine } from "@/components/stock-line";
+import { stockText, type StockLevel } from "@/lib/prices";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
@@ -238,6 +240,7 @@ function Panel({ t, username }: { t: Copy; username: string }) {
     <section><h2 className="font-display text-2xl">{t.messages}</h2><ul className="mt-4 space-y-3">{msgs.data?.map((m) => <li key={m.id} className="rounded-lg border border-border p-4 text-sm"><p className="font-semibold">{m.name} · <span dir="ltr">{m.contact}</span> · {m.topic} · <span className="font-normal text-muted-foreground">{formatDate(m.created_at, locale)}</span></p><p className="mt-1 whitespace-pre-line text-muted-foreground">{m.message}</p></li>)}</ul></section>
 
     <PricesPanel />
+    <StockPanel />
     <ChangePassword t={t} />
     <Button variant="outline" onClick={signOut}>{t.signOut}</Button>
   </div>;
@@ -312,5 +315,54 @@ function PricesPanel() {
       <Button variant="outline" className="mt-3" onClick={newKey}>{t.newKey}</Button>
       {key && <div className="mt-3"><p className="text-muted-foreground">{t.shownOnce}</p><code className="mt-1 block select-all break-all rounded bg-muted px-3 py-2 font-mono" dir="ltr">{key}</code></div>}
     </div>
+  </section>;
+}
+
+const stockCopy = {
+  en: { title: "Stock and messages", body: "The sync program sends Holoo's stock with the prices. Choose the limit and what is written under each watch.", limit: "Limit (pieces)", in: (n: string) => `More than ${n}`, low: (n: string) => `1 to ${n}`, out: "None left", hint: "{n} is replaced with the real number left. Leave a box empty to show nothing. These texts appear on the Persian site; the English site has its own.", preview: "On the site", save: "Save", saved: "Saved.", failed: "Not saved. Check the number and try again.", count: (n: string) => `Stock received for ${n} items`, last: "Last sync", none: "No stock received yet: update the sync program on the shop PC. Until then nothing is written under the watches." },
+  fa: { title: "موجودی و پیام‌ها", body: "برنامه همگام‌سازی، موجودی هلو را همراه قیمت‌ها می‌فرستد. اینجا مرز تعداد و نوشته زیر هر ساعت را تعیین کنید.", limit: "مرز تعداد (عدد)", in: (n: string) => `بیشتر از ${n} عدد`, low: (n: string) => `۱ تا ${n} عدد`, out: "صفر", hint: "به جای {n} تعداد واقعی باقی‌مانده نوشته می‌شود. اگر کادری را خالی بگذارید، چیزی نوشته نمی‌شود.", preview: "در سایت", save: "ذخیره", saved: "ذخیره شد.", failed: "ذخیره نشد. عدد را بررسی کنید و دوباره بزنید.", count: (n: string) => `موجودی ${n} کالا دریافت شده`, last: "آخرین همگام‌سازی", none: "هنوز موجودی دریافت نشده: برنامه همگام‌سازی روی کامپیوتر فروشگاه را به‌روز کنید. تا آن موقع زیر ساعت‌ها چیزی نوشته نمی‌شود." },
+};
+
+function StockPanel() {
+  const { locale } = useLanguage();
+  const t = stockCopy[locale];
+  const qc = useQueryClient();
+  const q = useQuery({ queryKey: ["admin-stock-settings"], queryFn: api.stockSettings });
+  const [edits, setEdits] = useState<Partial<Record<"limit" | StockLevel, string>>>({});
+  const [note, setNote] = useState("");
+  const value = (k: "limit" | StockLevel) => edits[k] ?? String(q.data?.[k] ?? "");
+  const change = (k: "limit" | StockLevel, v: string) => { setNote(""); setEdits((e) => ({ ...e, [k]: v })); };
+  const limit = Number(value("limit") || 0);
+  const n = (x: number) => x.toLocaleString(locale === "fa" ? "fa-IR" : "en-US");
+  async function save(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    try {
+      await api.saveStockSettings({ limit, in: value("in"), low: value("low"), out: value("out") });
+      await qc.invalidateQueries({ queryKey: ["admin-stock-settings"] });
+      await qc.invalidateQueries({ queryKey: ["prices"] });
+      setEdits({});
+      setNote(t.saved);
+    } catch { setNote(t.failed); }
+  }
+  const rows: [StockLevel, string, number][] = [["in", t.in(n(limit)), limit + 1], ["low", t.low(n(limit)), Math.min(3, limit)], ["out", t.out, 0]];
+  return <section>
+    <h2 className="font-display text-2xl">{t.title}</h2>
+    <p className="mt-2 max-w-2xl text-sm leading-7 text-muted-foreground">{t.body}</p>
+    {q.data && <form onSubmit={save} className="mt-4 grid max-w-2xl gap-4">
+      <label className="grid gap-1 text-sm">{t.limit}
+        <input type="number" min={0} max={10000} step={1} required dir="ltr" value={value("limit")} onChange={(e) => change("limit", e.target.value)} className={`${field} w-28`} />
+      </label>
+      {rows.map(([k, label, sample]) => <div key={k} className="grid gap-1 text-sm">
+        <label htmlFor={`stock-${k}`}>{label}</label>
+        <input id={`stock-${k}`} type="text" maxLength={120} dir="rtl" value={value(k)} onChange={(e) => change(k, e.target.value)} className={`${field} w-full`} />
+        {value(k).trim() && <span className="flex items-center gap-2 text-xs text-muted-foreground">{t.preview}: <StockLine stock={{ level: k, text: stockText(value(k), sample, "fa") }} /></span>}
+      </div>)}
+      <p className="text-xs leading-6 text-muted-foreground">{t.hint}</p>
+      <div className="flex items-center gap-3">
+        <Button type="submit" variant="outline">{t.save}</Button>
+        {note && <span role="status" className={`text-sm ${note === t.failed ? "text-destructive" : "text-primary"}`}>{note}</span>}
+      </div>
+    </form>}
+    <p className="mt-4 text-sm">{!q.data ? "…" : q.data.last_sync ? `${t.count(n(q.data.count))} · ${t.last}: ${formatDate(q.data.last_sync, locale)} ${new Date(q.data.last_sync).toLocaleTimeString(locale === "fa" ? "fa-IR" : "en-US", { hour: "2-digit", minute: "2-digit" })}` : t.none}</p>
   </section>;
 }

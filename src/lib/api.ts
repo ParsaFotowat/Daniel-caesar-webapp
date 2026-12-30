@@ -43,6 +43,10 @@ export type WarrantyRow = CodeRow & {
 };
 export type Message = { id: number; name: string; contact: string; topic: string; message: string; created_at: string };
 export type PriceSettings = { markup: number; count: number; last_sync: string | null; key_set: boolean };
+export type StockTexts = { limit: number; in: string; low: string; out: string };
+export type StockSettings = StockTexts & { count: number; last_sync: string | null };
+/** `stock` is missing while the server still runs an older API. */
+export type PriceList = { prices: Record<string, number>; stock?: StockTexts & { left: Record<string, number> } };
 export type Stats = { total: number; pending: number; active: number; void: number };
 
 export const api = {
@@ -65,9 +69,11 @@ export const api = {
   codesForModel: (model: string) => call<CodeRow[]>("codes", { query: { model } }),
   search: (term: string, status: string) => call<WarrantyRow[]>("search", { query: { term, status } }),
   customers: () => call<WarrantyRow[]>("customers"),
-  prices: () => call<{ prices: Record<string, number> }>("prices").then((r) => r.prices),
+  prices: () => call<PriceList>("prices"),
   priceSettings: () => call<PriceSettings>("price_settings"),
   savePriceSettings: (markup: number) => call<PriceSettings>("price_settings", { body: { markup } }),
+  stockSettings: () => call<StockSettings>("stock_settings"),
+  saveStockSettings: (s: StockTexts) => call<StockSettings>("stock_settings", { body: s }),
   newSyncKey: () => call<{ key: string }>("sync_key", { body: {} }).then((r) => r.key),
   void: (id: number) => call<{ ok: true }>("void", { body: { id } }),
 };

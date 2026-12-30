@@ -15,7 +15,8 @@ import { pick, useLanguage } from "@/lib/i18n";
 import { WARRANTY_YEARS } from "@/lib/warranty";
 import { absolute, brand, breadcrumbs, canonical } from "@/lib/seo";
 import { business, whatsapp } from "@/lib/business";
-import { usePrices, variantPrice } from "@/lib/prices";
+import { StockLine } from "@/components/stock-line";
+import { usePrices, variantPrice, variantStock } from "@/lib/prices";
 
 export const Route = createFileRoute("/watches/$slug")({
   validateSearch: (s: Record<string, unknown>): { c?: string | undefined } => ({
@@ -144,6 +145,7 @@ function WatchDetail() {
   const variant = getVariant(model, c);
   const prices = usePrices();
   const price = variantPrice(prices.data, variant);
+  const stock = variantStock(prices.data, variant, locale);
   const choose = (code: string) =>
     navigate({ search: { c: code }, replace: true, resetScroll: false });
   const related = models
@@ -165,6 +167,7 @@ function WatchDetail() {
   const known = model.variants
     .map((v) => variantPrice(prices.data, v))
     .filter((p): p is number => p !== undefined && p > 0);
+  const levels = model.variants.flatMap((v) => variantStock(prices.data, v, locale)?.level ?? []);
   const offers = known.length > 0 && {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -179,6 +182,9 @@ function WatchDetail() {
       lowPrice: Math.min(...known) * 10,
       highPrice: Math.max(...known) * 10,
       offerCount: known.length,
+      ...(levels.length > 0 && {
+        availability: `https://schema.org/${levels.some((l) => l !== "out") ? "InStock" : "OutOfStock"}`,
+      }),
       url: absolute(`/watches/${model.slug}`),
     },
   };
@@ -253,6 +259,7 @@ function WatchDetail() {
                 <span className="text-xl text-muted-foreground">{t.price}</span>
               )}
             </p>
+            <StockLine stock={stock} className="mt-2 text-sm" />
 
             <div className="mt-6">
               <p className="mb-3 text-sm font-bold text-foreground">

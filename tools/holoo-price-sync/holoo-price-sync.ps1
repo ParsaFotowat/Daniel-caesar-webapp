@@ -1,5 +1,5 @@
-﻿# Daniel Caesar - sends Holoo sale prices to daniel-caesar.com
-# Reads ARTICLE.Sel_Price for every barcode that starts with 2600000 and posts it to the site.
+﻿# Daniel Caesar - sends Holoo sale prices and stock to daniel-caesar.com
+# Reads ARTICLE.Sel_Price and ARTICLE.Exist (stock) for every barcode that starts with 2600000 and posts it to the site.
 # The site adds the markup set in the staff panel and shows the price in toman.
 # Holoo's database is only READ (SELECT); nothing in Holoo is changed.
 param([switch]$Interactive)   # run-now.bat passes -Interactive so the script may ask for the key
@@ -10,6 +10,7 @@ $Database    = 'Holoo1'       # Holoo database name (see it in SQL Server Manage
 $SqlUser     = ''             # empty = Windows login; otherwise e.g. sa
 $SqlPassword = ''
 $PriceColumn = 'Sel_Price'    # sale price 1
+$StockColumn = 'Exist'        # stock; empty = do not send stock
 $CodeColumn  = 'auto'         # column holding 2600000xxx codes; 'auto' finds it by itself
 $SiteUrl     = 'https://daniel-caesar.com'
 $SyncKey     = ''             # leave empty: run-now.bat asks for the key once and keeps it in sync-key.txt
@@ -79,20 +80,33 @@ try {
     else { $col = Find-CodeColumn $conn; Set-Content -Path $cache -Value $col }
   }
 
+  # Stock is optional: if the column is not there, prices are still sent.
+  $stockSql = ''
+  if ($StockColumn) {
+    $has = [int](Invoke-Scalar $conn ("SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'ARTICLE' AND UPPER(COLUMN_NAME) = UPPER(N'" + $StockColumn.Replace("'", "''") + "')"))
+    if ($has -gt 0) { $stockSql = ", CAST([$StockColumn] AS DECIMAL(20,3)) AS q" }
+    else { Write-Log "WARNING: ARTICLE has no column '$StockColumn', so stock is not sent." }
+  }
+
   $cmd = $conn.CreateCommand(); $cmd.CommandTimeout = 120
-  $cmd.CommandText = "SELECT LTRIM(RTRIM(CAST([$col] AS NVARCHAR(50)))) AS b, CAST([$PriceColumn] AS DECIMAL(20,0)) AS p FROM ARTICLE WHERE LTRIM(RTRIM(CAST([$col] AS NVARCHAR(50)))) LIKE N'2600000%'"
+  $cmd.CommandText = "SELECT LTRIM(RTRIM(CAST([$col] AS NVARCHAR(50)))) AS b, CAST([$PriceColumn] AS DECIMAL(20,0)) AS p$stockSql FROM ARTICLE WHERE LTRIM(RTRIM(CAST([$col] AS NVARCHAR(50)))) LIKE N'2600000%'"
   $r = $cmd.ExecuteReader()
   $inv = [Globalization.CultureInfo]::InvariantCulture
-  $prices = @{}
+  $prices = @{}; $stock = @{}
   while ($r.Read()) {
     $b = [string]$r.GetValue(0)
     if ($b -notmatch '^\d{6,20}$' -or $r.IsDBNull(1)) { continue }
     $prices[$b] = ([decimal]$r.GetValue(1)).ToString('0', $inv)
+    if ($stockSql -and -not $r.IsDBNull(2)) { $stock[$b] = ([decimal]$r.GetValue(2)).ToString('0.###', $inv) }
   }
   $r.Close(); $conn.Close()
 
   $parts = @()
-  foreach ($k in $prices.Keys) { $parts += '{"b":"' + $k + '","p":' + $prices[$k] + '}' }
+  foreach ($k in $prices.Keys) {
+    $q = ''
+    if ($stock.ContainsKey($k)) { $q = ',"q":' + $stock[$k] }
+    $parts += '{"b":"' + $k + '","p":' + $prices[$k] + $q + '}'
+  }
   $json = '{"prices":[' + ($parts -join ',') + ']}'
 
   $wc = New-Object System.Net.WebClient
@@ -101,7 +115,7 @@ try {
   $wc.Headers.Add('X-DC', '1')
   $wc.Headers.Add('X-DC-Key', $SyncKey)
   $resp = $wc.UploadString(($SiteUrl.TrimEnd('/') + '/api/index.php?a=sync_prices'), 'POST', $json)
-  Write-Log ("OK: read " + $prices.Count + " prices from Holoo, site answered " + $resp)
+  Write-Log ("OK: read " + $prices.Count + " prices and " + $stock.Count + " stock figures from Holoo, site answered " + $resp)
   exit 0
 }
 catch {

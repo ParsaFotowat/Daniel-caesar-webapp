@@ -1,22 +1,47 @@
 /**
- * Live prices. The shop's PC sends Holoo's sale prices (ARTICLE.Sel_Price) to the site;
+ * Live prices and stock. The shop's PC sends Holoo's sale prices and stock to the site;
  * the API adds the markup and returns toman per barcode. A set costs the sum of its watches.
  */
 import { useQuery } from "@tanstack/react-query";
-import { api } from "@/lib/api";
-import type { WatchVariant } from "@/lib/catalog";
+import { api, type PriceList, type StockTexts } from "@/lib/api";
+import { formatNumber, type Locale, type WatchVariant } from "@/lib/catalog";
+
 
 export function usePrices() {
   return useQuery({ queryKey: ["prices"], queryFn: api.prices, staleTime: 5 * 60_000, retry: 1 });
 }
 
-export function variantPrice(prices: Record<string, number> | undefined, v: WatchVariant): number | undefined {
-  if (!prices) return undefined;
+export function variantPrice(list: PriceList | undefined, v: WatchVariant): number | undefined {
+  if (!list) return undefined;
   let sum = 0;
   for (const b of v.barcodes) {
-    const p = prices[b];
+    const p = list.prices[b];
     if (p === undefined) return undefined;
     sum += p;
   }
   return sum;
+}
+
+export type StockLevel = "in" | "low" | "out";
+
+/** English has fixed texts; the Persian ones are written in the staff panel. */
+const english: Omit<StockTexts, "limit"> = { in: "In stock", low: "Only {n} left in stock", out: "Out of stock" };
+
+export function stockText(template: string, n: number, locale: Locale) {
+  return template.replaceAll("{n}", formatNumber(n, locale));
+}
+
+/** A set is only as available as the scarcer of its two watches. Undefined until Holoo has sent a figure. */
+export function variantStock(
+  list: PriceList | undefined,
+  v: WatchVariant,
+  locale: Locale,
+): { level: StockLevel; text: string } | undefined {
+  const stock = list?.stock;
+  if (!stock) return undefined;
+  const left = v.barcodes.map((b) => stock.left[b]);
+  if (left.length === 0 || left.some((x) => x === undefined)) return undefined;
+  const n = Math.min(...(left as number[]));
+  const level: StockLevel = n <= 0 ? "out" : n <= stock.limit ? "low" : "in";
+  return { level, text: stock[level] && stockText(locale === "fa" ? stock[level] : english[level], n, locale) };
 }

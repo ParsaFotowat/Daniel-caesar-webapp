@@ -89,10 +89,11 @@ CREATE TABLE IF NOT EXISTS dc_messages (
 CREATE TABLE IF NOT EXISTS dc_prices (
   barcode    VARCHAR(20) NOT NULL PRIMARY KEY,
   base_rial  BIGINT UNSIGNED NOT NULL,
+  stock      INT UNSIGNED NULL,
   updated_at DATETIME NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Key/value settings: price_markup, sync_key_hash, last_price_sync.
+-- Key/value settings: price_markup, sync_key_hash, last_price_sync, last_stock_sync, stock_limit, stock_text_*.
 CREATE TABLE IF NOT EXISTS dc_settings (
   name  VARCHAR(40)  NOT NULL PRIMARY KEY,
   value VARCHAR(255) NOT NULL

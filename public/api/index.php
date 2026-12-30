@@ -17,8 +17,8 @@ $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 // Writes must come from the site's own pages: browsers only send this header from same-origin script.
 if ($method === 'POST' && ($_SERVER['HTTP_X_DC'] ?? '') !== '1') dc_fail(403, 'forbidden');
 
-$get = ['lookup', 'prices', 'me', 'stats', 'variants', 'batches', 'codes', 'search', 'customers', 'messages', 'price_settings'];
-$post = ['activate', 'contact', 'login', 'logout', 'make_batch', 'make_model', 'void', 'password', 'price_settings', 'sync_key', 'sync_prices'];
+$get = ['lookup', 'prices', 'me', 'stats', 'variants', 'batches', 'codes', 'search', 'customers', 'messages', 'price_settings', 'stock_settings'];
+$post = ['activate', 'contact', 'login', 'logout', 'make_batch', 'make_model', 'void', 'password', 'price_settings', 'stock_settings', 'sync_key', 'sync_prices'];
 if (!in_array($action, $method === 'POST' ? $post : $get, true)) dc_fail(404, 'unknown_action');
 
 $db = dc_db();
@@ -91,14 +91,19 @@ switch ($action) {
   case 'prices': {
     // Toman per barcode: Holoo sale price (rial) + markup, ÷ 10.
     $factor = (1 + dc_markup() / 100) / 10;
+    // Stock is capped just above the limit, so visitors cannot read the real quantity of well-stocked watches.
+    $stock = dc_stock_settings();
     $out = [];
-    foreach ($db->query('SELECT barcode, base_rial FROM dc_prices WHERE base_rial > 0') as $r) {
-      $out[$r['barcode']] = (int) round((int) $r['base_rial'] * $factor);
+    $left = [];
+    foreach ($db->query('SELECT barcode, base_rial, stock FROM dc_prices') as $r) {
+      if ((int) $r['base_rial'] > 0) $out[$r['barcode']] = (int) round((int) $r['base_rial'] * $factor);
+      if ($r['stock'] !== null) $left[$r['barcode']] = min((int) $r['stock'], $stock['limit'] + 1);
     }
-    header('Cache-Control: public, max-age=120');
+    $stock['left'] = (object) $left;
+    header('Cache-Control: no-cache'); // a change in the staff panel shows on the next page load
     http_response_code(200);
     header('Content-Type: application/json; charset=utf-8');
-    echo json_encode(['prices' => (object) $out]);
+    echo json_encode(['prices' => (object) $out, 'stock' => $stock], JSON_UNESCAPED_UNICODE);
     exit;
   }
 
@@ -110,20 +115,25 @@ switch ($action) {
     if (!$hash || $key === '' || !hash_equals($hash, hash('sha256', $key))) dc_fail(401, 'bad_key');
     $rows = is_array($in['prices'] ?? null) ? $in['prices'] : [];
     $now = dc_now();
-    $up = $db->prepare('INSERT INTO dc_prices (barcode, base_rial, updated_at) VALUES (?, ?, ?)
-      ON DUPLICATE KEY UPDATE base_rial = VALUES(base_rial), updated_at = VALUES(updated_at)');
+    $up = $db->prepare('INSERT INTO dc_prices (barcode, base_rial, stock, updated_at) VALUES (?, ?, ?, ?)
+      ON DUPLICATE KEY UPDATE base_rial = VALUES(base_rial), stock = COALESCE(VALUES(stock), stock), updated_at = VALUES(updated_at)');
     $n = 0;
+    $withStock = 0;
     $db->beginTransaction();
     foreach (array_slice($rows, 0, 20000) as $r) {
       $b = is_array($r) ? (string) ($r['b'] ?? '') : '';
       $p = is_array($r) && is_numeric($r['p'] ?? null) ? (int) round((float) $r['p']) : -1;
       if (!preg_match('/^\d{6,20}$/', $b) || $p < 0) continue;
-      $up->execute([$b, $p, $now]);
+      // Older sync scripts send no "q"; Holoo can also hold negative stock, which means none left.
+      $q = is_numeric($r['q'] ?? null) ? (int) min(1000000, max(0, floor((float) $r['q']))) : null;
+      $up->execute([$b, $p, $q, $now]);
+      if ($q !== null) $withStock++;
       $n++;
     }
     $db->commit();
     dc_set_setting('last_price_sync', $now);
-    dc_json(['ok' => true, 'saved' => $n]);
+    if ($withStock) dc_set_setting('last_stock_sync', $now);
+    dc_json(['ok' => true, 'saved' => $n, 'stock' => $withStock]);
   }
 
   case 'price_settings': {
@@ -138,6 +148,20 @@ switch ($action) {
       'count' => (int) $db->query('SELECT COUNT(*) FROM dc_prices')->fetchColumn(),
       'last_sync' => dc_iso(dc_setting('last_price_sync')),
       'key_set' => dc_setting('sync_key_hash') !== null,
+    ]);
+  }
+
+  case 'stock_settings': {
+    dc_require_staff();
+    if ($method === 'POST') {
+      $l = $in['limit'] ?? null;
+      if (!is_numeric($l) || (int) $l < 0 || (int) $l > 10000) dc_fail(400, 'bad_limit');
+      dc_set_setting('stock_limit', (string) (int) $l);
+      foreach (['in', 'low', 'out'] as $k) dc_set_setting('stock_text_' . $k, dc_str($in, $k, 120));
+    }
+    dc_json(dc_stock_settings() + [
+      'count' => (int) $db->query('SELECT COUNT(stock) FROM dc_prices')->fetchColumn(),
+      'last_sync' => dc_iso(dc_setting('last_stock_sync')),
     ]);
   }
 

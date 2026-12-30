@@ -67,6 +67,10 @@ function dc_upgrade(PDO $pdo): void {
     name  VARCHAR(40)  NOT NULL PRIMARY KEY,
     value VARCHAR(255) NOT NULL
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+  // v4: stock from Holoo. NULL = Holoo has not sent a stock figure for this barcode.
+  if (!$pdo->query("SHOW COLUMNS FROM dc_prices LIKE 'stock'")->fetch()) {
+    $pdo->exec('ALTER TABLE dc_prices ADD COLUMN stock INT UNSIGNED NULL AFTER base_rial');
+  }
   $cols = $pdo->query("SHOW COLUMNS FROM dc_warranties LIKE 'owner_gender'")->fetch();
   if (!$cols) {
     $pdo->exec("ALTER TABLE dc_warranties
@@ -91,6 +95,16 @@ function dc_set_setting(string $name, string $value): void {
 /** Percentage added to Holoo's sale price for the website. */
 function dc_markup(): float { return (float) dc_setting('price_markup', '60'); }
 
+/** Stock messages under each watch, editable in the staff panel. {n} = the real number left; an empty text shows nothing. */
+function dc_stock_settings(): array {
+  return [
+    'limit' => (int) dc_setting('stock_limit', '10'),
+    'in' => dc_setting('stock_text_in', 'موجود در انبار'),
+    'low' => dc_setting('stock_text_low', 'فقط {n} عدد در انبار موجود است'),
+    'out' => dc_setting('stock_text_out', 'ناموجود'),
+  ];
+}
+
 function dc_now(): string { return gmdate('Y-m-d H:i:s'); }
 
 /** MySQL DATETIME (UTC) → ISO 8601 for the browser. */
@@ -113,7 +127,7 @@ function dc_ip(): string { return substr((string) ($_SERVER['REMOTE_ADDR'] ?? ''
 function dc_body(): array {
   static $body = null;
   if ($body === null) {
-    $raw = file_get_contents('php://input', false, null, 0, 65536);
+    $raw = file_get_contents('php://input', false, null, 0, 1048576);
     $body = json_decode($raw ?: '[]', true);
     if (!is_array($body)) $body = [];
   }
