@@ -6,22 +6,6 @@ import type { WatchModel } from "./catalog";
  */
 export const archive: WatchModel[] = [
   {
-    slug: "1208gl",
-    ref: "1208GL",
-    gender: "set",
-    shape: "cushion",
-    strap: "steel",
-    archived: true,
-    defaultCode: "white-two-tone",
-    variants: [
-      { code: "white-two-tone", barcodes: [], image: "/watches/1208gl-white-two-tone.webp", finish: { en: "Steel and gold", fa: "استیل-طلایی" }, dial: { en: "White", fa: "سفید" } },
-      { code: "white", barcodes: [], image: "/watches/1208gl-white.webp", finish: { en: "Steel", fa: "استیل" }, dial: { en: "White", fa: "سفید" } },
-      { code: "blue", barcodes: [], image: "/watches/1208gl-blue.webp", finish: { en: "Steel", fa: "استیل" }, dial: { en: "Blue", fa: "آبی" } },
-      { code: "grey-gold", barcodes: [], image: "/watches/1208gl-grey-gold.webp", finish: { en: "Gold", fa: "طلایی" }, dial: { en: "Grey", fa: "طوسی" } },
-      { code: "green-gold", barcodes: [], image: "/watches/1208gl-green-gold.webp", finish: { en: "Gold", fa: "طلایی" }, dial: { en: "Green", fa: "سبز" } },
-    ],
-  },
-  {
     slug: "1224gl",
     ref: "1224GL",
     gender: "set",
@@ -218,18 +202,6 @@ export const archive: WatchModel[] = [
     ],
   },
   {
-    slug: "1268l",
-    ref: "1268L",
-    gender: "women",
-    shape: "cushion",
-    strap: "leather",
-    archived: true,
-    defaultCode: "black",
-    variants: [
-      { code: "black", barcodes: [], image: "/watches/1268l-black.webp", finish: { en: "Black", fa: "مشکی" }, dial: { en: "Black", fa: "مشکی" }, band: { en: "Black strap", fa: "بند مشکی" } },
-    ],
-  },
-  {
     slug: "1341l",
     ref: "1341L",
     gender: "women",
@@ -310,6 +282,41 @@ export const archive: WatchModel[] = [
     variants: [
       { code: "pink", barcodes: [], image: "/watches/1397l-pink.webp", finish: { en: "Steel", fa: "استیل" }, dial: { en: "Pink", fa: "صورتی" }, band: { en: "Pink strap", fa: "بند صورتی" } },
       { code: "white", barcodes: [], image: "/watches/1397l-white.webp", finish: { en: "Steel", fa: "استیل" }, dial: { en: "White mother-of-pearl", fa: "صدفی سفید" }, band: { en: "White strap", fa: "بند سفید" } },
+    ],
+  },
+];
+
+/**
+ * In stock again, but only photographed in a scene and not colour by colour. `options` lists the Holoo codes a photo
+ * may stand for (per watch of a set): the highest price and the lowest stock among them are shown.
+ */
+export const restocked: WatchModel[] = [
+  {
+    slug: "1208gl",
+    ref: "1208GL",
+    gender: "set",
+    shape: "cushion",
+    strap: "steel",
+    scene: true,
+    defaultCode: "white",
+    variants: [
+      { code: "white", barcodes: [], options: [["2600000345", "2600000350"], ["2600000354", "2600000359"]], image: "/watches/1208gl-white.webp", finish: { en: "Steel", fa: "استیل" }, dial: { en: "White", fa: "سفید" } },
+      { code: "blue", barcodes: [], options: [["2600000351", "2600000352", "2600000353"], ["2600000360", "2600000361", "2600000362"]], image: "/watches/1208gl-blue.webp", finish: { en: "Steel", fa: "استیل" }, dial: { en: "Blue", fa: "آبی" } },
+      { code: "white-two-tone", barcodes: [], image: "/watches/1208gl-white-two-tone.webp", finish: { en: "Steel and gold", fa: "استیل-طلایی" }, dial: { en: "White", fa: "سفید" } },
+      { code: "grey-gold", barcodes: [], image: "/watches/1208gl-grey-gold.webp", finish: { en: "Gold", fa: "طلایی" }, dial: { en: "Grey", fa: "طوسی" } },
+      { code: "green-gold", barcodes: [], image: "/watches/1208gl-green-gold.webp", finish: { en: "Gold", fa: "طلایی" }, dial: { en: "Green", fa: "سبز" } },
+    ],
+  },
+  {
+    slug: "1268l",
+    ref: "1268L",
+    gender: "women",
+    shape: "cushion",
+    strap: "leather",
+    scene: true,
+    defaultCode: "black",
+    variants: [
+      { code: "black", barcodes: ["2600000260"], image: "/watches/1268l-black.webp", finish: { en: "Black", fa: "مشکی" }, dial: { en: "Black", fa: "مشکی" }, band: { en: "Black strap", fa: "بند مشکی" } },
     ],
   },
 ];

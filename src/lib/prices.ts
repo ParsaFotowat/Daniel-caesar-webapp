@@ -13,13 +13,14 @@ export function usePrices() {
 
 export function variantPrice(list: PriceList | undefined, v: WatchVariant): number | undefined {
   if (!list) return undefined;
+  const watches = v.options ?? v.barcodes.map((b) => [b]);
   let sum = 0;
-  for (const b of v.barcodes) {
-    const p = list.prices[b];
-    if (p === undefined) return undefined;
-    sum += p;
+  for (const codes of watches) {
+    const known = codes.map((b) => list.prices[b]).filter((p) => p !== undefined);
+    if (known.length === 0) return undefined;
+    sum += Math.max(...known);
   }
-  return sum;
+  return sum || undefined;
 }
 
 export type StockLevel = "in" | "low" | "out";
@@ -44,7 +45,7 @@ export function variantStock(
 ): { level: StockLevel; text: string } | undefined {
   const stock = list?.stock;
   if (!stock) return undefined;
-  const left = v.barcodes.map((b) => stock.left[b]);
+  const left = (v.options?.flat() ?? v.barcodes).map((b) => stock.left[b]);
   if (left.length === 0 || left.some((x) => x === undefined)) return undefined;
   const n = Math.min(...(left as number[]));
   const level: StockLevel = n <= 0 ? "out" : n <= stock.limit ? "low" : "in";

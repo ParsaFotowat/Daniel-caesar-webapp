@@ -4,13 +4,13 @@ import tsConfigPaths from "vite-tsconfig-paths";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import { models } from "./src/lib/catalog-data";
-import { archive } from "./src/lib/catalog-archive";
+import { archive, restocked } from "./src/lib/catalog-archive";
 
 // Iran-host edition: the whole site is rendered to plain HTML files at build time
 // (dist/client), so any PHP host can serve it. Warranty data lives in MySQL behind
 // public/api/*.php. Pages that depend on the URL at run time (/warranty/<code>)
 // are served by the SPA shell (_shell.html) through the .htaccess fallback.
-const pages = ["/", "/watches", ...[...models, ...archive].map((m) => `/watches/${m.slug}`), "/retailers", "/contact", "/warranty", "/admin", "/sitemap.xml"];
+const pages = ["/", "/watches", ...[...models, ...restocked, ...archive].map((m) => `/watches/${m.slug}`), "/retailers", "/contact", "/warranty", "/admin", "/sitemap.xml"];
 
 const SHELL_MASK = "/?spa-shell";
 

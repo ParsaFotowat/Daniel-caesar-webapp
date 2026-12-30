@@ -5,6 +5,8 @@ import { outOfStock, usePrices, variantPrice, variantStock } from "@/lib/prices"
 import {
   formatNumber,
   genderLabels,
+  isGone,
+  isScenic,
   photo,
   getVariant,
   strapLabels,
@@ -108,7 +110,7 @@ export function WatchCard({ model }: { model: WatchModel }) {
           loading="lazy"
           className={cn(
             "fade-in size-full transition-transform duration-700 group-hover:scale-[1.04]",
-            model.archived ? "object-cover" : "object-contain p-[4%] mix-blend-multiply",
+            isScenic(model) ? "object-cover" : "object-contain p-[4%] mix-blend-multiply",
           )}
         />
       </div>
@@ -128,7 +130,7 @@ export function WatchCard({ model }: { model: WatchModel }) {
             {model.ref}
           </Link>
         </h3>
-        {!model.archived && <p className="mt-1 text-sm font-bold text-foreground sm:text-[15px]">
+        {!isGone(model, variant) && <p className="mt-1 text-sm font-bold text-foreground sm:text-[15px]">
           {prices.isPending ? (
             <span className="inline-block h-4 w-24 animate-pulse rounded bg-muted" aria-hidden />
           ) : price !== undefined ? (
@@ -140,7 +142,7 @@ export function WatchCard({ model }: { model: WatchModel }) {
             <span className="font-medium text-muted-foreground">{t.price}</span>
           )}
         </p>}
-        <StockLine stock={model.archived ? outOfStock(prices.data, locale) : variantStock(prices.data, variant, locale)} className="mt-1 text-xs sm:text-[13px]" />
+        <StockLine stock={isGone(model, variant) ? outOfStock(prices.data, locale) : variantStock(prices.data, variant, locale)} className="mt-1 text-xs sm:text-[13px]" />
         <div
           className="relative z-10 mt-3 flex w-fit items-center gap-2"
           role="group"
@@ -151,8 +153,8 @@ export function WatchCard({ model }: { model: WatchModel }) {
               key={v.code}
               image={photo(v.image)}
               dial={dialOf(model)}
-              label={model.archived ? pick(v.dial, locale) : `${colourLabel(v.code)} — ${pick(v.dial, locale)}`}
-              plain={model.archived}
+              label={isScenic(model) ? pick(v.dial, locale) : `${colourLabel(v.code)} — ${pick(v.dial, locale)}`}
+              plain={isScenic(model)}
               selected={v.code === variant.code}
               onSelect={() => setCode(v.code)}
             />

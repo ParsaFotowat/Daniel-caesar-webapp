@@ -5,8 +5,8 @@ import movementImage from "@/assets/movement-macro.jpg";
 import journalImage from "@/assets/watchmaker-journal.jpg";
 import dialDetailImage from "@/assets/dial-detail.jpg";
 import calibreDetailImage from "@/assets/calibre-detail.jpg";
-import { archive } from "./catalog-archive";
-import { models } from "./catalog-data";
+import { archive, restocked } from "./catalog-archive";
+import { models as coded } from "./catalog-data";
 
 export type Locale = "en" | "fa";
 export type Localized = { en: string; fa: string };
@@ -19,6 +19,8 @@ export type Strap = "steel" | "leather" | "silicone" | "fabric";
 export type WatchVariant = {
   code: string;
   barcodes: string[];
+  /** Possible codes per watch, when the photo does not tell which one it is. */
+  options?: string[][];
   image: string;
   finish: Localized;
   dial: Localized;
@@ -37,11 +39,23 @@ export type WatchModel = {
   price?: number;
   /** Earlier model, out of stock: no price or colour codes, and photographed in a scene instead of on white. */
   archived?: boolean;
+  /** Photographed in a scene instead of on white. */
+  scene?: boolean;
   /** Extra photos shown on the model's page. */
   gallery?: string[];
 };
 
-export { archive, models };
+export { archive };
+
+/** The current range. */
+export const models: WatchModel[] = [...coded, ...restocked];
+
+/** Photographed in a scene: photos fill the frame and colours go by name instead of code. */
+export const isScenic = (m: WatchModel) => Boolean(m.scene || m.archived);
+
+/** Not for sale at the moment, whatever Holoo says. */
+export const isGone = (m: WatchModel, v: WatchVariant) =>
+  Boolean(m.archived || (m.scene && !v.options && v.barcodes.length === 0));
 
 /** Everything that has a page: the current range first. */
 export const allModels: WatchModel[] = [...models, ...archive];

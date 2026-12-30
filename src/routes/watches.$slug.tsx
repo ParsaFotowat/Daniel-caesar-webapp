@@ -5,6 +5,8 @@ import { WatchCard } from "@/components/watch-card";
 import {
   formatNumber,
   genderLabels,
+  isGone,
+  isScenic,
   photo,
   getModel,
   getVariant,
@@ -99,7 +101,7 @@ const copy = {
     photos: "More photos",
     waSimilar: (ref: string, _code: string, dial: string, url: string) => `Hello, the Daniel Caesar ${ref} (${dial}) is out of stock. Do you have a similar model?\n${url}`,
     call: "Call",
-    waText: (ref: string, code: string, dial: string, url: string) => `Hello, I would like the Daniel Caesar ${ref}, colour ${code} (${dial}).\n${url}`,
+    waText: (ref: string, code: string, dial: string, url: string) => `Hello, I would like the Daniel Caesar ${ref}, colour ${/^\d/.test(code) ? `${code} (${dial})` : dial.toLowerCase()}.\n${url}`,
     box: "Comes with box, bag and warranty card",
     aboutTitle: "About this model",
     dialIs: (d: string, f: string) => `${d} dial, ${f} case`,
@@ -130,7 +132,7 @@ const copy = {
     photos: "عکس‌های بیشتر",
     waSimilar: (ref: string, _code: string, dial: string, url: string) => `سلام، ساعت دنیل سزار مدل ${ref} (${dial}) ناموجود است. مدل مشابه دارید؟\n${url}`,
     call: "تماس",
-    waText: (ref: string, code: string, dial: string, url: string) => `سلام، ساعت دنیل سزار مدل ${ref} رنگ ${code} (${dial}) را می‌خواهم.\n${url}`,
+    waText: (ref: string, code: string, dial: string, url: string) => `سلام، ساعت دنیل سزار مدل ${ref} رنگ ${/^\d/.test(code) ? `${code} (${dial})` : dial} را می‌خواهم.\n${url}`,
     box: "همراه با جعبه، ساک و کارت گارانتی",
     aboutTitle: "درباره این مدل",
     dialIs: (d: string, f: string) => `صفحه ${d}، قاب ${f}`,
@@ -152,7 +154,9 @@ function WatchDetail() {
   const variant = getVariant(model, c);
   const prices = usePrices();
   const price = variantPrice(prices.data, variant);
-  const stock = model.archived ? outOfStock(prices.data, locale) : variantStock(prices.data, variant, locale);
+  const scenic = isScenic(model);
+  const gone = isGone(model, variant);
+  const stock = gone ? outOfStock(prices.data, locale) : variantStock(prices.data, variant, locale);
   const choose = (code: string) =>
     navigate({ search: { c: code }, replace: true, resetScroll: false });
   const related = models
@@ -197,7 +201,7 @@ function WatchDetail() {
   };
 
   const waLink = whatsapp(
-    (model.archived ? t.waSimilar : t.waText)(model.ref, variant.code, pick(variant.dial, locale), `${absolute(`/watches/${model.slug}`)}?c=${encodeURIComponent(variant.code)}`),
+    (gone ? t.waSimilar : t.waText)(model.ref, variant.code, pick(variant.dial, locale), `${absolute(`/watches/${model.slug}`)}?c=${encodeURIComponent(variant.code)}`),
   );
 
   const specs: [string, string][] = [
@@ -208,7 +212,8 @@ function WatchDetail() {
     [t.finish, pick(variant.finish, locale)],
     [t.dial, pick(variant.dial, locale)],
     ...(variant.band ? [[t.band, pick(variant.band, locale)] as [string, string]] : []),
-    ...(model.archived ? [] : ([[t.code, variant.code], [t.warranty, t.years(WARRANTY_YEARS)]] as [string, string][])),
+    ...(scenic ? [] : [[t.code, variant.code] as [string, string]]),
+    ...(model.archived ? [] : [[t.warranty, t.years(WARRANTY_YEARS)] as [string, string]]),
   ];
 
   return (
@@ -235,7 +240,7 @@ function WatchDetail() {
                 alt={`${locale === "fa" ? "ساعت دنیل سزار" : "Daniel Caesar"} ${model.ref} — ${pick(variant.dial, locale)}`}
                 width={720}
                 height={720}
-                className={`fade-in size-full ${model.archived ? "object-cover" : "object-contain mix-blend-multiply"}`}
+                className={`fade-in size-full ${scenic ? "object-cover" : "object-contain mix-blend-multiply"}`}
               />
             </div>
           </div>
@@ -253,7 +258,7 @@ function WatchDetail() {
               {variant.band ? ` · ${pick(variant.band, locale)}` : ""}
             </p>
 
-            {!model.archived && <p className="mt-5 text-2xl font-bold sm:text-[28px] text-foreground">
+            {!gone && <p className="mt-5 text-2xl font-bold sm:text-[28px] text-foreground">
               {prices.isPending ? (
                 <span className="inline-block h-7 w-40 animate-pulse rounded bg-muted" aria-hidden />
               ) : price !== undefined ? (
@@ -265,13 +270,13 @@ function WatchDetail() {
                 <span className="text-xl text-muted-foreground">{t.price}</span>
               )}
             </p>}
-            <StockLine stock={stock} className={model.archived ? "mt-5 text-base" : "mt-2 text-sm"} />
+            <StockLine stock={stock} className={gone ? "mt-5 text-base" : "mt-2 text-sm"} />
 
             <div className="mt-6">
               <p className="mb-3 text-sm font-bold text-foreground">
                 {t.choose}{" "}
                 <span className="font-normal text-muted-foreground">
-                  ({formatNumber(model.variants.length, locale)} {t.colours}) · {model.archived ? pick(variant.dial, locale) : `${t.colour} ${variant.code}`}
+                  ({formatNumber(model.variants.length, locale)} {t.colours}) · {scenic ? pick(variant.dial, locale) : `${t.colour} ${variant.code}`}
                 </span>
               </p>
               <div className="grid grid-cols-5 gap-2 sm:grid-cols-6">
@@ -280,11 +285,11 @@ function WatchDetail() {
                     key={v.code}
                     type="button"
                     onClick={() => choose(v.code)}
-                    aria-label={model.archived ? pick(v.dial, locale) : `${t.colour} ${v.code} — ${pick(v.dial, locale)}`}
+                    aria-label={scenic ? pick(v.dial, locale) : `${t.colour} ${v.code} — ${pick(v.dial, locale)}`}
                     aria-pressed={v.code === variant.code}
                     className={`aspect-square overflow-hidden rounded-lg border bg-surface-deep transition-colors ${v.code === variant.code ? "border-primary ring-1 ring-primary" : "border-transparent hover:border-input"}`}
                   >
-                    <img src={photo(v.image)} alt="" loading="lazy" className={`size-full ${model.archived ? "object-cover" : "object-contain mix-blend-multiply"}`} />
+                    <img src={photo(v.image)} alt="" loading="lazy" className={`size-full ${scenic ? "object-cover" : "object-contain mix-blend-multiply"}`} />
                   </button>
                 ))}
               </div>
@@ -298,7 +303,7 @@ function WatchDetail() {
                 className="inline-flex min-h-13 flex-[2] items-center justify-center gap-2 rounded-lg bg-primary px-4 font-bold text-primary-foreground transition-colors hover:bg-primary-dark"
               >
                 <MessageCircle className="size-5" />
-                {model.archived ? t.similar : t.wa}
+                {gone ? t.similar : t.wa}
               </a>
               <a
                 href={`tel:${business.phoneIntl}`}
@@ -390,7 +395,7 @@ function WatchDetail() {
         <span className="min-w-0">
           <span className="font-ref block text-start text-sm font-bold">{model.ref}</span>
           <span className="block text-[15px] font-bold">
-            {model.archived ? stock?.text : price !== undefined ? `${formatNumber(price, locale)} ${t.toman}` : t.price}
+            {gone ? stock?.text : price !== undefined ? `${formatNumber(price, locale)} ${t.toman}` : t.price}
           </span>
         </span>
         <a
@@ -400,7 +405,7 @@ function WatchDetail() {
           className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-lg bg-primary px-5 font-bold text-primary-foreground"
         >
           <MessageCircle className="size-5" />
-          {model.archived ? t.similar : t.wa}
+          {gone ? t.similar : t.wa}
         </a>
       </div>
     </PageShell>
