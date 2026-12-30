@@ -74,17 +74,17 @@ export const modelsByGender = (gender: Gender) => models.filter((m) => m.gender 
 
 /** Cut-out photos (transparent background) used by the home-page slider, category tiles and banners. */
 export const cutouts = {
-  men: "/watches/cut/1436g-510.webp",
-  men2: "/watches/cut/1434g-568.webp",
-  men3: "/watches/cut/1438g-531.webp",
-  menTile: "/watches/cut/1447g-474.webp",
-  women: "/watches/cut/1470l-301.webp",
-  women2: "/watches/cut/1452l-146.webp",
-  women3: "/watches/cut/1461l-212.webp",
-  womenTile: "/watches/cut/1474l-586.webp",
-  set: "/watches/cut/1432gl-448-457.webp",
-  set2: "/watches/cut/1432gl-452-461.webp",
-  setBanner: "/watches/cut/1432gl-446-455.webp",
+  men: "/watches/cut/1436g-510.webp?v=2",
+  men2: "/watches/cut/1434g-568.webp?v=2",
+  men3: "/watches/cut/1438g-531.webp?v=2",
+  menTile: "/watches/cut/1447g-474.webp?v=2",
+  women: "/watches/cut/1470l-301.webp?v=2",
+  women2: "/watches/cut/1452l-146.webp?v=2",
+  women3: "/watches/cut/1461l-212.webp?v=2",
+  womenTile: "/watches/cut/1474l-586.webp?v=2",
+  set: "/watches/cut/1432gl-448-457.webp?v=2",
+  set2: "/watches/cut/1432gl-452-461.webp?v=2",
+  setBanner: "/watches/cut/1432gl-446-455.webp?v=2",
 };
 
 /** Formats digits for the active language (Persian digits in Persian). */
@@ -120,3 +120,11 @@ export const retailers: Retailer[] = [
     mapQuery: business.mapQuery,
   },
 ];
+
+/** Browsers keep photos for a month: raise this when the files change, so visitors get the new ones. */
+const PHOTO_VERSION = 2;
+
+/** Product photo for display: 720px for cards and swatches, 1200px for the large view. */
+export function photo(path: string, large = false) {
+  return `${large ? path.replace("/watches/", "/watches/lg/") : path}?v=${PHOTO_VERSION}`;
+}

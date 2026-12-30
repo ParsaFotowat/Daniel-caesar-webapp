@@ -5,6 +5,7 @@ import { WatchCard } from "@/components/watch-card";
 import {
   formatNumber,
   genderLabels,
+  photo,
   getModel,
   getVariant,
   models,
@@ -225,7 +226,7 @@ function WatchDetail() {
             <div className="relative aspect-square overflow-hidden rounded-xl bg-surface-deep">
               <img
                 key={variant.image}
-                src={variant.image}
+                src={photo(variant.image, true)}
                 alt={`${locale === "fa" ? "ساعت دنیل سزار" : "Daniel Caesar"} ${model.ref} — ${pick(variant.dial, locale)}`}
                 width={720}
                 height={720}
@@ -279,7 +280,7 @@ function WatchDetail() {
                     aria-pressed={v.code === variant.code}
                     className={`aspect-square overflow-hidden rounded-lg border bg-surface-deep transition-colors ${v.code === variant.code ? "border-primary ring-1 ring-primary" : "border-transparent hover:border-input"}`}
                   >
-                    <img src={v.image} alt="" loading="lazy" className="size-full object-contain mix-blend-multiply" />
+                    <img src={photo(v.image)} alt="" loading="lazy" className="size-full object-contain mix-blend-multiply" />
                   </button>
                 ))}
               </div>
@@ -329,6 +330,9 @@ function WatchDetail() {
               <ShieldCheck className="size-5" />
               {t.activate}
             </Link>
+            <figure className="mt-6 max-w-md overflow-hidden rounded-xl bg-surface-deep">
+              <img src="/brand/box-and-bag.webp" alt={t.box} width={1122} height={897} loading="lazy" className="w-full" />
+            </figure>
           </div>
           <div>
 

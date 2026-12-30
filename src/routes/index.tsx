@@ -57,6 +57,9 @@ const copy = {
     setBody:
       "The 1432GL his-and-hers set in eight colours — a gift for anniversaries, engagements and the days that matter.",
     setCta: "View sets",
+    boxTitle: "Ready to give",
+    boxBody: "Every watch comes in a Daniel Caesar box, with a bag and its warranty card.",
+    boxCta: "See the watches",
     wKicker: "Daniel Caesar warranty",
     wTitle: "Activate your watch's warranty in a minute",
     wBody: "Scan the QR code on your warranty card. Your one-year warranty starts the same day.",
@@ -92,6 +95,9 @@ const copy = {
     setTitle: "یک زمان، دو دست",
     setBody: "ست مردانه و زنانه 1432GL در ۸ رنگ؛ هدیه‌ای برای سالگرد، نامزدی و روزهای خاص.",
     setCta: "مشاهده ست‌ها",
+    boxTitle: "آماده برای هدیه",
+    boxBody: "هر ساعت در جعبه دنیل سزار، همراه با ساک و کارت گارانتی به دست شما می‌رسد.",
+    boxCta: "مشاهده ساعت‌ها",
     wKicker: "گارانتی دنیل سزار",
     wTitle: "گارانتی ساعتت را در یک دقیقه فعال کن",
     wBody: "کد QR روی کارت گارانتی را اسکن کن. گارانتی یک‌ساله از همان روز شروع می‌شود.",
@@ -295,6 +301,29 @@ function HomePage() {
               loading="lazy"
               className="w-[min(380px,88%)] drop-shadow-[0_30px_34px_rgba(60,0,10,.45)]"
             />
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-screen-xl px-4 pt-14 sm:px-6 sm:pt-20">
+        <div className="grid items-center overflow-hidden rounded-xl bg-surface-deep md:grid-cols-2">
+          <img
+            src="/brand/box-and-bag.webp"
+            alt={t.boxBody}
+            width={1122}
+            height={897}
+            loading="lazy"
+            className="size-full max-h-[440px] object-cover"
+          />
+          <div className="p-6 sm:p-12">
+            <h2 className="text-2xl font-bold sm:text-[32px]">{t.boxTitle}</h2>
+            <p className="mt-3 max-w-md leading-8 text-muted-foreground">{t.boxBody}</p>
+            <Link
+              to="/watches"
+              className="mt-6 inline-flex min-h-12 items-center rounded-lg border border-foreground px-8 font-bold text-foreground transition-colors hover:bg-foreground hover:text-background"
+            >
+              {t.boxCta}
+            </Link>
           </div>
         </div>
       </section>

@@ -5,6 +5,7 @@ import { usePrices, variantPrice, variantStock } from "@/lib/prices";
 import {
   formatNumber,
   genderLabels,
+  photo,
   getVariant,
   strapLabels,
   type WatchModel,
@@ -97,7 +98,7 @@ export function WatchCard({ model }: { model: WatchModel }) {
       <div className="relative aspect-square overflow-hidden rounded-xl bg-surface-deep">
         <img
           key={variant.image}
-          src={variant.image}
+          src={photo(variant.image)}
           alt={`${locale === "fa" ? "ساعت دنیل سزار" : "Daniel Caesar"} ${kind} ${model.ref} — ${pick(variant.dial, locale)}`}
           width={720}
           height={720}
@@ -142,7 +143,7 @@ export function WatchCard({ model }: { model: WatchModel }) {
           {swatches.map((v) => (
             <Swatch
               key={v.code}
-              image={v.image}
+              image={photo(v.image)}
               dial={dialOf(model)}
               label={`${colourLabel(v.code)} — ${pick(v.dial, locale)}`}
               selected={v.code === variant.code}
