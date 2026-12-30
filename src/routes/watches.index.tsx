@@ -5,12 +5,15 @@ import { WatchCard } from "@/components/watch-card";
 import {
   formatNumber,
   genderLabels,
+  archive,
+  allModels,
   models,
   shapeLabels,
   strapLabels,
   type Gender,
   type Shape,
   type Strap,
+  type WatchModel,
 } from "@/lib/catalog";
 import { pick, useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -56,6 +59,8 @@ export const Route = createFileRoute("/watches/")({
 const copy = {
   en: {
     title: "All watches",
+    past: "Earlier models — out of stock",
+    pastIntro: "These models are not available right now. Ask us for a similar watch.",
     titleFor: (g: string) => `${g} watches`,
     intro: "Every model in every colour. Tap a colour to see it.",
     gender: "Collection",
@@ -67,6 +72,8 @@ const copy = {
     clear: "Clear filters",
   },
   fa: {
+    past: "مدل‌های قبلی، ناموجود",
+    pastIntro: "این مدل‌ها فعلاً در انبار نیستند. برای مدل مشابه از ما بپرسید.",
     title: "همه ساعت‌ها",
     titleFor: (g: string) => `ساعت‌های ${g}`,
     intro: "همه مدل‌ها در همه رنگ‌ها. روی هر رنگ بزنید تا عکسش را ببینید.",
@@ -126,14 +133,14 @@ function WatchesPage() {
   const set = (patch: Partial<Search>) =>
     navigate({ search: (prev) => ({ ...prev, ...patch }), replace: true, resetScroll: false });
 
-  const shown = models.filter(
-    (m) =>
-      (!search.g || m.gender === search.g) &&
-      (!search.strap || m.strap === search.strap) &&
-      (!search.shape || m.shape === search.shape),
-  );
-  const presentStraps = strapKeys.filter((k) => models.some((m) => m.strap === k));
-  const presentShapes = shapeKeys.filter((k) => models.some((m) => m.shape === k));
+  const match = (m: WatchModel) =>
+    (!search.g || m.gender === search.g) &&
+    (!search.strap || m.strap === search.strap) &&
+    (!search.shape || m.shape === search.shape);
+  const shown = models.filter(match);
+  const past = archive.filter(match);
+  const presentStraps = strapKeys.filter((k) => allModels.some((m) => m.strap === k));
+  const presentShapes = shapeKeys.filter((k) => allModels.some((m) => m.shape === k));
   const filtered = Boolean(search.g || search.strap || search.shape);
 
   return (
@@ -194,7 +201,7 @@ function WatchesPage() {
           </span>
         </div>
 
-        {shown.length === 0 ? (
+        {shown.length + past.length === 0 ? (
           <p className="rounded-2xl border border-dashed border-border p-12 text-center text-muted-foreground">
             {t.empty}
           </p>
@@ -203,6 +210,18 @@ function WatchesPage() {
             {shown.map((m) => (
               <WatchCard key={m.slug} model={m} />
             ))}
+          </div>
+        )}
+
+        {past.length > 0 && (
+          <div className={cn(shown.length > 0 && "mt-16 border-t border-border pt-10")}>
+            <h2 className="text-2xl font-bold sm:text-[28px]">{t.past}</h2>
+            <p className="mb-7 mt-2 max-w-xl leading-8 text-muted-foreground">{t.pastIntro}</p>
+            <div className="grid grid-cols-2 gap-x-3 gap-y-9 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-4">
+              {past.map((m) => (
+                <WatchCard key={m.slug} model={m} />
+              ))}
+            </div>
           </div>
         )}
       </section>

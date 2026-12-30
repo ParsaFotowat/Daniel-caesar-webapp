@@ -5,6 +5,7 @@ import movementImage from "@/assets/movement-macro.jpg";
 import journalImage from "@/assets/watchmaker-journal.jpg";
 import dialDetailImage from "@/assets/dial-detail.jpg";
 import calibreDetailImage from "@/assets/calibre-detail.jpg";
+import { archive } from "./catalog-archive";
 import { models } from "./catalog-data";
 
 export type Locale = "en" | "fa";
@@ -34,9 +35,16 @@ export type WatchModel = {
   variants: WatchVariant[];
   /** Price in toman. Leave out to show "price on request". */
   price?: number;
+  /** Earlier model, out of stock: no price or colour codes, and photographed in a scene instead of on white. */
+  archived?: boolean;
+  /** Extra photos shown on the model's page. */
+  gallery?: string[];
 };
 
-export { models };
+export { archive, models };
+
+/** Everything that has a page: the current range first. */
+export const allModels: WatchModel[] = [...models, ...archive];
 
 export const genderLabels: Record<Gender, Localized> = {
   men: { en: "Men's", fa: "مردانه" },
@@ -60,7 +68,7 @@ export const strapLabels: Record<Strap, Localized> = {
   fabric: { en: "Fabric strap", fa: "بند پارچه‌ای" },
 };
 
-export const getModel = (slug: string) => models.find((m) => m.slug === slug.toLowerCase());
+export const getModel = (slug: string) => allModels.find((m) => m.slug === slug.toLowerCase());
 
 export function getVariant(model: WatchModel, code?: string | null) {
   return (

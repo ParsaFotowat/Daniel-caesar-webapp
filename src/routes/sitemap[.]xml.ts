@@ -1,11 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { models } from "@/lib/catalog";
+import { allModels } from "@/lib/catalog";
 
 const pages: { path: string; images: { src: string; title: string }[] }[] = [
   { path: "/", images: [] },
   { path: "/watches", images: [] },
   // Every colour photo is listed so Google Images can show them for "ساعت دنیل سزار" searches.
-  ...models.map((m) => ({
+  ...allModels.map((m) => ({
     path: `/watches/${m.slug}`,
     images: m.variants.map((v) => ({ src: v.image, title: `ساعت دنیل سزار ${m.ref} — ${v.dial.fa}` })),
   })),

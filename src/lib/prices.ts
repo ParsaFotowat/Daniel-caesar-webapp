@@ -31,6 +31,11 @@ export function stockText(template: string, n: number, locale: Locale) {
   return template.replaceAll("{n}", formatNumber(n, locale));
 }
 
+export const outOfStock = (list: PriceList | undefined, locale: Locale) => ({
+  level: "out" as const,
+  text: (locale === "fa" && list?.stock?.out) || (locale === "fa" ? "ناموجود" : english.out),
+});
+
 /** A set is only as available as the scarcer of its two watches. Undefined until Holoo has sent a figure. */
 export function variantStock(
   list: PriceList | undefined,

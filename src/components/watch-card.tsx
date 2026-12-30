@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { StockLine } from "@/components/stock-line";
-import { usePrices, variantPrice, variantStock } from "@/lib/prices";
+import { outOfStock, usePrices, variantPrice, variantStock } from "@/lib/prices";
 import {
   formatNumber,
   genderLabels,
@@ -39,6 +39,7 @@ export function Swatch({
   selected,
   onSelect,
   dial = [0.52, 0.46],
+  plain = false,
 }: {
   image: string;
   label: string;
@@ -46,6 +47,8 @@ export function Swatch({
   onSelect: () => void;
   /** Where the dial sits in the photo (0–1), so the crop is centred on it. */
   dial?: [number, number];
+  /** Scene photos are shown whole instead of zoomed on the dial. */
+  plain?: boolean | undefined;
 }) {
   return (
     <button
@@ -66,8 +69,8 @@ export function Swatch({
         src={image}
         alt=""
         loading="lazy"
-        className="size-full object-cover mix-blend-multiply"
-        style={{ transform: "scale(2.8)", transformOrigin: dial.map((d) => `${((2.8 * d - 0.5) / 1.8) * 100}%`).join(" ") }}
+        className={cn("size-full object-cover", !plain && "mix-blend-multiply")}
+        style={plain ? undefined : { transform: "scale(2.8)", transformOrigin: dial.map((d) => `${((2.8 * d - 0.5) / 1.8) * 100}%`).join(" ") }}
       />
     </button>
   );
@@ -103,7 +106,10 @@ export function WatchCard({ model }: { model: WatchModel }) {
           width={720}
           height={720}
           loading="lazy"
-          className="fade-in size-full object-contain p-[4%] mix-blend-multiply transition-transform duration-700 group-hover:scale-[1.04]"
+          className={cn(
+            "fade-in size-full transition-transform duration-700 group-hover:scale-[1.04]",
+            model.archived ? "object-cover" : "object-contain p-[4%] mix-blend-multiply",
+          )}
         />
       </div>
 
@@ -122,7 +128,7 @@ export function WatchCard({ model }: { model: WatchModel }) {
             {model.ref}
           </Link>
         </h3>
-        <p className="mt-1 text-sm font-bold text-foreground sm:text-[15px]">
+        {!model.archived && <p className="mt-1 text-sm font-bold text-foreground sm:text-[15px]">
           {prices.isPending ? (
             <span className="inline-block h-4 w-24 animate-pulse rounded bg-muted" aria-hidden />
           ) : price !== undefined ? (
@@ -133,8 +139,8 @@ export function WatchCard({ model }: { model: WatchModel }) {
           ) : (
             <span className="font-medium text-muted-foreground">{t.price}</span>
           )}
-        </p>
-        <StockLine stock={variantStock(prices.data, variant, locale)} className="mt-1 text-xs sm:text-[13px]" />
+        </p>}
+        <StockLine stock={model.archived ? outOfStock(prices.data, locale) : variantStock(prices.data, variant, locale)} className="mt-1 text-xs sm:text-[13px]" />
         <div
           className="relative z-10 mt-3 flex w-fit items-center gap-2"
           role="group"
@@ -145,7 +151,8 @@ export function WatchCard({ model }: { model: WatchModel }) {
               key={v.code}
               image={photo(v.image)}
               dial={dialOf(model)}
-              label={`${colourLabel(v.code)} — ${pick(v.dial, locale)}`}
+              label={model.archived ? pick(v.dial, locale) : `${colourLabel(v.code)} — ${pick(v.dial, locale)}`}
+              plain={model.archived}
               selected={v.code === variant.code}
               onSelect={() => setCode(v.code)}
             />
