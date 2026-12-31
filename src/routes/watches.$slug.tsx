@@ -1,5 +1,6 @@
 import { Link, createFileRoute, notFound, useNavigate, useHydrated } from "@tanstack/react-router";
 import { ArrowRight, Gift, MessageCircle, Phone, ShieldCheck, Truck } from "lucide-react";
+import { PhotoSwiper } from "@/components/photo-swiper";
 import { PageShell } from "@/components/site-shell";
 import { WatchCard } from "@/components/watch-card";
 import {
@@ -233,16 +234,7 @@ function WatchDetail() {
 
         <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-7">
-            <div className="relative aspect-square overflow-hidden rounded-xl bg-surface-deep">
-              <img
-                key={variant.image}
-                src={photo(variant.image, true)}
-                alt={`${locale === "fa" ? "ساعت دنیل سزار" : "Daniel Caesar"} ${model.ref} — ${pick(variant.dial, locale)}`}
-                width={720}
-                height={720}
-                className={`fade-in size-full ${scenic ? "object-cover" : "object-contain mix-blend-multiply"}`}
-              />
-            </div>
+            <PhotoSwiper key={model.slug} model={model} variant={variant} onChange={choose} />
           </div>
 
           <div className="lg:sticky lg:top-28 lg:col-span-5">
