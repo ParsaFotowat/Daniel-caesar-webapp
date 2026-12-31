@@ -4104,4 +4104,3113 @@ export const models: WatchModel[] = [
       },
     ],
   },
+  {
+    slug: "1440g",
+    ref: "1440G",
+    gender: "men",
+    shape: "cushion",
+    strap: "silicone",
+    defaultCode: "551",
+    variants: [
+      {
+        code: "551",
+        barcodes: ["2600000551"],
+        image: "/watches/1440g-551.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+        band: {
+          en: "Black silicone",
+          fa: "سیلیکونی مشکی",
+        },
+      },
+      {
+        code: "552",
+        barcodes: ["2600000552"],
+        image: "/watches/1440g-552.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Silver",
+          fa: "نقره‌ای",
+        },
+        band: {
+          en: "Black silicone",
+          fa: "سیلیکونی مشکی",
+        },
+      },
+      {
+        code: "553",
+        barcodes: ["2600000553"],
+        image: "/watches/1440g-553.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Green",
+          fa: "سبز",
+        },
+        band: {
+          en: "Black silicone",
+          fa: "سیلیکونی مشکی",
+        },
+      },
+      {
+        code: "554",
+        barcodes: ["2600000554"],
+        image: "/watches/1440g-554.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Grey, black indices",
+          fa: "طوسی با شاخص مشکی",
+        },
+        band: {
+          en: "Black silicone",
+          fa: "سیلیکونی مشکی",
+        },
+      },
+      {
+        code: "555",
+        barcodes: ["2600000555"],
+        image: "/watches/1440g-555.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Blue",
+          fa: "آبی",
+        },
+        band: {
+          en: "Black silicone",
+          fa: "سیلیکونی مشکی",
+        },
+      },
+      {
+        code: "556",
+        barcodes: ["2600000556"],
+        image: "/watches/1440g-556.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "White mother-of-pearl",
+          fa: "صدفی سفید",
+        },
+        band: {
+          en: "White silicone",
+          fa: "سیلیکونی سفید",
+        },
+      },
+      {
+        code: "557",
+        barcodes: ["2600000557"],
+        image: "/watches/1440g-557.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Black-green gradient",
+          fa: "مشکی-سبز گرادیانی",
+        },
+        band: {
+          en: "Green silicone",
+          fa: "سیلیکونی سبز",
+        },
+      },
+      {
+        code: "558",
+        barcodes: ["2600000558"],
+        image: "/watches/1440g-558.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Black-blue gradient",
+          fa: "مشکی-آبی گرادیانی",
+        },
+        band: {
+          en: "Blue silicone",
+          fa: "سیلیکونی آبی",
+        },
+      },
+      {
+        code: "559",
+        barcodes: ["2600000559"],
+        image: "/watches/1440g-559.webp",
+        finish: {
+          en: "Light gold",
+          fa: "طلایی روشن",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+        band: {
+          en: "Black silicone",
+          fa: "سیلیکونی مشکی",
+        },
+      },
+      {
+        code: "560",
+        barcodes: ["2600000560"],
+        image: "/watches/1440g-560.webp",
+        finish: {
+          en: "Black",
+          fa: "مشکی",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+        band: {
+          en: "Black silicone",
+          fa: "سیلیکونی مشکی",
+        },
+      },
+      {
+        code: "561",
+        barcodes: ["2600000561"],
+        image: "/watches/1440g-561.webp",
+        finish: {
+          en: "Gunmetal",
+          fa: "نوک‌مدادی",
+        },
+        dial: {
+          en: "Grey",
+          fa: "طوسی",
+        },
+        band: {
+          en: "Grey silicone",
+          fa: "سیلیکونی طوسی",
+        },
+      },
+      {
+        code: "562",
+        barcodes: ["2600000562"],
+        image: "/watches/1440g-562.webp",
+        finish: {
+          en: "Gunmetal",
+          fa: "نوک‌مدادی",
+        },
+        dial: {
+          en: "Blue",
+          fa: "آبی",
+        },
+        band: {
+          en: "Grey silicone",
+          fa: "سیلیکونی طوسی",
+        },
+      },
+      {
+        code: "563",
+        barcodes: ["2600000563"],
+        image: "/watches/1440g-563.webp",
+        finish: {
+          en: "Gunmetal",
+          fa: "نوک‌مدادی",
+        },
+        dial: {
+          en: "Green",
+          fa: "سبز",
+        },
+        band: {
+          en: "Green silicone",
+          fa: "سیلیکونی سبز",
+        },
+      },
+      {
+        code: "564",
+        barcodes: ["2600000564"],
+        image: "/watches/1440g-564.webp",
+        finish: {
+          en: "Gunmetal",
+          fa: "نوک‌مدادی",
+        },
+        dial: {
+          en: "Blue",
+          fa: "آبی",
+        },
+        band: {
+          en: "Blue silicone",
+          fa: "سیلیکونی آبی",
+        },
+      },
+    ],
+  },
+  {
+    slug: "1472l",
+    ref: "1472L",
+    gender: "women",
+    shape: "square",
+    strap: "steel",
+    defaultCode: "231",
+    variants: [
+      {
+        code: "229",
+        barcodes: ["2600000229"],
+        image: "/watches/1472l-229.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Silver",
+          fa: "نقره‌ای",
+        },
+      },
+      {
+        code: "231",
+        barcodes: ["2600000231"],
+        image: "/watches/1472l-231.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+      },
+      {
+        code: "232",
+        barcodes: ["2600000232"],
+        image: "/watches/1472l-232.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Blue",
+          fa: "آبی",
+        },
+      },
+      {
+        code: "234",
+        barcodes: ["2600000234"],
+        image: "/watches/1472l-234.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Purple",
+          fa: "بنفش",
+        },
+      },
+      {
+        code: "235",
+        barcodes: ["2600000235"],
+        image: "/watches/1472l-235.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Purple",
+          fa: "بنفش",
+        },
+      },
+      {
+        code: "236",
+        barcodes: ["2600000236"],
+        image: "/watches/1472l-236.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Green",
+          fa: "سبز",
+        },
+      },
+      {
+        code: "237",
+        barcodes: ["2600000237"],
+        image: "/watches/1472l-237.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Green",
+          fa: "سبز",
+        },
+      },
+      {
+        code: "238",
+        barcodes: ["2600000238"],
+        image: "/watches/1472l-238.webp",
+        finish: {
+          en: "Light gold",
+          fa: "طلایی روشن",
+        },
+        dial: {
+          en: "White mother-of-pearl",
+          fa: "صدفی سفید",
+        },
+      },
+      {
+        code: "239",
+        barcodes: ["2600000239"],
+        image: "/watches/1472l-239.webp",
+        finish: {
+          en: "Light gold",
+          fa: "طلایی روشن",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+      },
+      {
+        code: "241",
+        barcodes: ["2600000241"],
+        image: "/watches/1472l-241.webp",
+        finish: {
+          en: "Two-tone gold",
+          fa: "دورنگ طلایی",
+        },
+        dial: {
+          en: "Silver",
+          fa: "نقره‌ای",
+        },
+      },
+    ],
+  },
+  {
+    slug: "1430gl",
+    ref: "1430GL",
+    gender: "set",
+    shape: "round",
+    strap: "steel",
+    defaultCode: "414/422",
+    variants: [
+      {
+        code: "413/421",
+        barcodes: ["2600000413", "2600000421"],
+        image: "/watches/1430gl-413-421.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Silver",
+          fa: "نقره‌ای",
+        },
+      },
+      {
+        code: "414/422",
+        barcodes: ["2600000414", "2600000422"],
+        image: "/watches/1430gl-414-422.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+      },
+      {
+        code: "415/423",
+        barcodes: ["2600000415", "2600000423"],
+        image: "/watches/1430gl-415-423.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Grey",
+          fa: "طوسی",
+        },
+      },
+      {
+        code: "416/424",
+        barcodes: ["2600000416", "2600000424"],
+        image: "/watches/1430gl-416-424.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "White mother-of-pearl",
+          fa: "صدفی سفید",
+        },
+      },
+      {
+        code: "417/425",
+        barcodes: ["2600000417", "2600000425"],
+        image: "/watches/1430gl-417-425.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Blue",
+          fa: "آبی",
+        },
+      },
+      {
+        code: "418/426",
+        barcodes: ["2600000418", "2600000426"],
+        image: "/watches/1430gl-418-426.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Blue",
+          fa: "آبی",
+        },
+      },
+      {
+        code: "420/428",
+        barcodes: ["2600000420", "2600000428"],
+        image: "/watches/1430gl-420-428.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Green",
+          fa: "سبز",
+        },
+      },
+    ],
+  },
+  {
+    slug: "1444g",
+    ref: "1444G",
+    gender: "men",
+    shape: "round",
+    strap: "steel",
+    defaultCode: "482",
+    variants: [
+      {
+        code: "481",
+        barcodes: ["2600000481"],
+        image: "/watches/1444g-481.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Silver",
+          fa: "نقره‌ای",
+        },
+        band: {
+          en: "Steel bracelet + spare black silicone strap",
+          fa: "بند استیل + بند سیلیکونی مشکی اضافه",
+        },
+      },
+      {
+        code: "482",
+        barcodes: ["2600000482"],
+        image: "/watches/1444g-482.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+        band: {
+          en: "Steel bracelet + spare black silicone strap",
+          fa: "بند استیل + بند سیلیکونی مشکی اضافه",
+        },
+      },
+      {
+        code: "483",
+        barcodes: ["2600000483"],
+        image: "/watches/1444g-483.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Blue",
+          fa: "آبی",
+        },
+        band: {
+          en: "Steel bracelet + spare black silicone strap",
+          fa: "بند استیل + بند سیلیکونی مشکی اضافه",
+        },
+      },
+      {
+        code: "485",
+        barcodes: ["2600000485"],
+        image: "/watches/1444g-485.webp",
+        finish: {
+          en: "Gunmetal",
+          fa: "نوک‌مدادی",
+        },
+        dial: {
+          en: "Grey",
+          fa: "طوسی",
+        },
+        band: {
+          en: "Steel bracelet + spare grey silicone strap",
+          fa: "بند استیل + بند سیلیکونی طوسی اضافه",
+        },
+      },
+      {
+        code: "486",
+        barcodes: ["2600000486"],
+        image: "/watches/1444g-486.webp",
+        finish: {
+          en: "Gunmetal",
+          fa: "نوک‌مدادی",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+        band: {
+          en: "Steel bracelet + spare black silicone strap",
+          fa: "بند استیل + بند سیلیکونی مشکی اضافه",
+        },
+      },
+      {
+        code: "487",
+        barcodes: ["2600000487"],
+        image: "/watches/1444g-487.webp",
+        finish: {
+          en: "Gunmetal",
+          fa: "نوک‌مدادی",
+        },
+        dial: {
+          en: "Blue",
+          fa: "آبی",
+        },
+        band: {
+          en: "Steel bracelet + spare blue silicone strap",
+          fa: "بند استیل + بند سیلیکونی آبی اضافه",
+        },
+      },
+      {
+        code: "488",
+        barcodes: ["2600000488"],
+        image: "/watches/1444g-488.webp",
+        finish: {
+          en: "Black",
+          fa: "مشکی",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+        band: {
+          en: "Steel bracelet + spare black silicone strap",
+          fa: "بند استیل + بند سیلیکونی مشکی اضافه",
+        },
+      },
+      {
+        code: "489",
+        barcodes: ["2600000489"],
+        image: "/watches/1444g-489.webp",
+        finish: {
+          en: "Black",
+          fa: "مشکی",
+        },
+        dial: {
+          en: "Green",
+          fa: "سبز",
+        },
+        band: {
+          en: "Steel bracelet + spare black silicone strap",
+          fa: "بند استیل + بند سیلیکونی مشکی اضافه",
+        },
+      },
+      {
+        code: "490",
+        barcodes: ["2600000490"],
+        image: "/watches/1444g-490.webp",
+        finish: {
+          en: "Black",
+          fa: "مشکی",
+        },
+        dial: {
+          en: "Blue",
+          fa: "آبی",
+        },
+        band: {
+          en: "Steel bracelet + spare black silicone strap",
+          fa: "بند استیل + بند سیلیکونی مشکی اضافه",
+        },
+      },
+    ],
+  },
+  {
+    slug: "1473l",
+    ref: "1473L",
+    gender: "women",
+    shape: "square",
+    strap: "leather",
+    defaultCode: "327",
+    variants: [
+      {
+        code: "325",
+        barcodes: ["2600000325"],
+        image: "/watches/1473l-325.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Silver",
+          fa: "نقره‌ای",
+        },
+        band: {
+          en: "Black leather",
+          fa: "چرم مشکی",
+        },
+      },
+      {
+        code: "327",
+        barcodes: ["2600000327"],
+        image: "/watches/1473l-327.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+        band: {
+          en: "Black leather",
+          fa: "چرم مشکی",
+        },
+      },
+      {
+        code: "328",
+        barcodes: ["2600000328"],
+        image: "/watches/1473l-328.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "White mother-of-pearl",
+          fa: "صدفی سفید",
+        },
+        band: {
+          en: "White leather",
+          fa: "چرم سفید",
+        },
+      },
+      {
+        code: "329",
+        barcodes: ["2600000329"],
+        image: "/watches/1473l-329.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Pink mother-of-pearl",
+          fa: "صدفی صورتی",
+        },
+        band: {
+          en: "White leather",
+          fa: "چرم سفید",
+        },
+      },
+      {
+        code: "330",
+        barcodes: ["2600000330"],
+        image: "/watches/1473l-330.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Pink",
+          fa: "صورتی",
+        },
+        band: {
+          en: "Pink leather",
+          fa: "چرم صورتی",
+        },
+      },
+      {
+        code: "331",
+        barcodes: ["2600000331"],
+        image: "/watches/1473l-331.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Green",
+          fa: "سبز",
+        },
+        band: {
+          en: "Green leather",
+          fa: "چرم سبز",
+        },
+      },
+      {
+        code: "332",
+        barcodes: ["2600000332"],
+        image: "/watches/1473l-332.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Blue",
+          fa: "آبی",
+        },
+        band: {
+          en: "Blue leather",
+          fa: "چرم آبی",
+        },
+      },
+      {
+        code: "333",
+        barcodes: ["2600000333"],
+        image: "/watches/1473l-333.webp",
+        finish: {
+          en: "Light gold",
+          fa: "طلایی روشن",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+        band: {
+          en: "Black leather",
+          fa: "چرم مشکی",
+        },
+      },
+      {
+        code: "334",
+        barcodes: ["2600000334"],
+        image: "/watches/1473l-334.webp",
+        finish: {
+          en: "Light gold",
+          fa: "طلایی روشن",
+        },
+        dial: {
+          en: "White mother-of-pearl",
+          fa: "صدفی سفید",
+        },
+        band: {
+          en: "White leather",
+          fa: "چرم سفید",
+        },
+      },
+      {
+        code: "335",
+        barcodes: ["2600000335"],
+        image: "/watches/1473l-335.webp",
+        finish: {
+          en: "Light gold",
+          fa: "طلایی روشن",
+        },
+        dial: {
+          en: "Green",
+          fa: "سبز",
+        },
+        band: {
+          en: "Green leather",
+          fa: "چرم سبز",
+        },
+      },
+      {
+        code: "336",
+        barcodes: ["2600000336"],
+        image: "/watches/1473l-336.webp",
+        finish: {
+          en: "Light gold",
+          fa: "طلایی روشن",
+        },
+        dial: {
+          en: "White mother-of-pearl",
+          fa: "صدفی سفید",
+        },
+        band: {
+          en: "Brown leather",
+          fa: "چرم قهوه‌ای",
+        },
+      },
+      {
+        code: "337",
+        barcodes: ["2600000337"],
+        image: "/watches/1473l-337.webp",
+        finish: {
+          en: "Light gold",
+          fa: "طلایی روشن",
+        },
+        dial: {
+          en: "Green",
+          fa: "سبز",
+        },
+        band: {
+          en: "Brown leather",
+          fa: "چرم قهوه‌ای",
+        },
+      },
+      {
+        code: "338",
+        barcodes: ["2600000338"],
+        image: "/watches/1473l-338.webp",
+        finish: {
+          en: "Light gold",
+          fa: "طلایی روشن",
+        },
+        dial: {
+          en: "Silver",
+          fa: "نقره‌ای",
+        },
+        band: {
+          en: "Brown leather",
+          fa: "چرم قهوه‌ای",
+        },
+      },
+      {
+        code: "339",
+        barcodes: ["2600000339"],
+        image: "/watches/1473l-339.webp",
+        finish: {
+          en: "Rose gold",
+          fa: "رزگلد",
+        },
+        dial: {
+          en: "White mother-of-pearl",
+          fa: "صدفی سفید",
+        },
+        band: {
+          en: "White leather",
+          fa: "چرم سفید",
+        },
+      },
+      {
+        code: "340",
+        barcodes: ["2600000340"],
+        image: "/watches/1473l-340.webp",
+        finish: {
+          en: "Rose gold",
+          fa: "رزگلد",
+        },
+        dial: {
+          en: "Red",
+          fa: "قرمز",
+        },
+        band: {
+          en: "Red leather",
+          fa: "چرم قرمز",
+        },
+      },
+      {
+        code: "341",
+        barcodes: ["2600000341"],
+        image: "/watches/1473l-341.webp",
+        finish: {
+          en: "Coffee",
+          fa: "قهوه‌ای",
+        },
+        dial: {
+          en: "Coffee",
+          fa: "قهوه‌ای",
+        },
+        band: {
+          en: "Brown leather",
+          fa: "چرم قهوه‌ای",
+        },
+      },
+      {
+        code: "342",
+        barcodes: ["2600000342"],
+        image: "/watches/1473l-342.webp",
+        finish: {
+          en: "Gunmetal",
+          fa: "نوک‌مدادی",
+        },
+        dial: {
+          en: "Grey",
+          fa: "طوسی",
+        },
+        band: {
+          en: "Grey leather",
+          fa: "چرم طوسی",
+        },
+      },
+      {
+        code: "343",
+        barcodes: ["2600000343"],
+        image: "/watches/1473l-343.webp",
+        finish: {
+          en: "Gunmetal",
+          fa: "نوک‌مدادی",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+        band: {
+          en: "Black leather",
+          fa: "چرم مشکی",
+        },
+      },
+      {
+        code: "344",
+        barcodes: ["2600000344"],
+        image: "/watches/1473l-344.webp",
+        finish: {
+          en: "Gunmetal",
+          fa: "نوک‌مدادی",
+        },
+        dial: {
+          en: "Blue",
+          fa: "آبی",
+        },
+        band: {
+          en: "Black leather",
+          fa: "چرم مشکی",
+        },
+      },
+    ],
+  },
+  {
+    slug: "1360gl",
+    ref: "1360GL",
+    gender: "set",
+    shape: "round",
+    strap: "steel",
+    defaultCode: "366/373",
+    variants: [
+      {
+        code: "363/370",
+        barcodes: ["2600000363", "2600000370"],
+        image: "/watches/1360gl-363-370.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Silver",
+          fa: "نقره‌ای",
+        },
+      },
+      {
+        code: "364/371",
+        barcodes: ["2600000364", "2600000371"],
+        image: "/watches/1360gl-364-371.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "White mother-of-pearl",
+          fa: "صدفی سفید",
+        },
+      },
+      {
+        code: "365/372",
+        barcodes: ["2600000365", "2600000372"],
+        image: "/watches/1360gl-365-372.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+      },
+      {
+        code: "366/373",
+        barcodes: ["2600000366", "2600000373"],
+        image: "/watches/1360gl-366-373.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Blue",
+          fa: "آبی",
+        },
+      },
+      {
+        code: "367/374",
+        barcodes: ["2600000367", "2600000374"],
+        image: "/watches/1360gl-367-374.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Green, black indices",
+          fa: "سبز با شاخص مشکی",
+        },
+      },
+      {
+        code: "368/375",
+        barcodes: ["2600000368", "2600000375"],
+        image: "/watches/1360gl-368-375.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Grey, black indices",
+          fa: "طوسی با شاخص مشکی",
+        },
+      },
+      {
+        code: "369/376",
+        barcodes: ["2600000369", "2600000376"],
+        image: "/watches/1360gl-369-376.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Blue gradient",
+          fa: "آبی گرادیانی",
+        },
+      },
+    ],
+  },
+  {
+    slug: "1448g",
+    ref: "1448G",
+    gender: "men",
+    shape: "tonneau",
+    strap: "fabric",
+    defaultCode: "464",
+    variants: [
+      {
+        code: "463",
+        barcodes: ["2600000463"],
+        image: "/watches/1448g-463.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+        band: {
+          en: "Black fabric",
+          fa: "پارچه‌ای مشکی",
+        },
+      },
+      {
+        code: "464",
+        barcodes: ["2600000464"],
+        image: "/watches/1448g-464.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Black-blue gradient",
+          fa: "مشکی-آبی گرادیانی",
+        },
+        band: {
+          en: "Black fabric",
+          fa: "پارچه‌ای مشکی",
+        },
+      },
+      {
+        code: "465",
+        barcodes: ["2600000465"],
+        image: "/watches/1448g-465.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Green, black indices",
+          fa: "سبز با شاخص مشکی",
+        },
+        band: {
+          en: "Green fabric",
+          fa: "پارچه‌ای سبز",
+        },
+      },
+      {
+        code: "466",
+        barcodes: ["2600000466"],
+        image: "/watches/1448g-466.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Blue",
+          fa: "آبی",
+        },
+        band: {
+          en: "Blue fabric",
+          fa: "پارچه‌ای آبی",
+        },
+      },
+      {
+        code: "467",
+        barcodes: ["2600000467"],
+        image: "/watches/1448g-467.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Grey, black indices",
+          fa: "طوسی با شاخص مشکی",
+        },
+        band: {
+          en: "Grey fabric",
+          fa: "پارچه‌ای طوسی",
+        },
+      },
+      {
+        code: "468",
+        barcodes: ["2600000468"],
+        image: "/watches/1448g-468.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+        band: {
+          en: "Grey fabric",
+          fa: "پارچه‌ای طوسی",
+        },
+      },
+      {
+        code: "469",
+        barcodes: ["2600000469"],
+        image: "/watches/1448g-469.webp",
+        finish: {
+          en: "Gunmetal",
+          fa: "نوک‌مدادی",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+        band: {
+          en: "Black fabric",
+          fa: "پارچه‌ای مشکی",
+        },
+      },
+      {
+        code: "470",
+        barcodes: ["2600000470"],
+        image: "/watches/1448g-470.webp",
+        finish: {
+          en: "Gunmetal",
+          fa: "نوک‌مدادی",
+        },
+        dial: {
+          en: "Black-green gradient",
+          fa: "مشکی-سبز گرادیانی",
+        },
+        band: {
+          en: "Black fabric",
+          fa: "پارچه‌ای مشکی",
+        },
+      },
+      {
+        code: "471",
+        barcodes: ["2600000471"],
+        image: "/watches/1448g-471.webp",
+        finish: {
+          en: "Gunmetal",
+          fa: "نوک‌مدادی",
+        },
+        dial: {
+          en: "Green",
+          fa: "سبز",
+        },
+        band: {
+          en: "Green fabric",
+          fa: "پارچه‌ای سبز",
+        },
+      },
+      {
+        code: "472",
+        barcodes: ["2600000472"],
+        image: "/watches/1448g-472.webp",
+        finish: {
+          en: "Gunmetal",
+          fa: "نوک‌مدادی",
+        },
+        dial: {
+          en: "Grey, black indices",
+          fa: "طوسی با شاخص مشکی",
+        },
+        band: {
+          en: "Green fabric",
+          fa: "پارچه‌ای سبز",
+        },
+      },
+    ],
+  },
+  {
+    slug: "1471l",
+    ref: "1471L",
+    gender: "women",
+    shape: "round",
+    strap: "leather",
+    defaultCode: "318",
+    variants: [
+      {
+        code: "312",
+        barcodes: ["2600000312"],
+        image: "/watches/1471l-312.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "White mother-of-pearl",
+          fa: "صدفی سفید",
+        },
+        band: {
+          en: "Pink leather",
+          fa: "چرم صورتی",
+        },
+      },
+      {
+        code: "313",
+        barcodes: ["2600000313"],
+        image: "/watches/1471l-313.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Pink",
+          fa: "صورتی",
+        },
+        band: {
+          en: "Pink leather",
+          fa: "چرم صورتی",
+        },
+      },
+      {
+        code: "314",
+        barcodes: ["2600000314"],
+        image: "/watches/1471l-314.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Dark blue",
+          fa: "سرمه‌ای",
+        },
+        band: {
+          en: "Dark blue leather",
+          fa: "چرم سرمه‌ای",
+        },
+      },
+      {
+        code: "315",
+        barcodes: ["2600000315"],
+        image: "/watches/1471l-315.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Dark green",
+          fa: "سبز تیره",
+        },
+        band: {
+          en: "Green leather",
+          fa: "چرم سبز",
+        },
+      },
+      {
+        code: "316",
+        barcodes: ["2600000316"],
+        image: "/watches/1471l-316.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Purple",
+          fa: "بنفش",
+        },
+        band: {
+          en: "Purple leather",
+          fa: "چرم بنفش",
+        },
+      },
+      {
+        code: "317",
+        barcodes: ["2600000317"],
+        image: "/watches/1471l-317.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "White mother-of-pearl",
+          fa: "صدفی سفید",
+        },
+        band: {
+          en: "White leather",
+          fa: "چرم سفید",
+        },
+      },
+      {
+        code: "318",
+        barcodes: ["2600000318"],
+        image: "/watches/1471l-318.webp",
+        finish: {
+          en: "Light gold",
+          fa: "طلایی روشن",
+        },
+        dial: {
+          en: "Silver",
+          fa: "نقره‌ای",
+        },
+        band: {
+          en: "White leather",
+          fa: "چرم سفید",
+        },
+      },
+      {
+        code: "319",
+        barcodes: ["2600000319"],
+        image: "/watches/1471l-319.webp",
+        finish: {
+          en: "Light gold",
+          fa: "طلایی روشن",
+        },
+        dial: {
+          en: "Green",
+          fa: "سبز",
+        },
+        band: {
+          en: "Green leather",
+          fa: "چرم سبز",
+        },
+      },
+      {
+        code: "320",
+        barcodes: ["2600000320"],
+        image: "/watches/1471l-320.webp",
+        finish: {
+          en: "Light gold",
+          fa: "طلایی روشن",
+        },
+        dial: {
+          en: "Silver",
+          fa: "نقره‌ای",
+        },
+        band: {
+          en: "Brown leather",
+          fa: "چرم قهوه‌ای",
+        },
+      },
+      {
+        code: "321",
+        barcodes: ["2600000321"],
+        image: "/watches/1471l-321.webp",
+        finish: {
+          en: "Light gold",
+          fa: "طلایی روشن",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+        band: {
+          en: "Black leather",
+          fa: "چرم مشکی",
+        },
+      },
+      {
+        code: "322",
+        barcodes: ["2600000322"],
+        image: "/watches/1471l-322.webp",
+        finish: {
+          en: "Black",
+          fa: "مشکی",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+        band: {
+          en: "Black leather",
+          fa: "چرم مشکی",
+        },
+      },
+      {
+        code: "323",
+        barcodes: ["2600000323"],
+        image: "/watches/1471l-323.webp",
+        finish: {
+          en: "Rose gold",
+          fa: "رزگلد",
+        },
+        dial: {
+          en: "Pink",
+          fa: "صورتی",
+        },
+        band: {
+          en: "Pink leather",
+          fa: "چرم صورتی",
+        },
+      },
+      {
+        code: "324",
+        barcodes: ["2600000324"],
+        image: "/watches/1471l-324.webp",
+        finish: {
+          en: "Rose gold",
+          fa: "رزگلد",
+        },
+        dial: {
+          en: "White mother-of-pearl",
+          fa: "صدفی سفید",
+        },
+        band: {
+          en: "Brown leather",
+          fa: "چرم قهوه‌ای",
+        },
+      },
+    ],
+  },
+  {
+    slug: "1429gl",
+    ref: "1429GL",
+    gender: "set",
+    shape: "cushion",
+    strap: "steel",
+    defaultCode: "399/408",
+    variants: [
+      {
+        code: "395/404",
+        barcodes: ["2600000395", "2600000404"],
+        image: "/watches/1429gl-395-404.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Grey",
+          fa: "طوسی",
+        },
+      },
+      {
+        code: "396/405",
+        barcodes: ["2600000396", "2600000405"],
+        image: "/watches/1429gl-396-405.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Silver",
+          fa: "نقره‌ای",
+        },
+      },
+      {
+        code: "398/407",
+        barcodes: ["2600000398", "2600000407"],
+        image: "/watches/1429gl-398-407.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+      },
+      {
+        code: "399/408",
+        barcodes: ["2600000399", "2600000408"],
+        image: "/watches/1429gl-399-408.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Blue",
+          fa: "آبی",
+        },
+      },
+      {
+        code: "401/410",
+        barcodes: ["2600000401", "2600000410"],
+        image: "/watches/1429gl-401-410.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Green",
+          fa: "سبز",
+        },
+      },
+      {
+        code: "402/411",
+        barcodes: ["2600000402", "2600000411"],
+        image: "/watches/1429gl-402-411.webp",
+        finish: {
+          en: "Two-tone gold",
+          fa: "دورنگ طلایی",
+        },
+        dial: {
+          en: "Silver",
+          fa: "نقره‌ای",
+        },
+      },
+    ],
+  },
+  {
+    slug: "1464l",
+    ref: "1464L",
+    gender: "women",
+    shape: "round",
+    strap: "steel",
+    defaultCode: "007",
+    variants: [
+      {
+        code: "001",
+        barcodes: ["2600000001"],
+        image: "/watches/1464l-001.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Silver",
+          fa: "نقره‌ای",
+        },
+      },
+      {
+        code: "003",
+        barcodes: ["2600000003"],
+        image: "/watches/1464l-003.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Pink mother-of-pearl",
+          fa: "صدفی صورتی",
+        },
+      },
+      {
+        code: "004",
+        barcodes: ["2600000004"],
+        image: "/watches/1464l-004.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Green",
+          fa: "سبز",
+        },
+      },
+      {
+        code: "005",
+        barcodes: ["2600000005"],
+        image: "/watches/1464l-005.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Green",
+          fa: "سبز",
+        },
+      },
+      {
+        code: "007",
+        barcodes: ["2600000007"],
+        image: "/watches/1464l-007.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Blue",
+          fa: "آبی",
+        },
+      },
+      {
+        code: "008",
+        barcodes: ["2600000008"],
+        image: "/watches/1464l-008.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Pink",
+          fa: "صورتی",
+        },
+      },
+      {
+        code: "009",
+        barcodes: ["2600000009"],
+        image: "/watches/1464l-009.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Purple",
+          fa: "بنفش",
+        },
+      },
+      {
+        code: "010",
+        barcodes: ["2600000010"],
+        image: "/watches/1464l-010.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Purple",
+          fa: "بنفش",
+        },
+      },
+      {
+        code: "011",
+        barcodes: ["2600000011"],
+        image: "/watches/1464l-011.webp",
+        finish: {
+          en: "Two-tone gold",
+          fa: "دورنگ طلایی",
+        },
+        dial: {
+          en: "White mother-of-pearl",
+          fa: "صدفی سفید",
+        },
+      },
+      {
+        code: "012",
+        barcodes: ["2600000012"],
+        image: "/watches/1464l-012.webp",
+        finish: {
+          en: "Two-tone gold",
+          fa: "دورنگ طلایی",
+        },
+        dial: {
+          en: "Grey",
+          fa: "طوسی",
+        },
+      },
+    ],
+  },
+  {
+    slug: "1456l",
+    ref: "1456L",
+    gender: "women",
+    shape: "round",
+    strap: "steel",
+    defaultCode: "070",
+    variants: [
+      {
+        code: "064",
+        barcodes: ["2600000064"],
+        image: "/watches/1456l-064.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Silver",
+          fa: "نقره‌ای",
+        },
+      },
+      {
+        code: "065",
+        barcodes: ["2600000065"],
+        image: "/watches/1456l-065.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+      },
+      {
+        code: "066",
+        barcodes: ["2600000066"],
+        image: "/watches/1456l-066.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Green",
+          fa: "سبز",
+        },
+      },
+      {
+        code: "067",
+        barcodes: ["2600000067"],
+        image: "/watches/1456l-067.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Purple",
+          fa: "بنفش",
+        },
+      },
+      {
+        code: "068",
+        barcodes: ["2600000068"],
+        image: "/watches/1456l-068.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Purple",
+          fa: "بنفش",
+        },
+      },
+      {
+        code: "069",
+        barcodes: ["2600000069"],
+        image: "/watches/1456l-069.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Purple",
+          fa: "بنفش",
+        },
+      },
+      {
+        code: "070",
+        barcodes: ["2600000070"],
+        image: "/watches/1456l-070.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Blue",
+          fa: "آبی",
+        },
+      },
+      {
+        code: "071",
+        barcodes: ["2600000071"],
+        image: "/watches/1456l-071.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Pink",
+          fa: "صورتی",
+        },
+      },
+      {
+        code: "072",
+        barcodes: ["2600000072"],
+        image: "/watches/1456l-072.webp",
+        finish: {
+          en: "Light gold",
+          fa: "طلایی روشن",
+        },
+        dial: {
+          en: "White mother-of-pearl",
+          fa: "صدفی سفید",
+        },
+      },
+      {
+        code: "073",
+        barcodes: ["2600000073"],
+        image: "/watches/1456l-073.webp",
+        finish: {
+          en: "Light gold",
+          fa: "طلایی روشن",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+      },
+      {
+        code: "075",
+        barcodes: ["2600000075"],
+        image: "/watches/1456l-075.webp",
+        finish: {
+          en: "Two-tone gold",
+          fa: "دورنگ طلایی",
+        },
+        dial: {
+          en: "White mother-of-pearl",
+          fa: "صدفی سفید",
+        },
+      },
+    ],
+  },
+  {
+    slug: "1467l",
+    ref: "1467L",
+    gender: "women",
+    shape: "round",
+    strap: "steel",
+    defaultCode: "118",
+    variants: [
+      {
+        code: "116",
+        barcodes: ["2600000116"],
+        image: "/watches/1467l-116.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Silver",
+          fa: "نقره‌ای",
+        },
+      },
+      {
+        code: "117",
+        barcodes: ["2600000117"],
+        image: "/watches/1467l-117.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "White mother-of-pearl",
+          fa: "صدفی سفید",
+        },
+      },
+      {
+        code: "118",
+        barcodes: ["2600000118"],
+        image: "/watches/1467l-118.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+      },
+      {
+        code: "119",
+        barcodes: ["2600000119"],
+        image: "/watches/1467l-119.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Grey, black indices",
+          fa: "طوسی با شاخص مشکی",
+        },
+      },
+      {
+        code: "120",
+        barcodes: ["2600000120"],
+        image: "/watches/1467l-120.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Pink",
+          fa: "صورتی",
+        },
+      },
+      {
+        code: "121",
+        barcodes: ["2600000121"],
+        image: "/watches/1467l-121.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Orange",
+          fa: "نارنجی",
+        },
+      },
+      {
+        code: "122",
+        barcodes: ["2600000122"],
+        image: "/watches/1467l-122.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Green",
+          fa: "سبز",
+        },
+      },
+      {
+        code: "123",
+        barcodes: ["2600000123"],
+        image: "/watches/1467l-123.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Purple",
+          fa: "بنفش",
+        },
+      },
+      {
+        code: "124",
+        barcodes: ["2600000124"],
+        image: "/watches/1467l-124.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Purple",
+          fa: "بنفش",
+        },
+      },
+      {
+        code: "126",
+        barcodes: ["2600000126"],
+        image: "/watches/1467l-126.webp",
+        finish: {
+          en: "Light gold",
+          fa: "طلایی روشن",
+        },
+        dial: {
+          en: "White mother-of-pearl",
+          fa: "صدفی سفید",
+        },
+      },
+      {
+        code: "127",
+        barcodes: ["2600000127"],
+        image: "/watches/1467l-127.webp",
+        finish: {
+          en: "Light gold",
+          fa: "طلایی روشن",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+      },
+      {
+        code: "128",
+        barcodes: ["2600000128"],
+        image: "/watches/1467l-128.webp",
+        finish: {
+          en: "Light gold",
+          fa: "طلایی روشن",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+        band: {
+          en: "Black bracelet",
+          fa: "بند استیل مشکی",
+        },
+      },
+      {
+        code: "129",
+        barcodes: ["2600000129"],
+        image: "/watches/1467l-129.webp",
+        finish: {
+          en: "Gunmetal",
+          fa: "نوک‌مدادی",
+        },
+        dial: {
+          en: "Grey mother-of-pearl",
+          fa: "صدفی طوسی",
+        },
+      },
+      {
+        code: "130",
+        barcodes: ["2600000130"],
+        image: "/watches/1467l-130.webp",
+        finish: {
+          en: "Gunmetal",
+          fa: "نوک‌مدادی",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+      },
+      {
+        code: "131",
+        barcodes: ["2600000131"],
+        image: "/watches/1467l-131.webp",
+        finish: {
+          en: "Black",
+          fa: "مشکی",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+      },
+      {
+        code: "132",
+        barcodes: ["2600000132"],
+        image: "/watches/1467l-132.webp",
+        finish: {
+          en: "Coffee",
+          fa: "قهوه‌ای",
+        },
+        dial: {
+          en: "Coffee",
+          fa: "قهوه‌ای",
+        },
+      },
+    ],
+  },
+  {
+    slug: "1457l",
+    ref: "1457L",
+    gender: "women",
+    shape: "polygon",
+    strap: "steel",
+    defaultCode: "080",
+    variants: [
+      {
+        code: "076",
+        barcodes: ["2600000076"],
+        image: "/watches/1457l-076.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Silver",
+          fa: "نقره‌ای",
+        },
+      },
+      {
+        code: "077",
+        barcodes: ["2600000077"],
+        image: "/watches/1457l-077.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Blue mother-of-pearl",
+          fa: "صدفی آبی",
+        },
+      },
+      {
+        code: "078",
+        barcodes: ["2600000078"],
+        image: "/watches/1457l-078.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+      },
+      {
+        code: "079",
+        barcodes: ["2600000079"],
+        image: "/watches/1457l-079.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Green",
+          fa: "سبز",
+        },
+      },
+      {
+        code: "080",
+        barcodes: ["2600000080"],
+        image: "/watches/1457l-080.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Green",
+          fa: "سبز",
+        },
+      },
+      {
+        code: "082",
+        barcodes: ["2600000082"],
+        image: "/watches/1457l-082.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Purple",
+          fa: "بنفش",
+        },
+      },
+      {
+        code: "083",
+        barcodes: ["2600000083"],
+        image: "/watches/1457l-083.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Purple",
+          fa: "بنفش",
+        },
+      },
+      {
+        code: "084",
+        barcodes: ["2600000084"],
+        image: "/watches/1457l-084.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Purple",
+          fa: "بنفش",
+        },
+      },
+      {
+        code: "085",
+        barcodes: ["2600000085"],
+        image: "/watches/1457l-085.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Blue",
+          fa: "آبی",
+        },
+      },
+      {
+        code: "086",
+        barcodes: ["2600000086"],
+        image: "/watches/1457l-086.webp",
+        finish: {
+          en: "Two-tone gold",
+          fa: "دورنگ طلایی",
+        },
+        dial: {
+          en: "White mother-of-pearl",
+          fa: "صدفی سفید",
+        },
+      },
+      {
+        code: "087",
+        barcodes: ["2600000087"],
+        image: "/watches/1457l-087.webp",
+        finish: {
+          en: "Two-tone gold",
+          fa: "دورنگ طلایی",
+        },
+        dial: {
+          en: "Grey",
+          fa: "طوسی",
+        },
+      },
+      {
+        code: "088",
+        barcodes: ["2600000088"],
+        image: "/watches/1457l-088.webp",
+        finish: {
+          en: "Two-tone gold",
+          fa: "دورنگ طلایی",
+        },
+        dial: {
+          en: "Purple",
+          fa: "بنفش",
+        },
+      },
+    ],
+  },
+  {
+    slug: "1458l",
+    ref: "1458L",
+    gender: "women",
+    shape: "rectangular",
+    strap: "steel",
+    defaultCode: "096",
+    variants: [
+      {
+        code: "089",
+        barcodes: ["2600000089"],
+        image: "/watches/1458l-089.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "White mother-of-pearl",
+          fa: "صدفی سفید",
+        },
+        band: {
+          en: "Steel bracelet + spare black leather strap",
+          fa: "بند استیل + بند چرمی مشکی اضافه",
+        },
+      },
+      {
+        code: "090",
+        barcodes: ["2600000090"],
+        image: "/watches/1458l-090.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+        band: {
+          en: "Steel bracelet + spare black leather strap",
+          fa: "بند استیل + بند چرمی مشکی اضافه",
+        },
+      },
+      {
+        code: "092",
+        barcodes: ["2600000092"],
+        image: "/watches/1458l-092.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Silver",
+          fa: "نقره‌ای",
+        },
+        band: {
+          en: "Steel bracelet + spare white leather strap",
+          fa: "بند استیل + بند چرمی سفید اضافه",
+        },
+      },
+      {
+        code: "093",
+        barcodes: ["2600000093"],
+        image: "/watches/1458l-093.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Purple",
+          fa: "بنفش",
+        },
+        band: {
+          en: "Steel bracelet + spare black leather strap",
+          fa: "بند استیل + بند چرمی مشکی اضافه",
+        },
+      },
+      {
+        code: "094",
+        barcodes: ["2600000094"],
+        image: "/watches/1458l-094.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Blue",
+          fa: "آبی",
+        },
+        band: {
+          en: "Steel bracelet + spare black leather strap",
+          fa: "بند استیل + بند چرمی مشکی اضافه",
+        },
+      },
+      {
+        code: "095",
+        barcodes: ["2600000095"],
+        image: "/watches/1458l-095.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Blue",
+          fa: "آبی",
+        },
+        band: {
+          en: "Steel bracelet + spare blue leather strap",
+          fa: "بند استیل + بند چرمی آبی اضافه",
+        },
+      },
+      {
+        code: "096",
+        barcodes: ["2600000096"],
+        image: "/watches/1458l-096.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Green",
+          fa: "سبز",
+        },
+        band: {
+          en: "Steel bracelet + spare green leather strap",
+          fa: "بند استیل + بند چرمی سبز اضافه",
+        },
+      },
+      {
+        code: "097",
+        barcodes: ["2600000097"],
+        image: "/watches/1458l-097.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Pink",
+          fa: "صورتی",
+        },
+        band: {
+          en: "Steel bracelet + spare pink leather strap",
+          fa: "بند استیل + بند چرمی صورتی اضافه",
+        },
+      },
+      {
+        code: "099",
+        barcodes: ["2600000099"],
+        image: "/watches/1458l-099.webp",
+        finish: {
+          en: "Light gold",
+          fa: "طلایی روشن",
+        },
+        dial: {
+          en: "Silver",
+          fa: "نقره‌ای",
+        },
+        band: {
+          en: "Steel bracelet + spare brown leather strap",
+          fa: "بند استیل + بند چرمی قهوه‌ای اضافه",
+        },
+      },
+      {
+        code: "100",
+        barcodes: ["2600000100"],
+        image: "/watches/1458l-100.webp",
+        finish: {
+          en: "Gunmetal",
+          fa: "نوک‌مدادی",
+        },
+        dial: {
+          en: "Grey",
+          fa: "طوسی",
+        },
+        band: {
+          en: "Steel bracelet + spare black leather strap",
+          fa: "بند استیل + بند چرمی مشکی اضافه",
+        },
+      },
+      {
+        code: "101",
+        barcodes: ["2600000101"],
+        image: "/watches/1458l-101.webp",
+        finish: {
+          en: "Black",
+          fa: "مشکی",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+        band: {
+          en: "Steel bracelet + spare black leather strap",
+          fa: "بند استیل + بند چرمی مشکی اضافه",
+        },
+      },
+      {
+        code: "102",
+        barcodes: ["2600000102"],
+        image: "/watches/1458l-102.webp",
+        finish: {
+          en: "Rose gold",
+          fa: "رزگلد",
+        },
+        dial: {
+          en: "Silver",
+          fa: "نقره‌ای",
+        },
+        band: {
+          en: "Steel bracelet + spare brown leather strap",
+          fa: "بند استیل + بند چرمی قهوه‌ای اضافه",
+        },
+      },
+    ],
+  },
+  {
+    slug: "1459l",
+    ref: "1459L",
+    gender: "women",
+    shape: "cushion",
+    strap: "steel",
+    defaultCode: "191",
+    variants: [
+      {
+        code: "185",
+        barcodes: ["2600000185"],
+        image: "/watches/1459l-185.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+      },
+      {
+        code: "186",
+        barcodes: ["2600000186"],
+        image: "/watches/1459l-186.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "White mother-of-pearl",
+          fa: "صدفی سفید",
+        },
+      },
+      {
+        code: "187",
+        barcodes: ["2600000187"],
+        image: "/watches/1459l-187.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Pink mother-of-pearl",
+          fa: "صدفی صورتی",
+        },
+      },
+      {
+        code: "188",
+        barcodes: ["2600000188"],
+        image: "/watches/1459l-188.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Grey",
+          fa: "طوسی",
+        },
+      },
+      {
+        code: "189",
+        barcodes: ["2600000189"],
+        image: "/watches/1459l-189.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Purple",
+          fa: "بنفش",
+        },
+      },
+      {
+        code: "190",
+        barcodes: ["2600000190"],
+        image: "/watches/1459l-190.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Purple",
+          fa: "بنفش",
+        },
+      },
+      {
+        code: "191",
+        barcodes: ["2600000191"],
+        image: "/watches/1459l-191.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Blue",
+          fa: "آبی",
+        },
+      },
+      {
+        code: "192",
+        barcodes: ["2600000192"],
+        image: "/watches/1459l-192.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Blue",
+          fa: "آبی",
+        },
+      },
+      {
+        code: "193",
+        barcodes: ["2600000193"],
+        image: "/watches/1459l-193.webp",
+        finish: {
+          en: "Light gold",
+          fa: "طلایی روشن",
+        },
+        dial: {
+          en: "White mother-of-pearl",
+          fa: "صدفی سفید",
+        },
+      },
+      {
+        code: "194",
+        barcodes: ["2600000194"],
+        image: "/watches/1459l-194.webp",
+        finish: {
+          en: "Light gold",
+          fa: "طلایی روشن",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+      },
+    ],
+  },
+  {
+    slug: "1460l",
+    ref: "1460L",
+    gender: "women",
+    shape: "round",
+    strap: "steel",
+    defaultCode: "202",
+    variants: [
+      {
+        code: "195",
+        barcodes: ["2600000195"],
+        image: "/watches/1460l-195.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Silver",
+          fa: "نقره‌ای",
+        },
+      },
+      {
+        code: "196",
+        barcodes: ["2600000196"],
+        image: "/watches/1460l-196.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+      },
+      {
+        code: "197",
+        barcodes: ["2600000197"],
+        image: "/watches/1460l-197.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Blue",
+          fa: "آبی",
+        },
+      },
+      {
+        code: "198",
+        barcodes: ["2600000198"],
+        image: "/watches/1460l-198.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Blue",
+          fa: "آبی",
+        },
+      },
+      {
+        code: "199",
+        barcodes: ["2600000199"],
+        image: "/watches/1460l-199.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Green",
+          fa: "سبز",
+        },
+      },
+      {
+        code: "200",
+        barcodes: ["2600000200"],
+        image: "/watches/1460l-200.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Pink",
+          fa: "صورتی",
+        },
+      },
+      {
+        code: "201",
+        barcodes: ["2600000201"],
+        image: "/watches/1460l-201.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Purple",
+          fa: "بنفش",
+        },
+      },
+      {
+        code: "202",
+        barcodes: ["2600000202"],
+        image: "/watches/1460l-202.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Red",
+          fa: "قرمز",
+        },
+      },
+      {
+        code: "203",
+        barcodes: ["2600000203"],
+        image: "/watches/1460l-203.webp",
+        finish: {
+          en: "Gunmetal",
+          fa: "نوک‌مدادی",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+      },
+      {
+        code: "204",
+        barcodes: ["2600000204"],
+        image: "/watches/1460l-204.webp",
+        finish: {
+          en: "Gunmetal",
+          fa: "نوک‌مدادی",
+        },
+        dial: {
+          en: "Black-blue gradient",
+          fa: "مشکی-آبی گرادیانی",
+        },
+      },
+    ],
+  },
+  {
+    slug: "1450l",
+    ref: "1450L",
+    gender: "women",
+    shape: "cushion",
+    strap: "steel",
+    defaultCode: "031",
+    variants: [
+      {
+        code: "027",
+        barcodes: ["2600000027"],
+        image: "/watches/1450l-027.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Silver",
+          fa: "نقره‌ای",
+        },
+      },
+      {
+        code: "028",
+        barcodes: ["2600000028"],
+        image: "/watches/1450l-028.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+      },
+      {
+        code: "029",
+        barcodes: ["2600000029"],
+        image: "/watches/1450l-029.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Blue",
+          fa: "آبی",
+        },
+      },
+      {
+        code: "031",
+        barcodes: ["2600000031"],
+        image: "/watches/1450l-031.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Green",
+          fa: "سبز",
+        },
+      },
+      {
+        code: "032",
+        barcodes: ["2600000032"],
+        image: "/watches/1450l-032.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Pink",
+          fa: "صورتی",
+        },
+      },
+      {
+        code: "033",
+        barcodes: ["2600000033"],
+        image: "/watches/1450l-033.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Purple",
+          fa: "بنفش",
+        },
+      },
+      {
+        code: "034",
+        barcodes: ["2600000034"],
+        image: "/watches/1450l-034.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Red",
+          fa: "قرمز",
+        },
+      },
+      {
+        code: "035",
+        barcodes: ["2600000035"],
+        image: "/watches/1450l-035.webp",
+        finish: {
+          en: "Gunmetal",
+          fa: "نوک‌مدادی",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+      },
+      {
+        code: "036",
+        barcodes: ["2600000036"],
+        image: "/watches/1450l-036.webp",
+        finish: {
+          en: "Gunmetal",
+          fa: "نوک‌مدادی",
+        },
+        dial: {
+          en: "Black-blue gradient",
+          fa: "مشکی-آبی گرادیانی",
+        },
+      },
+    ],
+  },
+  {
+    slug: "1453l",
+    ref: "1453L",
+    gender: "women",
+    shape: "round",
+    strap: "steel",
+    defaultCode: "156",
+    variants: [
+      {
+        code: "154",
+        barcodes: ["2600000154"],
+        image: "/watches/1453l-154.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Silver",
+          fa: "نقره‌ای",
+        },
+      },
+      {
+        code: "156",
+        barcodes: ["2600000156"],
+        image: "/watches/1453l-156.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+      },
+      {
+        code: "157",
+        barcodes: ["2600000157"],
+        image: "/watches/1453l-157.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Grey, black indices",
+          fa: "طوسی با شاخص مشکی",
+        },
+      },
+      {
+        code: "158",
+        barcodes: ["2600000158"],
+        image: "/watches/1453l-158.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Pink",
+          fa: "صورتی",
+        },
+      },
+      {
+        code: "159",
+        barcodes: ["2600000159"],
+        image: "/watches/1453l-159.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Orange",
+          fa: "نارنجی",
+        },
+      },
+      {
+        code: "160",
+        barcodes: ["2600000160"],
+        image: "/watches/1453l-160.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Green",
+          fa: "سبز",
+        },
+      },
+      {
+        code: "161",
+        barcodes: ["2600000161"],
+        image: "/watches/1453l-161.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Purple",
+          fa: "بنفش",
+        },
+      },
+      {
+        code: "162",
+        barcodes: ["2600000162"],
+        image: "/watches/1453l-162.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Purple",
+          fa: "بنفش",
+        },
+      },
+      {
+        code: "163",
+        barcodes: ["2600000163"],
+        image: "/watches/1453l-163.webp",
+        finish: {
+          en: "Steel",
+          fa: "استیل",
+        },
+        dial: {
+          en: "Purple",
+          fa: "بنفش",
+        },
+      },
+      {
+        code: "164",
+        barcodes: ["2600000164"],
+        image: "/watches/1453l-164.webp",
+        finish: {
+          en: "Light gold",
+          fa: "طلایی روشن",
+        },
+        dial: {
+          en: "White mother-of-pearl",
+          fa: "صدفی سفید",
+        },
+      },
+      {
+        code: "165",
+        barcodes: ["2600000165"],
+        image: "/watches/1453l-165.webp",
+        finish: {
+          en: "Light gold",
+          fa: "طلایی روشن",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+      },
+      {
+        code: "166",
+        barcodes: ["2600000166"],
+        image: "/watches/1453l-166.webp",
+        finish: {
+          en: "Light gold",
+          fa: "طلایی روشن",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+        band: {
+          en: "Black bracelet",
+          fa: "بند استیل مشکی",
+        },
+      },
+      {
+        code: "167",
+        barcodes: ["2600000167"],
+        image: "/watches/1453l-167.webp",
+        finish: {
+          en: "Gunmetal",
+          fa: "نوک‌مدادی",
+        },
+        dial: {
+          en: "Grey mother-of-pearl",
+          fa: "صدفی طوسی",
+        },
+      },
+      {
+        code: "168",
+        barcodes: ["2600000168"],
+        image: "/watches/1453l-168.webp",
+        finish: {
+          en: "Gunmetal",
+          fa: "نوک‌مدادی",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+      },
+      {
+        code: "169",
+        barcodes: ["2600000169"],
+        image: "/watches/1453l-169.webp",
+        finish: {
+          en: "Black",
+          fa: "مشکی",
+        },
+        dial: {
+          en: "Black",
+          fa: "مشکی",
+        },
+      },
+      {
+        code: "170",
+        barcodes: ["2600000170"],
+        image: "/watches/1453l-170.webp",
+        finish: {
+          en: "Coffee",
+          fa: "قهوه‌ای",
+        },
+        dial: {
+          en: "Coffee",
+          fa: "قهوه‌ای",
+        },
+      },
+    ],
+  },
 ];
