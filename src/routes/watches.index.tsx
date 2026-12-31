@@ -1,6 +1,7 @@
 import { createFileRoute, useHydrated, useNavigate } from "@tanstack/react-router";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import { PageShell } from "@/components/site-shell";
+import { NoResult } from "@/components/search-results";
 import { WatchCard } from "@/components/watch-card";
 import {
   formatNumber,
@@ -16,6 +17,7 @@ import {
   type WatchModel,
 } from "@/lib/catalog";
 import { pick, useLanguage } from "@/lib/i18n";
+import { findWatches } from "@/lib/search";
 import { cn } from "@/lib/utils";
 import { absolute, canonical } from "@/lib/seo";
 
@@ -23,13 +25,15 @@ const genders = ["men", "women", "set"] as const;
 const strapKeys = ["steel", "leather", "silicone", "fabric"] as const;
 const shapeKeys = ["round", "square", "rectangular", "cushion", "tonneau", "polygon"] as const;
 
-type Search = { g?: Gender | undefined; strap?: Strap | undefined; shape?: Shape | undefined };
+type Search = { g?: Gender | undefined; strap?: Strap | undefined; shape?: Shape | undefined; /** Search text. */ q?: string | undefined };
 
 export const Route = createFileRoute("/watches/")({
   validateSearch: (s: Record<string, unknown>): Search => ({
     g: genders.includes(s["g"] as Gender) ? (s["g"] as Gender) : undefined,
     strap: strapKeys.includes(s["strap"] as Strap) ? (s["strap"] as Strap) : undefined,
     shape: shapeKeys.includes(s["shape"] as Shape) ? (s["shape"] as Shape) : undefined,
+    // A typed link like ?q=1436 arrives as a number.
+    q: String(s["q"] ?? "").trim().slice(0, 60) || undefined,
   }),
   head: () => ({
     meta: [
@@ -59,6 +63,8 @@ export const Route = createFileRoute("/watches/")({
 const copy = {
   en: {
     title: "All watches",
+    results: "Results for",
+    clearSearch: "Clear search",
     past: "Earlier models — out of stock",
     pastIntro: "These models are not available right now. Ask us for a similar watch.",
     titleFor: (g: string) => `${g} watches`,
@@ -75,6 +81,8 @@ const copy = {
     past: "مدل‌های قبلی، ناموجود",
     pastIntro: "این مدل‌ها فعلاً در انبار نیستند. برای مدل مشابه از ما بپرسید.",
     title: "همه ساعت‌ها",
+    results: "نتیجه جستجو برای",
+    clearSearch: "پاک کردن جستجو",
     titleFor: (g: string) => `ساعت‌های ${g}`,
     intro: "همه مدل‌ها در همه رنگ‌ها. روی هر رنگ بزنید تا عکسش را ببینید.",
     gender: "دسته",
@@ -133,15 +141,18 @@ function WatchesPage() {
   const set = (patch: Partial<Search>) =>
     navigate({ search: (prev) => ({ ...prev, ...patch }), replace: true, resetScroll: false });
 
+  const hits = search.q ? new Map(findWatches(search.q).map((h) => [h.model, h.variant.code])) : undefined;
   const match = (m: WatchModel) =>
+    (!hits || hits.has(m)) &&
     (!search.g || m.gender === search.g) &&
     (!search.strap || m.strap === search.strap) &&
     (!search.shape || m.shape === search.shape);
-  const shown = models.filter(match);
+  const order = hits && [...hits.keys()];
+  const shown = (order?.filter((m) => !m.archived) ?? models).filter(match);
   const past = archive.filter(match);
   const presentStraps = strapKeys.filter((k) => allModels.some((m) => m.strap === k));
   const presentShapes = shapeKeys.filter((k) => allModels.some((m) => m.shape === k));
-  const filtered = Boolean(search.g || search.strap || search.shape);
+  const filtered = Boolean(search.q || search.g || search.strap || search.shape);
 
   return (
     <PageShell>
@@ -149,7 +160,22 @@ function WatchesPage() {
         <h1 className="text-3xl font-bold sm:text-[40px]">
           {search.g ? t.titleFor(pick(genderLabels[search.g], locale)) : t.title}
         </h1>
-        <p className="mt-2 max-w-xl leading-8 text-muted-foreground">{t.intro}</p>
+        {search.q ? (
+          <p className="mt-3 flex flex-wrap items-center gap-2 text-muted-foreground">
+            {t.results}
+            <button
+              type="button"
+              onClick={() => set({ q: undefined })}
+              aria-label={`${t.clearSearch}: ${search.q}`}
+              className="inline-flex min-h-9 items-center gap-2 rounded-lg bg-surface-deep px-3 font-bold text-foreground hover:text-primary"
+            >
+              <bdi>{search.q}</bdi>
+              <X className="size-4" />
+            </button>
+          </p>
+        ) : (
+          <p className="mt-2 max-w-xl leading-8 text-muted-foreground">{t.intro}</p>
+        )}
 
         <div className="mt-6 flex gap-6 overflow-x-auto border-b border-border sm:gap-8" role="group" aria-label={t.gender}>
           {([undefined, ...genders] as const).map((g) => (
@@ -189,7 +215,7 @@ function WatchesPage() {
             {filtered && (
               <button
                 type="button"
-                onClick={() => set({ g: undefined, strap: undefined, shape: undefined })}
+                onClick={() => set({ q: undefined, g: undefined, strap: undefined, shape: undefined })}
                 className="font-bold text-primary"
               >
                 {t.clear}
@@ -202,13 +228,13 @@ function WatchesPage() {
         </div>
 
         {shown.length + past.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-border p-12 text-center text-muted-foreground">
-            {t.empty}
-          </p>
+          <div className="rounded-2xl border border-dashed border-border p-12 text-center text-muted-foreground">
+            {search.q ? <NoResult query={search.q} /> : t.empty}
+          </div>
         ) : (
           <div className="grid grid-cols-2 gap-x-3 gap-y-9 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-4">
             {shown.map((m) => (
-              <WatchCard key={m.slug} model={m} />
+              <WatchCard key={`${m.slug}-${hits?.get(m) ?? ""}`} model={m} code={hits?.get(m)} />
             ))}
           </div>
         )}
@@ -219,7 +245,7 @@ function WatchesPage() {
             <p className="mb-7 mt-2 max-w-xl leading-8 text-muted-foreground">{t.pastIntro}</p>
             <div className="grid grid-cols-2 gap-x-3 gap-y-9 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-4">
               {past.map((m) => (
-                <WatchCard key={m.slug} model={m} />
+                <WatchCard key={`${m.slug}-${hits?.get(m) ?? ""}`} model={m} code={hits?.get(m)} />
               ))}
             </div>
           </div>

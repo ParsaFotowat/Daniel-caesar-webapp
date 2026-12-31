@@ -141,6 +141,14 @@ export const retailers: Retailer[] = [
     tel: business.phoneIntl,
     mapQuery: business.mapQuery,
   },
+  {
+    name: { en: "Daniel Caesar — Tehran office", fa: "دفتر دنیل سزار تهران" },
+    city: business.tehran.city,
+    address: business.tehran.street,
+    phone: business.phoneDisplay,
+    tel: business.phoneIntl,
+    mapQuery: business.tehran.mapQuery,
+  },
 ];
 
 /** Browsers keep photos for a month: raise this when the files change, so visitors get the new ones. */

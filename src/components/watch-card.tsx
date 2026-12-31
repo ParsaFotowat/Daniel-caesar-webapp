@@ -78,22 +78,23 @@ export function Swatch({
   );
 }
 
-/** Dial position in the product photos: sets show two watches, 1437G is photographed next to its second strap. */
+/** Dial position in the product photos: sets show two watches, some models are photographed next to their second strap. */
+const besideStrap: Record<string, [number, number]> = { "1437g": [0.66, 0.43], "1444g": [0.63, 0.45], "1458l": [0.6, 0.47] };
 const dialOf = (m: WatchModel): [number, number] =>
-  m.gender === "set" ? [0.33, 0.45] : m.slug === "1437g" ? [0.66, 0.43] : [0.52, 0.46];
+  m.gender === "set" ? [0.33, 0.45] : (besideStrap[m.slug] ?? [0.52, 0.46]);
 
 const SWATCHES = 4;
 
-export function WatchCard({ model }: { model: WatchModel }) {
+export function WatchCard({ model, code: initial = model.defaultCode }: { model: WatchModel; /** Colour shown first. */ code?: string | undefined }) {
   const { locale } = useLanguage();
   const t = copy[locale];
-  const [code, setCode] = useState(model.defaultCode);
+  const [code, setCode] = useState(initial);
   const variant = getVariant(model, code);
   const prices = usePrices();
   const price = variantPrice(prices.data, variant);
   const colourLabel = (c: string) => `${t.colour} ${c}`;
 
-  const first = getVariant(model);
+  const first = getVariant(model, initial);
   const swatches = [first, ...model.variants.filter((v) => v !== first)].slice(0, SWATCHES);
   const rest = model.variants.length - swatches.length;
   const kind = pick(genderLabels[model.gender], locale);

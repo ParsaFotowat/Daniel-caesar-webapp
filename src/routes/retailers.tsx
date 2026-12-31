@@ -35,10 +35,10 @@ function RetailersPage() {
         {cities.map((city) => <div key={city}>
           <h2 className="border-b border-border pb-3 font-display text-2xl">{city}</h2>
           <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {retailers.filter((r) => pick(r.city, locale) === city).map((r) => <article key={r.tel} className="rounded-lg border border-border bg-surface-soft p-6">
+            {retailers.filter((r) => pick(r.city, locale) === city).map((r) => <article key={r.name.en} className="rounded-lg border border-border bg-surface-soft p-6">
               <p className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-primary"><BadgeCheck className="size-4" />{t.badge}</p>
               <h3 className="mt-3 font-display text-xl">{pick(r.name, locale)}</h3>
-              <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground"><MapPin className="size-4" />{pick(r.address, locale)}</p>
+              <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground"><MapPin className="size-4 shrink-0" />{pick(r.address, locale)}</p>
               <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground"><Phone className="size-4" /><a href={`tel:${r.tel}`} dir="ltr">{pick(r.phone, locale)}</a></p>
               <a href={`https://maps.google.com/?q=${encodeURIComponent(r.mapQuery)}`} target="_blank" rel="noreferrer" className="mt-5 inline-block text-sm font-semibold text-primary">{t.map}</a>
             </article>)}

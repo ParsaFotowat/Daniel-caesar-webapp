@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { Instagram, MapPin, Menu, MessageCircle, Phone, ShieldCheck, X } from "lucide-react";
+import { Instagram, MapPin, Menu, MessageCircle, Phone, Search, ShieldCheck, X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
-import { business, whatsapp } from "@/lib/business";
+import { SiteSearch } from "@/components/site-search";
+import { business, officeLine, offices, whatsapp } from "@/lib/business";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -16,6 +17,7 @@ const copy = {
     warranty: "Warranty",
     retailers: "Retailers",
     contact: "Contact",
+    search: "Search",
     menu: "Open menu",
     close: "Close menu",
     language: "Language",
@@ -35,6 +37,7 @@ const copy = {
     warranty: "گارانتی",
     retailers: "نمایندگی‌ها",
     contact: "تماس با ما",
+    search: "جستجو",
     menu: "باز کردن منو",
     close: "بستن منو",
     language: "زبان",
@@ -78,13 +81,18 @@ export function SiteHeader() {
   const { locale } = useLanguage();
   const t = copy[locale];
   const [open, setOpen] = useState(false);
+  const [searching, setSearching] = useState(false);
 
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    if (!open && !searching) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      setSearching(false);
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+  }, [open, searching]);
 
   const links = [
     { key: "men", label: t.men, to: "/watches" as const, search: { g: "men" as const } },
@@ -123,7 +131,7 @@ export function SiteHeader() {
                 key={l.key}
                 to={l.to}
                 {...("search" in l ? { search: l.search } : {})}
-                className="rounded-lg px-3 py-2 text-[15px] font-medium text-foreground transition-colors hover:text-primary"
+                className="whitespace-nowrap rounded-lg px-2 py-2 text-[15px] xl:px-3 font-medium text-foreground transition-colors hover:text-primary"
               >
                 {l.label}
               </Link>
@@ -131,6 +139,19 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                setSearching((v) => !v);
+              }}
+              aria-expanded={searching}
+              aria-controls="site-search"
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2.5 text-[15px] font-medium transition-colors hover:text-primary"
+            >
+              <Search className="size-5" />
+              <span className="max-sm:sr-only lg:max-xl:sr-only">{t.search}</span>
+            </button>
             <LanguageSwitch className="hidden sm:flex" />
             <Link
               to="/warranty"
@@ -142,7 +163,10 @@ export function SiteHeader() {
             <button
               type="button"
               className="-me-2 grid size-11 place-items-center text-foreground lg:hidden"
-              onClick={() => setOpen((v) => !v)}
+              onClick={() => {
+                setSearching(false);
+                setOpen((v) => !v);
+              }}
               aria-expanded={open}
               aria-controls="mobile-nav"
               aria-label={open ? t.close : t.menu}
@@ -151,6 +175,8 @@ export function SiteHeader() {
             </button>
           </div>
         </div>
+
+        {searching && <SiteSearch onClose={() => setSearching(false)} />}
 
         {open && (
           <nav
@@ -243,10 +269,12 @@ export function SiteFooter() {
             <Instagram className="size-4 shrink-0" />
             <span dir="ltr">{business.instagram}</span>
           </a>
-          <p className="flex gap-2.5 py-1 text-sm leading-7 text-white/80">
-            <MapPin className="mt-1.5 size-4 shrink-0" />
-            {locale === "fa" ? `${business.city.fa}، ${business.street.fa}` : `${business.street.en}, ${business.city.en}`}
-          </p>
+          {offices.map((o) => (
+            <p key={o.city.en} className="flex gap-2.5 py-1 text-sm leading-7 text-white/80">
+              <MapPin className="mt-1.5 size-4 shrink-0" />
+              {officeLine(o, locale)}
+            </p>
+          ))}
         </address>
       </div>
       <p className="border-t border-white/15 px-4 py-4 text-center text-xs text-white/70">

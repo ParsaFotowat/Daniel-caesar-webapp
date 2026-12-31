@@ -1,4 +1,4 @@
-import { business } from "@/lib/business";
+import { business, offices } from "@/lib/business";
 
 /** Search-engine helpers: absolute URLs, canonical links and schema.org data for Google. */
 export const SITE_URL = "https://daniel-caesar.com";
@@ -32,7 +32,7 @@ export const organization = {
   logo: absolute("/brand/logo-stacked.png"),
   description: "دنیل سزار (Daniel Caesar) برند ساعت مچی مردانه، زنانه و ست دونفره با گارانتی رسمی و کارت گارانتی QR.",
   telephone: business.phoneIntl,
-  address: { "@type": "PostalAddress", streetAddress: business.street.fa, addressLocality: business.city.fa, addressCountry: "IR" },
+  address: offices.map((o) => ({ "@type": "PostalAddress", streetAddress: o.street.fa, addressLocality: o.city.fa, addressCountry: "IR" })),
   sameAs: [business.instagramUrl],
   brand,
 };
